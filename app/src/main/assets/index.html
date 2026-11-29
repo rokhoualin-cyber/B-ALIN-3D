@@ -200,6 +200,13 @@ body[data-bg="none"]{background-image:linear-gradient(180deg,rgba(3,10,24,.78),r
  .featured-channel { min-height: 260px; }
 }
 
+
+/* Real channel logos and movie/series artwork from the connected playlist */
+.item-icon{position:relative;overflow:hidden}
+.item-icon .media-poster{width:100%;height:100%;display:block;object-fit:contain;padding:12px;background:linear-gradient(145deg,rgba(18,48,76,.92),rgba(5,17,32,.98));}
+.item-icon.has-poster:has(.media-poster[src]){background:#08182b}
+.item:has(.media-poster) .item-icon .media-poster{object-fit:contain}
+
 </style>
 </head>
 <body>
@@ -566,7 +573,20 @@ function renderItems(){
   const icon=document.createElement("div");
   icon.className="item-icon";
   const itemType=getType(item);
-  icon.innerHTML=svgIcon(itemType==="sport"?"sport":itemType==="movie"?"film":itemType==="series"?"series":itemType==="kids"?"kids":"live");
+  const imageUrl=(item.logo||item.stream_icon||item.cover||item.poster||"").trim();
+  if(imageUrl && /^https?:\\/\\//i.test(imageUrl)){
+   const poster=document.createElement("img");
+   poster.className="media-poster";
+   poster.src=imageUrl;
+   poster.alt=item.name||"";
+   poster.loading="lazy";
+   poster.referrerPolicy="no-referrer";
+   poster.onerror=function(){this.remove();icon.innerHTML=svgIcon(itemType==="sport"?"sport":itemType==="movie"?"film":itemType==="series"?"series":itemType==="kids"?"kids":"live");};
+   icon.appendChild(poster);
+  }else{
+   icon.innerHTML=svgIcon(itemType==="sport"?"sport":itemType==="movie"?"film":itemType==="series"?"series":itemType==="kids"?"kids":"live");
+  }
+  icon.classList.toggle("has-poster",!!imageUrl);
   card.appendChild(icon);
 
   const name=document.createElement("strong");
