@@ -61,30 +61,36 @@ footer{text-align:center;color:#8092aa;padding:25px}
 @media(min-width:900px){
  .hero,main,nav{max-width:1250px}
 }
+/* Premium interface refinement */
+header{padding:14px max(4%,calc((100% - 1250px)/2))}.brand-lockup,.header-actions{display:flex;align-items:center;gap:12px}
+.brand-mark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#e6c477,#986b28);color:#071326;font-weight:900;font-size:19px;box-shadow:0 5px 20px #c49b4c35}.brand-mark span{font-size:10px;margin-right:2px}
+.logo{font-size:18px;line-height:1.2}.brand-sub{font-size:8px;letter-spacing:2px;color:#91a6bd;margin-top:4px;direction:ltr}
+.live-indicator{font-size:10px;letter-spacing:1.3px;color:#9fb2c8;display:flex;align-items:center;gap:7px;direction:ltr}.live-indicator i,.eyebrow i{width:7px;height:7px;border-radius:50%;background:#48d69a;box-shadow:0 0 10px #48d69a;display:inline-block}
+.hero{position:relative;overflow:hidden;min-height:265px;padding:35px 38px 22px;display:flex;flex-direction:column;justify-content:center}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid #d7b36b20;right:8%;top:-170px;box-shadow:0 0 0 28px #d7b36b08,0 0 0 58px #d7b36b06;pointer-events:none}
+.hero-copy{position:relative;z-index:1;max-width:650px}.eyebrow{font-size:10px;letter-spacing:2px;color:#c7a96a;display:block;margin-bottom:12px;direction:ltr;text-align:right}
+.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.25;margin:0 0 10px;color:#fff}.hero h1 em{font-style:normal;color:#e6c477}.hero p{max-width:570px;margin:0 0 19px;font-size:14px}
+.hero-orbit{position:absolute;left:10%;top:28px;width:190px;height:190px;display:grid;place-items:center;opacity:.85}.orbit-ring{position:absolute;inset:8px;border:1px solid #d8b56b65;border-radius:50%;box-shadow:0 0 35px #d8b56b18,inset 0 0 35px #d8b56b12}.orbit-ring:before,.orbit-ring:after{content:"";position:absolute;inset:17px;border:1px dashed #77a6c555;border-radius:50%}.orbit-ring:after{inset:35px;border-style:solid;border-color:#d8b56b40}
+.orbit-core{width:86px;height:86px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#183c5c,#09172a);border:1px solid #d6b66d80;box-shadow:0 0 35px #d6b66d28;color:#e6c477;font-size:24px;font-weight:900;transform:rotate(-8deg)}.orbit-core span{font-size:12px}.orbit-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#e6c477;top:20px;right:38px;box-shadow:0 0 16px #e6c477}
+.stats{position:relative;z-index:1;margin-top:22px;gap:8px}.stat{display:flex;align-items:center;gap:9px;background:#0716298c;border-color:#9db5ce20}.stat b{font-size:10px;color:#e6c477}.stat span{font-size:11px}
+nav{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin;scrollbar-color:#9a793d transparent}.tab{flex:0 0 auto;min-width:105px;padding:13px 15px;border-radius:11px;background:linear-gradient(145deg,#132e4b,#0a1b30);transition:all .18s}.tab.active{background:linear-gradient(130deg,#e6c477,#b88936);color:#101a27;border-color:#e6c477;box-shadow:0 5px 18px #c49b4c30}
+.tab:focus-visible,button:focus-visible,.item:focus-visible{outline:2px solid #e6c477;outline-offset:3px}main{margin-top:26px}.section-toolbar{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:16px}.toolbar-title{font-size:21px;margin:0;color:#fff}.section-toolbar .eyebrow{margin-bottom:5px}.toolbar{margin:0;align-items:center}
+.search-wrap{position:relative;min-width:min(310px,50vw)}.search-wrap>span{position:absolute;right:13px;top:7px;font-size:26px;color:#d8b56b;pointer-events:none}.search-wrap input{padding-right:42px}
+.content-heading{display:flex;align-items:baseline;justify-content:space-between;margin:25px 0 14px}#sectionTitle{font-size:21px;color:#e6c477;margin:0}.content-caption{font-size:11px;color:#839ab3}
+.cards{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}.item{position:relative;min-height:137px;padding:12px;border-radius:15px}.item:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#d7b56c80,transparent);opacity:0;transition:.2s}.item:hover:before{opacity:1}.item img{height:76px;background:linear-gradient(145deg,#071629,#102b45);padding:8px}.item strong{font-size:13px;line-height:1.5}
+.panel{border-radius:16px}.btn,.secondary{transition:transform .18s,filter .18s,box-shadow .18s}.btn:hover,.secondary:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 6px 18px #0003}footer{border-top:1px solid #6b82941c;margin-top:45px;font-size:11px;letter-spacing:1px}
+@media(max-width:700px){.hero{padding:25px 20px 18px;min-height:250px}.hero-orbit{left:-40px;top:30px;opacity:.27;transform:scale(.85)}.hero-copy{max-width:100%}.hero:after{right:-190px}.section-toolbar{align-items:stretch;flex-direction:column}.toolbar{width:100%}.search-wrap{flex:1;min-width:0}.toolbar .secondary{white-space:nowrap}.content-caption{display:none}.cards{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}.header-actions{gap:7px}.live-indicator{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">B-ALIN <span>3D</span></div>
- <button class="secondary" onclick="showSettings()">⚙ الإعدادات</button>
+ <div class="brand-lockup"><div class="brand-mark">B<span>3D</span></div><div><div class="logo">B-ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span><button class="secondary" onclick="showSettings()">⚙ الإعدادات</button></div>
 </header>
 
-<section class="hero">
- <h1>B-ALIN 3D</h1>
- <p>عالم القنوات بين يديك<br>قنوات مباشرة، رياضة، أطفال، أفلام ومسلسلات من مصادر البث المتاحة.</p>
- <div class="hero-actions">
-  <button class="btn" onclick="loadDefaultChannels()">⟳ تحديث القنوات المجانية</button>
-  <button class="secondary" onclick="showConnect()">＋ إضافة اشتراك</button>
- </div>
- <div class="stats">
-  <div class="stat">🌍 قنوات عالمية</div>
-  <div class="stat">🇩🇿 قنوات جزائرية</div>
-  <div class="stat">📺 بث مجاني واشتراكات</div>
- </div>
-</section>
+<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> YOUR WORLD OF ENTERTAINMENT</span><h1>كل الترفيه، <em>في مكان واحد</em></h1><p>اكتشف القنوات المباشرة والرياضة والأفلام والمسلسلات من قوائم البث المتاحة.</p><div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ استكشف القنوات المجانية</button><button class="secondary" onclick="showConnect()">＋ ربط اشتراكك</button></div></div><div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">B<span>3D</span></div><div class="orbit-dot"></div></div><div class="stats"><div class="stat"><b>01</b><span>قنوات عالمية</span></div><div class="stat"><b>02</b><span>قنوات جزائرية</span></div><div class="stat"><b>03</b><span>مجاني واشتراكات</span></div></div></section>
 
-<nav>
+<nav aria-label="تصنيفات القنوات">
  <button class="tab active" onclick="selectSection('all',this)">🌍 الكل</button>
  <button class="tab" onclick="selectSection('algeria',this)">🇩🇿 الجزائر</button>
  <button class="tab" onclick="selectSection('arabic',this)">عربي</button>
@@ -97,10 +103,7 @@ footer{text-align:center;color:#8092aa;padding:25px}
 </nav>
 
 <main>
- <div class="toolbar">
-  <input id="search" placeholder="ابحث عن قناة أو بلد..." oninput="renderItems()">
-  <button class="secondary" onclick="showConnect()">إضافة اشتراك</button>
- </div>
+ <div class="section-toolbar"><div><span class="eyebrow">DISCOVER</span><h2 class="toolbar-title">اكتشف المحتوى</h2></div><div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="search" placeholder="ابحث عن قناة أو بلد..." oninput="renderItems()"></div><button class="secondary" onclick="showConnect()">＋ إضافة اشتراك</button></div></div>
 
  <section class="panel">
   <h2>حالة القنوات</h2>
@@ -154,7 +157,7 @@ footer{text-align:center;color:#8092aa;padding:25px}
   <p class="small">B-ALIN 3D — قد تتوقف بعض القنوات أو تكون محجوبة حسب البلد وحقوق البث.</p>
  </section>
 
- <h2 id="sectionTitle" style="color:#e6c477">جميع القنوات</h2>
+ <div class="content-heading"><h2 id="sectionTitle">جميع القنوات</h2><span class="content-caption">اختر قناة لبدء المشاهدة</span></div>
  <div id="content" class="cards"></div>
  <p id="empty" class="status">جاري تحميل القنوات...</p>
  <button id="loadMore" class="secondary hidden" onclick="showMore()">عرض المزيد من القنوات</button>
