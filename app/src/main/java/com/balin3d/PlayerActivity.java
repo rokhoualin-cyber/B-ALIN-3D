@@ -58,10 +58,12 @@ public class PlayerActivity extends Activity {
 
         DefaultHttpDataSource.Factory httpFactory =
                 new DefaultHttpDataSource.Factory()
-                        .setUserAgent("B-ALIN-3D/1.2 (Android)")
-                        .setConnectTimeoutMs(20000)
-                        .setReadTimeoutMs(30000)
-                        .setAllowCrossProtocolRedirects(true);
+                        .setUserAgent("Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 B-ALIN-3D")
+                        .setConnectTimeoutMs(30000)
+                        .setReadTimeoutMs(45000)
+                        .setAllowCrossProtocolRedirects(true)
+                        .setDefaultRequestProperties(java.util.Collections.singletonMap(
+                                "Accept", "*/*"));
 
         DefaultMediaSourceFactory mediaSourceFactory =
                 new DefaultMediaSourceFactory(this)
@@ -89,17 +91,26 @@ public class PlayerActivity extends Activity {
             public void onPlayerError(PlaybackException error) {
                 loading.setVisibility(android.view.View.GONE);
                 String detail = error.getErrorCodeName();
+                String cause = error.getCause() == null ? "" :
+                        "\nتفاصيل الاتصال: " + error.getCause().getClass().getSimpleName();
                 showPlaybackError("تعذّر تشغيل هذه القناة.\n"
-                        + "السبب التقني: " + detail
-                        + "\nقد يكون رابط البث منتهياً أو يتطلب صلاحية من مزوّد الخدمة.");
+                        + "رمز الخطأ: " + detail + cause
+                        + "\nتحقّق من الرابط أو صيغة البث أو صلاحية الاشتراك لدى المزوّد.");
             }
         });
 
         MediaItem.Builder mediaItem = new MediaItem.Builder()
                 .setUri(Uri.parse(url.trim()));
-        String lowerUrl = url.toLowerCase();
-        if (lowerUrl.contains(".m3u8")) {
+        String lowerUrl = url.toLowerCase(java.util.Locale.ROOT);
+        String path = Uri.parse(url.trim()).getPath();
+        String lowerPath = path == null ? lowerUrl : path.toLowerCase(java.util.Locale.ROOT);
+        if (lowerPath.endsWith(".m3u8") || lowerUrl.contains(".m3u8?")) {
             mediaItem.setMimeType(MimeTypes.APPLICATION_M3U8);
+        } else if (lowerPath.endsWith(".mpd") || lowerUrl.contains(".mpd?")) {
+            mediaItem.setMimeType(MimeTypes.APPLICATION_MPD);
+        } else if (lowerPath.endsWith(".ism") || lowerPath.endsWith(".isml")
+                || lowerUrl.contains("/manifest")) {
+            mediaItem.setMimeType(MimeTypes.APPLICATION_SS);
         }
         player.setMediaItem(mediaItem.build());
         player.prepare();
