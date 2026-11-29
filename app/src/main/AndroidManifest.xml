@@ -2,14 +2,21 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <queries>
+        <package android:name="com.netflix.ninja" />
         <package android:name="com.netflix.mediaclient" />
+        <package android:name="com.amazon.amazonvideo.livingroom" />
+        <package android:name="com.amazon.firebat" />
+        <package android:name="com.amazon.avod" />
         <package android:name="com.amazon.avod.thirdpartyclient" />
         <package android:name="com.disney.disneyplus" />
+        <package android:name="com.cbs.ott" />
         <package android:name="com.cbs.app" />
+        <package android:name="com.cbs.ca" />
+        <package android:name="com.hulu.livingroomplus" />
         <package android:name="com.hulu.plus" />
         <package android:name="com.peacocktv.peacockandroid" />
+        <package android:name="com.peacock.peacockfiretv" />
     </queries>
-
     <uses-permission android:name="android.permission.INTERNET" />
 
     <uses-feature
