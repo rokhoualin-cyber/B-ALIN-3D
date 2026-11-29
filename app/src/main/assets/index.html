@@ -466,6 +466,103 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 }
 @media(prefers-reduced-motion:reduce){.splash-emblem,.splash-emblem .balin-symbol{animation:none!important}}
 
+/* Services strip, poster shelf and cinematic featured panel */
+.home-library{width:auto;max-width:none;margin:0 0 30px}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:8px 2px 15px}
+.home-section-kicker{display:block;color:#bd9c5c;font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:5px}
+.home-section-head h2{margin:0;color:#f2eadb;font-size:22px}
+.home-section-note{color:#918a99;font-size:12px}
+.category-rail{display:flex;align-items:flex-start;gap:clamp(17px,3vw,34px);overflow-x:auto;padding:8px 4px 20px;scrollbar-width:thin;scrollbar-color:#806536 transparent}
+.category-circle{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;background:transparent;color:#dcd5e1;font-size:12px;font-weight:700}
+.category-orb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(226,206,162,.44);background:radial-gradient(circle at 30% 25%,#343044,#12121d 72%);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09);transition:transform .18s,border-color .18s,box-shadow .18s}
+.category-orb svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.category-circle:nth-child(1) .category-orb{color:#51d8f5}
+.category-circle:nth-child(2) .category-orb{color:#ff819b}
+.category-circle:nth-child(3) .category-orb{color:#b795ff}
+.category-circle:nth-child(4) .category-orb{color:#ffad60}
+.category-circle:nth-child(5) .category-orb{color:#72dfa9}
+.category-circle:nth-child(6) .category-orb{color:#f4d37c}
+.category-circle:hover .category-orb,.category-circle:focus-visible .category-orb{transform:translateY(-4px) scale(1.04);border-color:#f2cf78;box-shadow:0 10px 30px rgba(214,174,91,.2)}
+.category-circle:focus-visible{outline:none;color:#ffe6a5}
+.platform-section{margin:2px 0 18px;padding:12px 0 16px;border-top:1px solid rgba(201,163,75,.16);border-bottom:1px solid rgba(201,163,75,.16)}
+.platform-head{margin:0 2px 12px}
+.platform-head h2{font-size:18px}
+.platform-rail{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:2px 3px 7px;scrollbar-width:thin;scrollbar-color:#806536 transparent}
+.platform-mark{flex:0 0 132px;height:54px;display:grid;place-items:center;border:1px solid rgba(226,206,162,.19);border-radius:11px;background:linear-gradient(145deg,rgba(34,31,43,.94),rgba(9,10,16,.98));box-shadow:0 7px 16px rgba(0,0,0,.23);font-weight:900;text-align:center;letter-spacing:.3px}
+.platform-mark span{font-size:17px;white-space:nowrap}
+.platform-mark.netflix{color:#f0444f;letter-spacing:2px}
+.platform-mark.prime{color:#f1f4fa}
+.platform-mark.prime span{font-size:16px}
+.platform-mark.prime span:after{content:"";display:block;width:68px;height:3px;margin:1px auto 0;border-radius:100%;background:#24a9ed}
+.platform-mark.disney{color:#e6e9ff;font-family:Georgia,serif;letter-spacing:-.6px}
+.platform-mark.disney sup{font-size:12px;color:#8cb9ff}
+.platform-mark.max{color:#d9c9ff;font-size:22px;font-style:italic;letter-spacing:1px}
+.platform-mark.hulu{color:#5ae49a;font-size:23px;letter-spacing:1px}
+.platform-mark.peacock{color:#f4f0f6}
+.platform-mark.peacock i{font-size:8px;font-style:normal;letter-spacing:1px;background:linear-gradient(90deg,#f4c542,#f58b39,#e94c66,#a56be9,#44a8ec,#57d48c);background-clip:text;color:transparent}
+.home-poster-heading{margin-top:4px;padding-top:10px;border-top:1px solid rgba(201,163,75,.18)}
+.home-see-all{border:0;background:transparent;color:#e8ca83;font-size:13px;font-weight:700;padding:8px}
+.home-see-all b{font-size:20px;margin-left:5px}
+.home-poster-rail{display:flex;align-items:flex-start;gap:15px;overflow-x:auto;padding:5px 3px 18px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#806536 transparent}
+.home-poster-card{flex:0 0 154px;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0;text-align:left;border:0;background:transparent;color:#f4edf3;scroll-snap-align:start}
+.home-poster-frame{position:relative;width:100%;height:204px;overflow:hidden;border:1px solid rgba(226,206,162,.25);border-radius:13px;background:linear-gradient(145deg,#28243a,#0c1019);box-shadow:0 12px 24px rgba(0,0,0,.34);display:grid;place-items:center}
+.home-poster-frame img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s}
+.home-poster-card:hover .home-poster-frame img,.home-poster-card:focus-visible .home-poster-frame img{transform:scale(1.05)}
+.poster-fallback{width:100%;height:100%;display:grid;place-items:center;color:#e6c477;background:radial-gradient(circle at center,#41334b,#11121c 72%)}
+.poster-fallback svg{width:48px;height:48px}
+.home-poster-title{font-size:13px;font-weight:700;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.home-poster-kind{font-size:10px;letter-spacing:1.2px;color:#bca16d}
+.home-empty{flex:1 0 100%;min-height:145px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:18px 20px;border:1px dashed rgba(201,163,75,.36);border-radius:14px;background:linear-gradient(110deg,rgba(35,28,38,.62),rgba(12,13,20,.82))}
+.home-empty>span{font-size:23px;color:#e6c477}
+.home-empty strong{font-size:15px;color:#f3e8d2}
+.home-empty p{margin:0;color:#aaa1b0;font-size:12px;line-height:1.6}
+.home-empty button{margin-top:6px}
+.featured-channel{position:relative;isolation:isolate;overflow:hidden;align-items:flex-start;justify-content:flex-end;text-align:left;padding:0;background-color:#13131d;background-image:linear-gradient(120deg,rgba(15,18,31,.95),rgba(10,10,18,.55) 48%,rgba(8,9,15,.92)),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85');background-position:center;background-size:cover}
+.featured-backdrop{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;display:none;opacity:.88}
+.featured-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,7,13,.91),rgba(5,7,13,.48) 54%,rgba(5,7,13,.16)),linear-gradient(0deg,rgba(3,5,11,.86),transparent 65%)}
+.featured-content{position:relative;z-index:2;width:min(92%,560px);display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:30px}
+.featured-tag{display:flex;align-items:center;gap:9px;color:#f4d990;font-size:10px;font-weight:900;letter-spacing:2px}
+.featured-tag i{width:6px;height:6px;border-radius:50%;background:#59d99f;box-shadow:0 0 10px #59d99f}
+.featured-content strong{font-size:clamp(27px,3vw,45px);line-height:1.08;color:#fff;text-shadow:0 4px 18px #0008}
+.featured-meta{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#f1d28a}
+.featured-description{max-width:480px;color:#ddd6dc;font-size:14px;line-height:1.65}
+.featured-action{display:inline-flex;align-items:center;gap:11px;margin-top:6px;padding:10px 16px;border:1px solid rgba(247,220,151,.7);border-radius:8px;background:rgba(13,14,22,.48);color:#ffe6a0;font-size:12px;font-weight:800}
+.featured-action b{font-size:22px;line-height:12px}
+.nav-utility-row{display:flex;gap:9px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:13px;border-top:1px solid rgba(201,163,75,.24)}
+.nav-utility{flex:1 1 0;height:58px;display:grid;place-items:center;border:1px solid rgba(201,163,75,.42);border-radius:11px;background:linear-gradient(145deg,#1b1922,#0c0d14);color:#f2d27e}
+.nav-utility svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-utility:focus-visible{outline:2px solid #f6d778;outline-offset:2px}
+@media(min-width:900px){
+ .hero.home-feature{min-height:clamp(390px,48vh,560px);grid-template-rows:auto minmax(320px,1fr);margin-bottom:22px}
+ .featured-channel{min-height:330px}
+ .home-library{margin-bottom:32px}
+ .category-orb{width:82px;height:82px}
+ .category-circle{flex-basis:100px}
+ .home-poster-card{flex-basis:164px}
+ .home-poster-frame{height:218px}
+}
+@media(max-width:899px){
+ .home-library{width:94%;margin:0 auto 24px}
+ .home-section-head h2{font-size:19px}
+ .category-rail{gap:12px}
+ .category-circle{flex-basis:78px;font-size:11px}
+ .category-orb{width:66px;height:66px}
+ .platform-mark{flex-basis:112px;height:48px}
+ .home-poster-card{flex-basis:126px}
+ .home-poster-frame{height:170px}
+ .featured-content{padding:20px}
+ .featured-content strong{font-size:28px}
+ .featured-description{font-size:12px}
+ .nav-utility-row{display:none}
+}
+@media(max-width:420px){
+ .home-poster-card{flex-basis:112px}
+ .home-poster-frame{height:152px}
+ .category-circle{flex-basis:70px}
+ .category-orb{width:60px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){.splash-emblem,.splash-emblem .balin-symbol{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -529,6 +626,17 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
   <button class="category-circle" onclick="openHomeSection('sport')"><span class="category-orb sport-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 2-1 4h-4L9 9z"/></svg></span><span>SPORT</span></button>
   <button class="category-circle" onclick="openHomeSection('kids')"><span class="category-orb kids-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.1L20 10l-5.8 1.9L12 17l-2.2-5.1L4 10l5.8-1.9z"/></svg></span><span>Enfants</span></button>
   <button class="category-circle" onclick="showConnect()"><span class="category-orb playlist-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Playlists</span></button>
+ </div>
+ <div class="platform-section">
+  <div class="home-section-head platform-head"><div><span class="home-section-kicker">VOS PLATEFORMES</span><h2>Streaming</h2></div><span class="home-section-note">Selon vos playlists</span></div>
+  <div class="platform-rail" aria-label="Plateformes de streaming">
+   <div class="platform-mark netflix"><span>NETFLIX</span></div>
+   <div class="platform-mark prime"><span>prime video</span></div>
+   <div class="platform-mark disney"><span>Disney<sup>+</sup></span></div>
+   <div class="platform-mark max"><span>max</span></div>
+   <div class="platform-mark hulu"><span>hulu</span></div>
+   <div class="platform-mark peacock"><span>peacock <i>●●●</i></span></div>
+  </div>
  </div>
  <div class="home-section-head home-poster-heading"><div><span class="home-section-kicker">VOTRE BIBLIOTHÈQUE</span><h2>Films et séries</h2></div><button class="home-see-all" onclick="openHomeSection('movie')">Voir les films <b>›</b></button></div>
  <div class="home-poster-rail" id="homePosterRail"><div class="home-empty"><span>＋</span><strong>Votre sélection vous attend</strong><p>Ajoutez une playlist contenant des films ou des séries pour afficher leurs affiches ici.</p><button class="secondary" onclick="showConnect()">Add playlist</button></div></div>
@@ -1145,8 +1253,8 @@ document.addEventListener("DOMContentLoaded",function(){
  renderHomeLibrary();
  const splash=document.getElementById("brandSplash");
  // Do not wait for remote images or window.load: they can keep the splash spinning.
- window.setTimeout(function(){if(splash)splash.classList.add("is-hidden");},1800);
- window.setTimeout(function(){if(splash)splash.remove();},2300);
+ window.setTimeout(function(){if(splash)splash.classList.add("is-hidden");},7000);
+ window.setTimeout(function(){if(splash)splash.remove();},7450);
 });
 </script>
 </body>
