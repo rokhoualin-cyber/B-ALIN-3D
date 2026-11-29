@@ -568,6 +568,7 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 .platform-mark.paramount{color:#bcd5ff;font-size:13px;letter-spacing:1px;text-shadow:0 0 12px rgba(93,151,255,.3)}
 .platform-mark.paramount .paramount-plus{font-size:18px;margin-left:3px;color:#fff}
 .platform-mark:active{transform:scale(.97)}
+.home-feature-copy{display:none!important}.dashboard-topline{display:none!important}.hero.home-feature{display:block!important}.hero.home-feature #featuredPanel{width:100%;min-height:100%;}
 </style>
 </head>
 <body>
@@ -603,13 +604,7 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 </header>
 
 <section class="hero home-feature" id="homeHero">
- <div class="dashboard-topline"><span class="dashboard-kicker">B ALIN 3D <i></i> ESPACE MULTIMÉDIA</span><div class="dashboard-datetime"><span id="homeDate">—</span><strong id="homeClock">--:--</strong></div></div>
- <div class="home-feature-copy">
-  <span class="eyebrow"><i></i> B-ALIN 3D · IPTV PREMIUM</span>
-  <h1>Tout votre divertissement, <em>au même endroit</em></h1>
-  <p>La télévision en direct, les films et les séries dans une expérience cinéma pensée pour votre téléviseur.</p>
-  <div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ Ouvrir LIVE TV</button><button class="secondary" onclick="showConnect()">＋ Add playlist</button></div>
- </div>
+ <!-- Hero épuré : le slogan et les textes promotionnels sont retirés. Le logo B ALIN 3D reste dans l'en-tête. -->
  <button class="featured-channel" id="featuredPanel" onclick="playFeaturedOrLive()" aria-label="Ouvrir le contenu à la une">
   <img class="featured-backdrop" id="featuredBackdrop" alt="" aria-hidden="true">
   <span class="featured-scrim"></span>
