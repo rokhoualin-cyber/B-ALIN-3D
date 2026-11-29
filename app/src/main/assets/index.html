@@ -432,19 +432,41 @@ function message(text){
  document.getElementById("status").textContent=text;
 }
 
+function showWorkspace(){
+ const main=document.getElementById("mediaMain");
+ if(main)main.classList.remove("hidden");
+ const hero=document.querySelector(".hero");
+ if(hero)hero.classList.add("hidden");
+ const gallery=document.querySelector(".visual-gallery");
+ if(gallery)gallery.classList.add("hidden");
+}
+
 function showConnect(){
- document.getElementById("connectPanel").classList.remove("hidden");
- document.getElementById("settingsPanel").classList.add("hidden");
- document.getElementById("connectPanel").scrollIntoView({behavior:"smooth"});
+ showWorkspace();
+ const connect=document.getElementById("connectPanel");
+ const settings=document.getElementById("settingsPanel");
+ if(!connect||!settings)return;
+ settings.classList.add("hidden");
+ connect.classList.remove("hidden");
+ const provider=document.getElementById("provider");
+ if(provider)provider.focus({preventScroll:true});
+ connect.scrollIntoView({behavior:"auto",block:"start"});
 }
 
 function hideConnect(){
- document.getElementById("connectPanel").classList.add("hidden");
+ const connect=document.getElementById("connectPanel");
+ if(connect)connect.classList.add("hidden");
 }
 
 function showSettings(){
- document.getElementById("settingsPanel").classList.toggle("hidden");
- document.getElementById("connectPanel").classList.add("hidden");
+ showWorkspace();
+ const settings=document.getElementById("settingsPanel");
+ const connect=document.getElementById("connectPanel");
+ if(!settings||!connect)return;
+ const opening=settings.classList.contains("hidden");
+ settings.classList.toggle("hidden",!opening);
+ connect.classList.add("hidden");
+ if(opening)settings.scrollIntoView({behavior:"auto",block:"start"});
 }
 
 function setTheme(theme,button){
