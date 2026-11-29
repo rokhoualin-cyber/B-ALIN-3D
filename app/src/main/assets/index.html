@@ -491,28 +491,38 @@ function getType(item){
 }
 
 function selectSection(section,button){
- document.getElementById("mediaMain").classList.remove("hidden");
+ const main=document.getElementById("mediaMain");
+ main.classList.remove("hidden");
  document.querySelector(".hero").classList.add("hidden");
  const gallery=document.querySelector(".visual-gallery");if(gallery)gallery.classList.add("hidden");
  currentSection=section;
  visibleLimit=180;
- document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
-
+ document.querySelectorAll(".bottom-nav .tab").forEach(b=>{
+  b.classList.remove("active");
+  b.setAttribute("aria-pressed","false");
+ });
+ if(button){
+  button.classList.add("active");
+  button.setAttribute("aria-pressed","true");
+ }
  const titles={
   all:"Toutes les chaînes",
   algeria:"Chaînes algériennes",
   arabic:"Chaînes arabophones",
-  sport:"Chaînes sportives",
-  kids:"Chaînes jeunesse",
-  movie:"Films",
-  series:"Séries",
-  live:"LIVE TV · Toutes les chaînes",
-  news:"Chaînes d’information"
+  sport:"SPORT",
+  kids:"ENFANTS",
+  movie:"FILMS",
+  series:"SÉRIES",
+  live:"LIVE TV",
+  news:"ACTUALITÉS"
  };
- document.getElementById("sectionTitle").textContent=titles[section];
- if(!allItems.length && section==="live"){loadDefaultChannels();}
- else renderItems();
+ document.getElementById("sectionTitle").textContent=titles[section]||"Contenus";
+ document.getElementById("search").value="";
+ if(!allItems.length && section==="live"){
+  loadDefaultChannels();
+  return;
+ }
+ renderItems();
 }
 
 function isAlgerian(item){
@@ -572,9 +582,20 @@ function renderItems(){
   container.appendChild(card);
  });
 
- document.getElementById("empty").style.display=filtered.length?"none":"block";
- document.getElementById("empty").textContent=
-  allItems.length?"Aucune chaîne dans cette catégorie. Essayez la recherche ou Toutes les chaînes.":"Aucune chaîne chargée.";
+ const empty=document.getElementById("empty");
+ empty.style.display=filtered.length?"none":"block";
+ const emptyMessages={
+  live:"Aucune chaîne LIVE TV disponible. Ajoutez une playlist M3U ou Xtream.",
+  movie:"Aucun film trouvé dans la playlist actuelle. Connectez une playlist contenant des films (VOD).",
+  series:"Aucune série trouvée dans la playlist actuelle. Connectez une playlist Xtream ou M3U contenant des séries.",
+  kids:"Aucun contenu Enfants trouvé dans cette playlist.",
+  sport:"Aucune chaîne sportive trouvée dans cette playlist.",
+  news:"Aucune chaîne d’actualité trouvée dans cette playlist."
+ };
+ empty.textContent=filtered.length?"":(emptyMessages[currentSection]||"Aucun contenu dans cette catégorie. Ajoutez une playlist compatible.");
+ if(!filtered.length && currentSection!=="live" && !allItems.length){
+  empty.textContent=(emptyMessages[currentSection]||"Connectez une playlist pour afficher cette catégorie.")+" Utilisez le bouton « Add playlist ».";
+ }
 
  const more=document.getElementById("loadMore");
  more.classList.toggle("hidden",filtered.length<=visibleLimit);
