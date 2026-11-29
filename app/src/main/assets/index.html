@@ -1,158 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B ALIN 3D</title>
-
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#080808;
- color:#fff;
- font-family:Arial,sans-serif;
-}
-header{
- padding:25px 15px;
- text-align:center;
- background:linear-gradient(135deg,#17120a,#050505);
- border-bottom:1px solid #b58a32;
-}
-.logo{
- color:#e8bd59;
- font-size:30px;
- font-weight:bold;
- text-shadow:0 0 15px #b58a32;
-}
-header p{color:#aaa}
-nav{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:10px;
- padding:15px;
-}
-button{
- background:#171717;
- color:#e8bd59;
- border:1px solid #9c762e;
- border-radius:12px;
- padding:12px 18px;
- font-size:15px;
-}
-button:active{background:#806022;color:white}
-main{padding:15px}
-h2{color:#e8bd59}
-.panel{
- background:#151515;
- border:1px solid #37302a;
- border-radius:16px;
- padding:20px;
- margin-bottom:15px;
-}
-input{
- width:100%;
- padding:14px;
- margin:8px 0;
- background:#080808;
- color:white;
- border:1px solid #8d6b2d;
- border-radius:9px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.item{
- background:linear-gradient(145deg,#242019,#101010);
- border:1px solid #9c762e;
- border-radius:14px;
- padding:25px 8px;
- text-align:center;
- color:#e8bd59;
- font-weight:bold;
-}
+:root{--gold:#e5bb58;--bg:#080808;--panel:#151515}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:24px 12px;background:linear-gradient(140deg,#2a2110,#080808);border-bottom:1px solid #8e6b2c}
+.logo{font-size:29px;font-weight:bold;color:var(--gold);text-shadow:0 0 16px #9c762e}
+header p{color:#bbb;margin:8px}
+main{padding:14px;max-width:950px;margin:auto}
+.panel{background:var(--panel);border:1px solid #49391c;border-radius:16px;padding:15px;margin:14px 0}
+h2{font-size:19px;color:var(--gold)}
+input{width:100%;padding:13px;margin:7px 0;background:#080808;color:white;border:1px solid #82632a;border-radius:10px}
+button{background:#211b10;color:var(--gold);border:1px solid #9c762e;border-radius:10px;padding:11px 14px;margin:4px;cursor:pointer}
+button.active{background:#a77d29;color:#080808}.categories{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.channel{background:linear-gradient(145deg,#282216,#111);border:1px solid #725722;border-radius:13px;padding:13px;min-height:90px}
+.channel strong{display:block;margin-bottom:9px}.muted{color:#999;font-size:13px}
+#status{color:var(--gold);white-space:pre-wrap}
 footer{text-align:center;color:#777;padding:25px}
-</style>
-</head>
-
+</style></head>
 <body>
-
-<header>
- <div class="logo">★ B ALIN 3D ★</div>
- <p>Premium IPTV Player</p>
- <p>مرحبا بك في عالم الترفيه</p>
-</header>
-
-<nav>
- <button onclick="lang('ar')">العربية</button>
- <button onclick="lang('fr')">Français</button>
- <button onclick="lang('en')">English</button>
-</nav>
-
+<header><div class="logo">★ B ALIN 3D ★</div><p>Premium IPTV Player</p><p id="welcome">مرحبا بك في عالم الترفيه</p></header>
 <main>
- <section class="panel">
-  <h2 id="welcome">الرئيسية</h2>
-  <p id="description">أضف اشتراك IPTV الخاص بك للبدء.</p>
-  <input id="playlist" placeholder="M3U / M3U8 URL">
-  <button onclick="addPlaylist()" id="add">إضافة اشتراك</button>
-  <p id="status"></p>
- </section>
-
- <h2 id="categories">الأقسام</h2>
- <div class="grid">
-  <div class="item">📺 LIVE TV</div>
-  <div class="item">🎬 MOVIES</div>
-  <div class="item">📚 SERIES</div>
-  <div class="item">⚽ SPORT</div>
-  <div class="item">🧸 KIDS</div>
-  <div class="item">⭐ FAVORITES</div>
+<section class="panel">
+ <h2 id="home">الرئيسية</h2><p id="desc">أدخل رابط قائمة M3U أو M3U8.</p>
+ <input id="playlist" placeholder="https://example.com/list.m3u">
+ <button onclick="addPlaylist()" id="add">تحميل الاشتراك</button>
+ <div id="status"></div>
+</section>
+<section class="panel">
+ <h2 id="sections">الأقسام</h2>
+ <div class="categories" id="filters">
+ <button class="active" data-cat="ALL" onclick="filterCat('ALL')">الكل</button>
+ <button data-cat="LIVE" onclick="filterCat('LIVE')">📺 LIVE</button>
+ <button data-cat="MOVIES" onclick="filterCat('MOVIES')">🎬 MOVIES</button>
+ <button data-cat="SERIES" onclick="filterCat('SERIES')">📚 SERIES</button>
+ <button data-cat="SPORT" onclick="filterCat('SPORT')">⚽ SPORT</button>
+ <button data-cat="KIDS" onclick="filterCat('KIDS')">🧸 KIDS</button>
+ <button data-cat="FAVORITES" onclick="filterCat('FAVORITES')">⭐ FAVORITES</button>
  </div>
-
- <section class="panel" style="margin-top:20px">
-  <h2 id="subscriptions">اشتراكاتي</h2>
-  <div id="list">لا توجد اشتراكات بعد</div>
- </section>
-</main>
-
-<footer>B ALIN 3D © 2026</footer>
-
+ <input id="search" placeholder="ابحث عن قناة..." oninput="render()">
+ <div id="channels"></div>
+</section>
+<section class="panel"><h2 id="subs">اشتراكاتي</h2><div id="playlistList" class="muted">لا توجد اشتراكات بعد</div></section>
+</main><footer>B ALIN 3D © 2026</footer>
 <script>
-let playlists=[];
-
-function addPlaylist(){
- const url=document.getElementById('playlist').value.trim();
- const status=document.getElementById('status');
-
- if(!url){
-  status.textContent="أدخل رابط الاشتراك أولاً";
-  return;
- }
-
- playlists.push(url);
- document.getElementById('list').innerHTML=
- playlists.map((p,i)=>`<p>اشتراك ${i+1}: ${p.replace(/</g,"&lt;")}</p>`).join('');
-
- document.getElementById('playlist').value='';
- status.textContent="تمت إضافة الاشتراك";
+let channels=[], playlists=[], selected='ALL';
+const saved=()=>{try{return JSON.parse(localStorage.getItem('balin_favs')||'[]')}catch(e){return []}};
+function category(group,name){
+ const s=(group+' '+name).toLowerCase();
+ if(/movie|film|vod|cin[eé]ma/.test(s))return 'MOVIES';
+ if(/series|serie|season|episode/.test(s))return 'SERIES';
+ if(/sport|bein|sports|football|soccer/.test(s))return 'SPORT';
+ if(/kids|child|cartoon|disney|nick/.test(s))return 'KIDS';
+ return 'LIVE';
 }
-
-function lang(language){
- const data={
- ar:['الرئيسية','أضف اشتراك IPTV الخاص بك للبدء.','إضافة اشتراك','الأقسام','اشتراكاتي'],
- fr:['Accueil','Ajoutez votre abonnement IPTV.','Ajouter abonnement','Catégories','Mes abonnements'],
- en:['Home','Add your IPTV subscription to start.','Add subscription','Categories','My subscriptions']
- };
- const d=data[language];
- document.documentElement.lang=language;
- document.documentElement.dir=language==='ar'?'rtl':'ltr';
- ['welcome','description','add','categories','subscriptions'].forEach((id,i)=>{
-  document.getElementById(id).textContent=d[i];
- });
+function addPlaylist(){
+ const url=document.getElementById('playlist').value.trim(),status=document.getElementById('status');
+ if(!/^https?:\/\//i.test(url)){status.textContent='أدخل رابط HTTP أو HTTPS صحيح.';return}
+ if(!window.AndroidIPTV){status.textContent='جسر Android غير متوفر. افتح التطبيق على Android.';return}
+ status.textContent='جاري تحميل القائمة...';
+ setTimeout(()=>{
+  try{
+   const raw=AndroidIPTV.loadPlaylist(url);
+   if(raw.startsWith('ERROR:')){status.textContent='تعذر تحميل القائمة: '+raw;return}
+   const parsed=JSON.parse(raw);
+   if(!parsed.length){status.textContent='القائمة فارغة أو غير مدعومة.';return}
+   channels=parsed.map((c,i)=>({...c,id:url+'_'+i,category:category(c.group,c.name)}));
+   playlists.push(url);document.getElementById('playlist').value='';
+   document.getElementById('playlistList').textContent=playlists.map((p,i)=>'اشتراك '+(i+1)+': '+p).join('\n');
+   status.textContent='تم تحميل '+channels.length+' قناة.';render();
+  }catch(e){status.textContent='خطأ في قراءة القائمة: '+e.message}
+ },30);
+}
+function filterCat(cat){selected=cat;document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));render()}
+function toggleFav(id){let f=saved();f=f.includes(id)?f.filter(x=>x!==id):[...f,id];localStorage.setItem('balin_favs',JSON.stringify(f));render()}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(),f=saved();
+ const list=channels.filter(c=>(selected==='ALL'||(selected==='FAVORITES'?f.includes(c.id):c.category===selected))&&(c.name+' '+c.group).toLowerCase().includes(q));
+ document.getElementById('channels').innerHTML=list.map(c=>'<div class="channel"><strong>'+escapeHtml(c.name)+'</strong><div class="muted">'+escapeHtml(c.group)+'</div><button onclick="play(\''+encodeURIComponent(c.url)+'\',\''+encodeURIComponent(c.name)+'\')">▶ تشغيل</button><button onclick="toggleFav(\''+c.id+'\')">'+(f.includes(c.id)?'★':'☆')+'</button></div>').join('')||'<p class="muted">لا توجد قنوات في هذا القسم.</p>';
+}
+function play(url,name){AndroidIPTV.playChannel(decodeURIComponent(url),decodeURIComponent(name))}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function lang(l){
+ const ar=l==='ar';document.documentElement.lang=l;document.documentElement.dir=ar?'rtl':'ltr';
+ document.getElementById('welcome').textContent=ar?'مرحبا بك في عالم الترفيه':l==='fr'?'Bienvenue dans le monde du divertissement':'Welcome to entertainment';
+ document.getElementById('home').textContent=ar?'الرئيسية':l==='fr'?'Accueil':'Home';
+ document.getElementById('desc').textContent=ar?'أدخل رابط قائمة M3U أو M3U8.':l==='fr'?'Entrez un lien de playlist M3U ou M3U8.':'Enter an M3U or M3U8 playlist URL.';
+ document.getElementById('add').textContent=ar?'تحميل الاشتراك':l==='fr'?'Charger abonnement':'Load playlist';
+ document.getElementById('sections').textContent=ar?'الأقسام':l==='fr'?'Catégories':'Categories';
+ document.getElementById('subs').textContent=ar?'اشتراكاتي':l==='fr'?'Mes abonnements':'My subscriptions';
+ document.getElementById('search').placeholder=ar?'ابحث عن قناة...':l==='fr'?'Rechercher une chaîne...':'Search channels...';
 }
 </script>
-
-</body>
-</html>
+<nav class="categories"><button onclick="lang('ar')">العربية</button><button onclick="lang('fr')">Français</button><button onclick="lang('en')">English</button></nav>
+</body></html>
