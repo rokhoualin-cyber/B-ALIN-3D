@@ -107,6 +107,33 @@ body{padding-bottom:94px}
 .bottom-nav .nav-add:hover{background:rgba(230,196,119,.22);color:#ffe4a5}
 @media(max-width:380px){.bottom-nav .nav-add{font-size:9px}.bottom-nav .nav-add .nav-icon{font-size:16px}}
 
+
+/* Personalisation: couleurs et fonds */
+body[data-theme="emerald"]{--accent:#70d6a1;--accent2:#268a69}
+body[data-theme="royal"]{--accent:#9db7ff;--accent2:#526fc2}
+body[data-theme="purple"]{--accent:#c6a0ff;--accent2:#8054bd}
+body[data-theme="gold"]{--accent:#e6c477;--accent2:#b88936}
+body{--accent:#e6c477;--accent2:#b88936}
+body[data-theme="emerald"] .logo,body[data-theme="emerald"] .hero h1 em,body[data-theme="emerald"] .panel h2,body[data-theme="emerald"] #sectionTitle{color:var(--accent)}
+body[data-theme="royal"] .logo,body[data-theme="royal"] .hero h1 em,body[data-theme="royal"] .panel h2,body[data-theme="royal"] #sectionTitle{color:var(--accent)}
+body[data-theme="purple"] .logo,body[data-theme="purple"] .hero h1 em,body[data-theme="purple"] .panel h2,body[data-theme="purple"] #sectionTitle{color:var(--accent)}
+body[data-theme="gold"] .logo,body[data-theme="gold"] .hero h1 em,body[data-theme="gold"] .panel h2,body[data-theme="gold"] #sectionTitle{color:var(--accent)}
+body[data-bg="mosque"]{background-image:linear-gradient(180deg,rgba(3,10,24,.82),rgba(3,10,24,.94)),url('https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center;background-attachment:fixed}
+body[data-bg="desert"]{background-image:linear-gradient(180deg,rgba(3,10,24,.78),rgba(3,10,24,.94)),url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center;background-attachment:fixed}
+body[data-bg="architecture"]{background-image:linear-gradient(180deg,rgba(3,10,24,.80),rgba(3,10,24,.94)),url('https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=1800&q=85');background-size:cover;background-position:center;background-attachment:fixed}
+body[data-bg="none"]{background-image:radial-gradient(ellipse at 12% 8%,rgba(20,91,145,.34),transparent 34%),radial-gradient(ellipse at 88% 22%,rgba(145,105,39,.16),transparent 30%),linear-gradient(145deg,#050b18 0%,#09182b 48%,#050d1b 100%)}
+.theme-swatches{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 16px}
+.theme-choice{border:1px solid #60758b;background:#102541;color:white;border-radius:10px;padding:9px 12px;font-size:12px}
+.theme-choice.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--accent)}
+.bg-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 15px}
+.bg-choice{min-height:76px;border:1px solid #71849b;border-radius:12px;color:#fff;font-weight:bold;text-shadow:0 2px 5px #000;background-size:cover;background-position:center;overflow:hidden}
+.bg-choice.active{outline:2px solid var(--accent);outline-offset:2px}
+.bg-choice[data-bg-choice="mosque"]{background-image:linear-gradient(#06132655,#06132699),url('https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=500&q=70')}
+.bg-choice[data-bg-choice="desert"]{background-image:linear-gradient(#06132655,#06132699),url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=500&q=70')}
+.bg-choice[data-bg-choice="architecture"]{background-image:linear-gradient(#06132655,#06132699),url('https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=500&q=70')}
+.bg-choice[data-bg-choice="none"]{background:linear-gradient(135deg,#071326,#17466a)}
+@media(max-width:420px){.bg-previews{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -162,7 +189,22 @@ body{padding-bottom:94px}
  </section>
 
  <section id="settingsPanel" class="panel hidden">
-  <h2>Paramètres de l’application</h2>
+  <h2>Personnaliser l’apparence</h2>
+  <p class="small">Choisissez les couleurs et les images de fond de votre application.</p>
+  <label>Couleur du thème</label>
+  <div class="theme-swatches">
+   <button class="theme-choice active" data-theme-choice="gold" onclick="setTheme('gold',this)">Or</button>
+   <button class="theme-choice" data-theme-choice="emerald" onclick="setTheme('emerald',this)">Vert émeraude</button>
+   <button class="theme-choice" data-theme-choice="royal" onclick="setTheme('royal',this)">Bleu royal</button>
+   <button class="theme-choice" data-theme-choice="purple" onclick="setTheme('purple',this)">Violet</button>
+  </div>
+  <label>Image d’arrière-plan</label>
+  <div class="bg-previews">
+   <button class="bg-choice active" data-bg-choice="none" onclick="setBackground('none',this)">Fond classique</button>
+   <button class="bg-choice" data-bg-choice="mosque" onclick="setBackground('mosque',this)">Mosquées</button>
+   <button class="bg-choice" data-bg-choice="desert" onclick="setBackground('desert',this)">Paysages arabes</button>
+   <button class="bg-choice" data-bg-choice="architecture" onclick="setBackground('architecture',this)">Architecture islamique</button>
+  </div>
   <label>Format des cartes</label>
   <select id="cardSize" onchange="changeCardSize()">
    <option value="normal">Normal</option>
@@ -214,6 +256,25 @@ function showSettings(){
  document.getElementById("connectPanel").classList.add("hidden");
 }
 
+function setTheme(theme,button){
+ document.body.dataset.theme=theme;
+ document.querySelectorAll("[data-theme-choice]").forEach(el=>el.classList.toggle("active",el===button));
+ try{localStorage.setItem("balin-theme",theme);}catch(e){}
+}
+function setBackground(bg,button){
+ document.body.dataset.bg=bg;
+ document.querySelectorAll("[data-bg-choice]").forEach(el=>el.classList.toggle("active",el===button));
+ try{localStorage.setItem("balin-background",bg);}catch(e){}
+}
+function loadAppearance(){
+ try{
+  const theme=localStorage.getItem("balin-theme")||"gold";
+  const bg=localStorage.getItem("balin-background")||"none";
+  document.body.dataset.theme=theme;document.body.dataset.bg=bg;
+  document.querySelectorAll("[data-theme-choice]").forEach(el=>el.classList.toggle("active",el.dataset.themeChoice===theme));
+  document.querySelectorAll("[data-bg-choice]").forEach(el=>el.classList.toggle("active",el.dataset.bgChoice===bg));
+ }catch(e){}
+}
 function changeProvider(){
  const type=document.getElementById("provider").value;
  document.getElementById("m3uFields").classList.toggle("hidden",type!=="m3u");
@@ -447,6 +508,7 @@ document.addEventListener("keydown",function(e){
 });
 
 window.addEventListener("load",function(){
+ loadAppearance();
  setTimeout(loadDefaultChannels,500);
 });
 </script>
