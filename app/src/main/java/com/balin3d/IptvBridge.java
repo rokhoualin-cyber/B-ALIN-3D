@@ -27,47 +27,69 @@ public class IptvBridge {
 
     @JavascriptInterface
     public void openStreamingService(String service) {
-        String packageName;
+        String[] packageNames;
         String website;
 
         switch (service == null ? "" : service.toLowerCase(java.util.Locale.ROOT)) {
             case "netflix":
-                packageName = "com.netflix.mediaclient";
+                packageNames = new String[] {
+                        "com.netflix.ninja",
+                        "com.netflix.mediaclient"
+                };
                 website = "https://www.netflix.com/";
                 break;
             case "prime":
-                packageName = "com.amazon.avod.thirdpartyclient";
+                packageNames = new String[] {
+                        "com.amazon.amazonvideo.livingroom",
+                        "com.amazon.firebat",
+                        "com.amazon.avod",
+                        "com.amazon.avod.thirdpartyclient"
+                };
                 website = "https://www.primevideo.com/";
                 break;
             case "disney":
-                packageName = "com.disney.disneyplus";
+                packageNames = new String[] {
+                        "com.disney.disneyplus"
+                };
                 website = "https://www.disneyplus.com/";
                 break;
             case "paramount":
-                packageName = "com.cbs.app";
+                packageNames = new String[] {
+                        "com.cbs.ott",
+                        "com.cbs.app",
+                        "com.cbs.ca"
+                };
                 website = "https://www.paramountplus.com/";
                 break;
             case "hulu":
-                packageName = "com.hulu.plus";
+                packageNames = new String[] {
+                        "com.hulu.livingroomplus",
+                        "com.hulu.plus"
+                };
                 website = "https://www.hulu.com/";
                 break;
             case "peacock":
-                packageName = "com.peacocktv.peacockandroid";
+                packageNames = new String[] {
+                        "com.peacocktv.peacockandroid",
+                        "com.peacock.peacockfiretv"
+                };
                 website = "https://www.peacocktv.com/";
                 break;
             default:
                 return;
         }
 
-        try {
-            Intent appIntent = context.getPackageManager()
-                    .getLaunchIntentForPackage(packageName);
-            if (appIntent != null) {
-                context.startActivity(appIntent);
-                return;
+        for (String packageName : packageNames) {
+            try {
+                Intent appIntent = context.getPackageManager()
+                        .getLaunchIntentForPackage(packageName);
+                if (appIntent != null) {
+                    context.startActivity(appIntent);
+                    return;
+                }
+            } catch (Exception ignored) {
+                // Try the next official app variant, then the service website.
             }
-        } catch (Exception ignored) {
-            // Fall back to the official website if the app cannot be launched.
         }
 
         try {
@@ -75,7 +97,7 @@ public class IptvBridge {
             webIntent.addCategory(Intent.CATEGORY_BROWSABLE);
             context.startActivity(webIntent);
         } catch (Exception ignored) {
-            // No compatible browser or app is available on this device.
+            // No compatible browser or streaming app is available on this device.
         }
     }
 
