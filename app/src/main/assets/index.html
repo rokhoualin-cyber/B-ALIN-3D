@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -115,36 +115,36 @@ body{padding-bottom:94px}
  <div class="brand-lockup"><div class="brand-mark">B<span>3D</span></div><div><div class="logo">B-ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
 </header>
 
-<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> YOUR WORLD OF ENTERTAINMENT</span><h1>كل الترفيه، <em>في مكان واحد</em></h1><p>اكتشف القنوات المباشرة والرياضة والأفلام والمسلسلات من قوائم البث المتاحة.</p><div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ استكشف القنوات المجانية</button><button class="secondary" onclick="showConnect()">＋ ربط اشتراكك</button></div></div><div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">B<span>3D</span></div><div class="orbit-dot"></div></div><div class="stats"><div class="stat"><b>01</b><span>قنوات عالمية</span></div><div class="stat"><b>02</b><span>قنوات جزائرية</span></div><div class="stat"><b>03</b><span>مجاني واشتراكات</span></div></div></section>
+<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> YOUR WORLD OF ENTERTAINMENT</span><h1>Tout votre divertissement, <em>au même endroit</em></h1><p>Retrouvez la TV en direct, le sport, les films et les séries dans vos playlists.</p><div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ Explorer les chaînes gratuites</button><button class="secondary" onclick="showConnect()">＋ Connecter une playlist</button></div></div><div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">B<span>3D</span></div><div class="orbit-dot"></div></div><div class="stats"><div class="stat"><b>01</b><span>قنوات عالمية</span></div><div class="stat"><b>02</b><span>قنوات جزائرية</span></div><div class="stat"><b>03</b><span>مجاني واشتراكات</span></div></div></section>
 
-<nav class="bottom-nav" aria-label="التنقل الرئيسي">
- <button class="nav-settings" onclick="showSettings()" aria-label="الإعدادات"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
- <button class="nav-add" onclick="showConnect()" aria-label="إضافة اشتراك"><span class="nav-icon">＋</span><span>إضافة اشتراك</span></button>
+<nav class="bottom-nav" aria-label="Navigation principale">
+ <button class="nav-settings" onclick="showSettings()" aria-label="Paramètres"><span class="nav-icon">⚙</span><span>Paramètres</span></button>
+ <button class="nav-add" onclick="showConnect()" aria-label="Add playlist"><span class="nav-icon">＋</span><span>Add playlist</span></button>
  <button class="tab active" onclick="selectSection('live',this)"><span class="nav-icon">▣</span><span>LIVE TV</span></button>
- <button class="tab" onclick="selectSection('movie',this)"><span class="nav-icon">▤</span><span>الأفلام</span></button>
- <button class="tab" onclick="selectSection('series',this)"><span class="nav-icon">▥</span><span>المسلسلات</span></button>
- <button class="tab" onclick="selectSection('kids',this)"><span class="nav-icon">✦</span><span>الأطفال</span></button>
+ <button class="tab" onclick="selectSection('movie',this)"><span class="nav-icon">▤</span><span>Films</span></button>
+ <button class="tab" onclick="selectSection('series',this)"><span class="nav-icon">▥</span><span>Séries</span></button>
+ <button class="tab" onclick="selectSection('kids',this)"><span class="nav-icon">✦</span><span>Enfants</span></button>
  <button class="tab" onclick="selectSection('sport',this)"><span class="nav-icon">⚽</span><span>SPORT</span></button>
 </nav>
 
 <main>
- <div class="section-toolbar"><div><span class="eyebrow">DISCOVER</span><h2 class="toolbar-title">اكتشف المحتوى</h2></div><div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="search" placeholder="ابحث عن قناة أو بلد..." oninput="renderItems()"></div><button class="secondary" onclick="showConnect()">＋ إضافة اشتراك</button></div></div>
+ <div class="section-toolbar"><div><span class="eyebrow">DISCOVER</span><h2 class="toolbar-title">Découvrir</h2></div><div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="search" placeholder="Rechercher une chaîne ou un pays..." oninput="renderItems()"></div><button class="secondary" onclick="showConnect()">＋ Add playlist</button></div></div>
 
  <section class="panel">
-  <h2>حالة القنوات</h2>
-  <div id="status" class="status">جاري تجهيز قائمة القنوات...</div>
-  <div id="count" class="small">لم يتم تحميل القنوات بعد.</div>
+  <h2>État des chaînes</h2>
+  <div id="status" class="status">Préparation de la playlist...</div>
+  <div id="count" class="small">Aucune chaîne chargée pour le moment.</div>
  </section>
 
  <section id="connectPanel" class="panel hidden">
-  <h2>إضافة اشتراك IPTV</h2>
+  <h2>Add playlist IPTV</h2>
   <select id="provider" onchange="changeProvider()">
-   <option value="m3u">M3U / M3U8</option>
+   <option value="m3u">M3U / M3U8 — Playlist URL</option>
    <option value="xtream">Xtream Codes</option>
    <option value="stalker">Stalker / MAG</option>
   </select>
   <div id="m3uFields" style="margin-top:12px">
-   <input id="m3uUrl" placeholder="رابط M3U أو M3U8">
+   <input id="m3uUrl" placeholder="URL de la playlist M3U / M3U8">
   </div>
   <div id="xtreamFields" class="form-grid hidden" style="margin-top:12px">
    <input id="server" placeholder="Server URL">
@@ -153,39 +153,39 @@ body{padding-bottom:94px}
   </div>
   <div id="stalkerFields" class="form-grid hidden" style="margin-top:12px">
    <input id="portal" placeholder="Portal URL">
-   <input id="mac" placeholder="MAC Address">
+   <input id="mac" placeholder="Adresse MAC">
   </div>
   <div class="actions">
-   <button class="btn" onclick="connectProvider()">اتصال</button>
-   <button class="secondary" onclick="hideConnect()">إغلاق</button>
+   <button class="btn" onclick="connectProvider()">Connecter</button>
+   <button class="secondary" onclick="hideConnect()">Fermer</button>
   </div>
  </section>
 
  <section id="settingsPanel" class="panel hidden">
-  <h2>إعدادات التطبيق</h2>
-  <label>لغة الواجهة</label>
+  <h2>Paramètres de l’application</h2>
+  <label>Langue de l’interface</label>
   <select id="language">
-   <option value="ar">العربية</option>
-   <option value="fr">Français</option>
+   
+   <label>Format des cartes</label><option value="fr">Français</option>
   </select>
   <p></p>
-  <label>حجم عرض القنوات</label>
+  
   <select id="cardSize" onchange="changeCardSize()">
-   <option value="normal">عادي</option>
-   <option value="compact">صغير</option>
+   <option value="normal">Normal</option>
+   <option value="compact">Compact</option>
   </select>
   <div class="actions">
-   <button class="secondary" onclick="loadDefaultChannels()">تحديث القنوات</button>
-   <button class="secondary" onclick="showConnect()">إدارة الاشتراكات</button>
-   <button class="secondary" onclick="resetSettings()">إعادة ضبط الإعدادات</button>
+   <button class="secondary" onclick="loadDefaultChannels()">Actualiser les chaînes</button>
+   <button class="secondary" onclick="showConnect()">Gérer les playlists</button>
+   <button class="secondary" onclick="resetSettings()">Réinitialiser les paramètres</button>
   </div>
-  <p class="small">B-ALIN 3D — قد تتوقف بعض القنوات أو تكون محجوبة حسب البلد وحقوق البث.</p>
+  <p class="small">B-ALIN 3D — Certaines chaînes peuvent être indisponibles selon votre région et les droits de diffusion.</p>
  </section>
 
- <div class="content-heading"><h2 id="sectionTitle">جميع القنوات</h2><span class="content-caption">اختر قناة لبدء المشاهدة</span></div>
+ <div class="content-heading"><h2 id="sectionTitle">Toutes les chaînes</h2><span class="content-caption">Sélectionnez une chaîne pour commencer</span></div>
  <div id="content" class="cards"></div>
- <p id="empty" class="status">جاري تحميل القنوات...</p>
- <button id="loadMore" class="secondary hidden" onclick="showMore()">عرض المزيد من القنوات</button>
+ <p id="empty" class="status">Chargement des chaînes...</p>
+ <button id="loadMore" class="secondary hidden" onclick="showMore()">Afficher plus de chaînes</button>
 </main>
 
 <footer>B-ALIN 3D · IPTV</footer>
@@ -230,13 +230,13 @@ function changeProvider(){
 function loadDefaultChannels(){
  if(loading)return;
  loading=true;
- message("جاري تحميل قائمة القنوات المجانية من المصدر...");
- document.getElementById("empty").textContent="يرجى الانتظار...";
+ message("Chargement de la playlist gratuite...");
+ document.getElementById("empty").textContent="Veuillez patienter...";
  document.getElementById("empty").style.display="block";
 
  try{
   if(!window.AndroidIPTV || !AndroidIPTV.loadPlaylist){
-   message("محرك التطبيق غير متصل. تحقق من نسخة التطبيق.");
+   message("Le moteur du lecteur est indisponible. Vérifiez la version de l’application.");
    loading=false;
    return;
   }
@@ -245,8 +245,8 @@ function loadDefaultChannels(){
   const items=JSON.parse(result||"[]");
 
   if(!Array.isArray(items)||!items.length){
-   message("لم يتم تحميل القنوات. تحقق من الإنترنت وحاول مرة أخرى.");
-   document.getElementById("empty").textContent="لم يتم العثور على قنوات.";
+   message("Impossible de charger les chaînes. Vérifiez votre connexion Internet.");
+   document.getElementById("empty").textContent="Aucune chaîne trouvée.";
    loading=false;
    return;
   }
@@ -255,22 +255,22 @@ function loadDefaultChannels(){
   currentSection="all";
   visibleLimit=180;
   document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
-  document.querySelector(".tab").classList.add("active");
-  document.getElementById("sectionTitle").textContent="جميع القنوات";
+  document.querySelector('.tab[onclick*="live"]').classList.add("active");
+  document.getElementById("sectionTitle").textContent="Toutes les chaînes";
   document.getElementById("search").value="";
   renderItems();
-  message("تم تحميل "+items.length+" قناة أو بث من القائمة.");
-  document.getElementById("count").textContent="عدد العناصر المحمّلة: "+items.length;
+  message("Chargement terminé : "+items.length+" chaîne(s) ou flux depuis la playlist.");
+  document.getElementById("count").textContent="Éléments chargés : "+items.length;
  }catch(e){
   message("تعذر التحميل. تحقق من اتصال الإنترنت وحاول مجدداً.");
-  document.getElementById("empty").textContent="تعذر تحميل القنوات.";
+  document.getElementById("empty").textContent="Échec du chargement des chaînes.";
  }
  loading=false;
 }
 
 function connectProvider(){
  const type=document.getElementById("provider").value;
- message("جاري الاتصال بالاشتراك...");
+ message("Connexion à la playlist...");
  try{
   if(!window.AndroidIPTV){
    message("محرك التطبيق غير متصل.");
@@ -281,26 +281,26 @@ function connectProvider(){
 
   if(type==="m3u"){
    const url=document.getElementById("m3uUrl").value.trim();
-   if(!url){message("أدخل رابط القائمة أولاً.");return;}
+   if(!url){message("Saisissez d’abord l’URL de la playlist.");return;}
    result=AndroidIPTV.loadPlaylist(url);
   }else if(type==="xtream"){
    const server=document.getElementById("server").value.trim();
    const user=document.getElementById("username").value.trim();
    const pass=document.getElementById("password").value;
-   if(!server||!user||!pass){message("أكمل بيانات Xtream.");return;}
+   if(!server||!user||!pass){message("Veuillez compléter les identifiants Xtream.");return;}
    result=AndroidIPTV.loadXtream(server,user,pass);
   }else{
    const portal=document.getElementById("portal").value.trim();
    const mac=document.getElementById("mac").value.trim();
-   if(!portal||!mac){message("أدخل Portal وMAC.");return;}
+   if(!portal||!mac){message("Saisissez le Portal et l’adresse MAC.");return;}
    result=AndroidIPTV.loadStalker(portal,mac);
   }
 
   const items=JSON.parse(result||"[]");
   if(!items.length){
    message(type==="stalker"
-    ?"لم يرجع محرك Stalker قنوات بعد. دعم جلب القنوات يحتاج إصلاحاً في المحرك."
-    :"لم يتم العثور على محتوى. تحقق من بيانات الاشتراك.");
+    ?"Le moteur Stalker n’a pas encore renvoyé de chaînes. La prise en charge doit être complétée dans le moteur."
+    :"Aucun contenu trouvé. Vérifiez les identifiants de votre playlist.");
    return;
   }
 
@@ -308,11 +308,11 @@ function connectProvider(){
   currentSection="all";
   visibleLimit=180;
   renderItems();
-  message("تم تحميل "+items.length+" عنصر من اشتراكك.");
-  document.getElementById("count").textContent="عدد العناصر المحمّلة: "+items.length;
+  message("Chargement terminé : "+items.length+" élément(s) depuis votre playlist.");
+  document.getElementById("count").textContent="Éléments chargés : "+items.length;
   hideConnect();
  }catch(e){
-  message("تعذر الاتصال. تحقق من البيانات والإنترنت.");
+  message("Connexion impossible. Vérifiez les informations et Internet.");
  }
 }
 
@@ -333,15 +333,15 @@ function selectSection(section,button){
  button.classList.add("active");
 
  const titles={
-  all:"جميع القنوات",
-  algeria:"القنوات الجزائرية",
-  arabic:"القنوات العربية",
-  sport:"القنوات الرياضية",
-  kids:"قنوات الأطفال",
-  movie:"الأفلام",
-  series:"المسلسلات",
-  live:"LIVE TV · جميع القنوات",
-  news:"قنوات الأخبار"
+  all:"Toutes les chaînes",
+  algeria:"Chaînes algériennes",
+  arabic:"Chaînes arabophones",
+  sport:"Chaînes sportives",
+  kids:"Chaînes jeunesse",
+  movie:"Films",
+  series:"Séries",
+  live:"LIVE TV · Toutes les chaînes",
+  news:"Chaînes d’information"
  };
  document.getElementById("sectionTitle").textContent=titles[section];
  renderItems();
@@ -395,12 +395,12 @@ function renderItems(){
   }
 
   const name=document.createElement("strong");
-  name.textContent=item.name||"قناة بدون اسم";
+  name.textContent=item.name||"Chaîne sans nom";
   card.appendChild(name);
 
   const group=document.createElement("div");
   group.className="small";
-  group.textContent=item.group||item.country||"قناة";
+  group.textContent=item.group||item.country||"Chaîne";
   card.appendChild(group);
 
   card.onclick=()=>playItem(item);
@@ -409,13 +409,13 @@ function renderItems(){
 
  document.getElementById("empty").style.display=filtered.length?"none":"block";
  document.getElementById("empty").textContent=
-  allItems.length?"لا توجد قنوات في هذا القسم. جرّب البحث أو قسم جميع القنوات.":"لا توجد قنوات محمّلة.";
+  allItems.length?"Aucune chaîne dans cette catégorie. Essayez la recherche ou Toutes les chaînes.":"Aucune chaîne chargée.";
 
  const more=document.getElementById("loadMore");
  more.classList.toggle("hidden",filtered.length<=visibleLimit);
 
  document.getElementById("count").textContent=
-  "النتائج: "+filtered.length+" — المعروض: "+shown.length;
+  "Résultats : "+filtered.length+" — affichés : "+shown.length;
 }
 
 function showMore(){
@@ -424,11 +424,11 @@ function showMore(){
 }
 
 function playItem(item){
- if(!item.url){message("رابط التشغيل غير متوفر.");return;}
+ if(!item.url){message("URL de lecture indisponible.");return;}
  try{
   AndroidIPTV.playChannel(item.url,item.name||"B-ALIN 3D");
  }catch(e){
-  message("تعذر فتح المشغل.");
+  message("Impossible d’ouvrir le lecteur.");
  }
 }
 
@@ -441,8 +441,8 @@ function changeCardSize(){
 function resetSettings(){
  document.getElementById("cardSize").value="normal";
  changeCardSize();
- document.getElementById("language").value="ar";
- message("تمت إعادة ضبط خيارات العرض.");
+ document.getElementById("language").value="fr";
+ message("Les paramètres d’affichage ont été réinitialisés.");
 }
 
 document.addEventListener("keydown",function(e){
