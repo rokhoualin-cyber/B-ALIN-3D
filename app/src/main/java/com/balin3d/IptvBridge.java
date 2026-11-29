@@ -3,6 +3,7 @@ package com.balin3d;
 
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.webkit.JavascriptInterface;
 
 import org.json.JSONArray;
@@ -22,6 +23,60 @@ public class IptvBridge {
 
     public IptvBridge(Context context) {
         this.context = context;
+    }
+
+    @JavascriptInterface
+    public void openStreamingService(String service) {
+        String packageName;
+        String website;
+
+        switch (service == null ? "" : service.toLowerCase(java.util.Locale.ROOT)) {
+            case "netflix":
+                packageName = "com.netflix.mediaclient";
+                website = "https://www.netflix.com/";
+                break;
+            case "prime":
+                packageName = "com.amazon.avod.thirdpartyclient";
+                website = "https://www.primevideo.com/";
+                break;
+            case "disney":
+                packageName = "com.disney.disneyplus";
+                website = "https://www.disneyplus.com/";
+                break;
+            case "paramount":
+                packageName = "com.cbs.app";
+                website = "https://www.paramountplus.com/";
+                break;
+            case "hulu":
+                packageName = "com.hulu.plus";
+                website = "https://www.hulu.com/";
+                break;
+            case "peacock":
+                packageName = "com.peacocktv.peacockandroid";
+                website = "https://www.peacocktv.com/";
+                break;
+            default:
+                return;
+        }
+
+        try {
+            Intent appIntent = context.getPackageManager()
+                    .getLaunchIntentForPackage(packageName);
+            if (appIntent != null) {
+                context.startActivity(appIntent);
+                return;
+            }
+        } catch (Exception ignored) {
+            // Fall back to the official website if the app cannot be launched.
+        }
+
+        try {
+            Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(website));
+            webIntent.addCategory(Intent.CATEGORY_BROWSABLE);
+            context.startActivity(webIntent);
+        } catch (Exception ignored) {
+            // No compatible browser or app is available on this device.
+        }
     }
 
     @JavascriptInterface
