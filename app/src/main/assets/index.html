@@ -628,6 +628,7 @@ const DEFAULT_PLAYLIST =
  "https://iptv-org.github.io/iptv/index.m3u";
 
 let allItems=[];
+let featuredHomeItem=null;
 let currentSection="all";
 let visibleLimit=180;
 let loading=false;
@@ -652,11 +653,35 @@ function message(text){
 
 function showWorkspace(){
  const main=document.getElementById("mediaMain");
+ const hero=document.getElementById("homeHero");
+ const library=document.getElementById("homeLibrary");
  if(main)main.classList.remove("hidden");
- const hero=document.querySelector(".hero");
  if(hero)hero.classList.add("hidden");
+ if(library)library.classList.add("hidden");
  const gallery=document.querySelector(".visual-gallery");
  if(gallery)gallery.classList.add("hidden");
+}
+function showHome(){
+ const main=document.getElementById("mediaMain");
+ const hero=document.getElementById("homeHero");
+ const library=document.getElementById("homeLibrary");
+ const connect=document.getElementById("connectPanel");
+ const settings=document.getElementById("settingsPanel");
+ if(main)main.classList.add("hidden");
+ if(hero)hero.classList.remove("hidden");
+ if(library)library.classList.remove("hidden");
+ if(connect)connect.classList.add("hidden");
+ if(settings)settings.classList.add("hidden");
+ window.scrollTo(0,0);
+}
+function openHomeSection(section){
+ const buttons=Array.from(document.querySelectorAll(".bottom-nav .tab"));
+ const button=buttons.find(el=>(el.getAttribute("onclick")||"").includes("selectSection('"+section+"'"));
+ selectSection(section,button||null);
+}
+function playFeaturedOrLive(){
+ if(featuredHomeItem){playItem(featuredHomeItem);return;}
+ loadDefaultChannels();
 }
 
 function showConnect(){
@@ -716,7 +741,8 @@ function changeProvider(){
 function loadDefaultChannels(){
  // Les chaînes restent exclusivement dans l'écran LIVE TV.
  document.getElementById("mediaMain").classList.remove("hidden");
- document.querySelector(".hero").classList.add("hidden");
+ document.getElementById("homeHero").classList.add("hidden");
+ const homeLibrary=document.getElementById("homeLibrary");if(homeLibrary)homeLibrary.classList.add("hidden");
  const gallery=document.querySelector(".visual-gallery");if(gallery)gallery.classList.add("hidden");
  currentSection="live";
  document.querySelectorAll(".bottom-nav .tab").forEach(b=>b.classList.remove("active"));
@@ -747,6 +773,7 @@ function loadDefaultChannels(){
   }
 
   allItems=items;
+  renderHomeLibrary();
   currentSection="live";
   visibleLimit=180;
   document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
@@ -800,6 +827,7 @@ function connectProvider(){
   }
 
   allItems=items;
+  renderHomeLibrary();
   currentSection="all";
   visibleLimit=180;
   renderItems();
