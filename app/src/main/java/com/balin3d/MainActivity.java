@@ -15,14 +15,21 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
+
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
 
         webView.setWebViewClient(new WebViewClient());
-        webView.loadUrl("file:///android_asset/index.html");
+
+        webView.addJavascriptInterface(
+                new IptvBridge(webView),
+                "AndroidIPTV"
+        );
 
         setContentView(webView);
+
+        webView.loadUrl("file:///android_asset/index.html");
     }
 
     @Override
