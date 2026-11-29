@@ -1,8 +1,12 @@
 package com.balin3d;
 
+import android.content.Context;
+import android.content.Intent;
 import android.webkit.JavascriptInterface;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
+
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -13,11 +17,16 @@ import java.nio.charset.StandardCharsets;
 
 public class IptvBridge {
 
+    private final Context context;
+
+    public IptvBridge(Context context) {
+        this.context = context;
+    }
+
     @JavascriptInterface
     public String loadPlaylist(String address) {
         try {
-            String content = fetch(address);
-            return parseM3U(content).toString();
+            return parseM3U(fetch(address)).toString();
         } catch (Exception e) {
             return "[]";
         }
@@ -27,22 +36,23 @@ public class IptvBridge {
     public String loadXtream(String server, String username, String password) {
         try {
             String base = server.trim().replaceAll("/+$", "");
-            String api = base + "/player_api.php?username="
+
+            String check = base + "/player_api.php?username="
                     + enc(username) + "&password=" + enc(password);
 
-            JSONObject data = new JSONObject(fetch(api));
-            JSONArray channels = new JSONArray();
+            JSONObject account = new JSONObject(fetch(check));
 
-            addStreams(channels, base, username, password,
+            if (!account.has("user_info")) return "[]";
+
+            JSONArray result = new JSONArray();
+
+            addStreams(result, base, username, password,
                     "live", "get_live_streams");
 
-            addStreams(channels, base, username, password,
+            addStreams(result, base, username, password,
                     "movie", "get_vod_streams");
 
-            addStreams(channels, base, username, password,
-                    "series", "get_series");
-
-            return channels.toString();
+            return result.toString();
 
         } catch (Exception e) {
             return "[]";
@@ -62,38 +72,31 @@ public class IptvBridge {
         for (int i = 0; i < items.length(); i++) {
             JSONObject item = items.getJSONObject(i);
 
-            String id = item.optString("stream_id",
-                    item.optString("series_id", ""));
+            String id = item.optString("stream_id", "");
             String name = item.optString("name", "Unknown");
             String logo = item.optString("stream_icon", "");
-            String category = item.optString("category_name", type);
+            String group = item.optString("category_name", type);
+            String extension = item.optString("container_extension",
+                    type.equals("live") ? "ts" : "mp4");
 
-            String extension = type.equals("movie") ? ".mp4" : ".ts";
-            String path;
-
-            if (type.equals("series")) {
-                path = server + "/series/" + enc(user) + "/"
-                        + enc(pass) + "/" + id + ".mp4";
-            } else if (type.equals("movie")) {
-                path = server + "/movie/" + enc(user) + "/"
-                        + enc(pass) + "/" + id + extension;
-            } else {
-                path = server + "/live/" + enc(user) + "/"
-                        + enc(pass) + "/" + id + extension;
-            }
+            String path = server + "/" + type + "/"
+                    + enc(user) + "/" + enc(pass) + "/"
+                    + id + "." + extension;
 
             JSONObject channel = new JSONObject();
             channel.put("name", name);
-            channel.put("group", category);
+            channel.put("group", group);
             channel.put("logo", logo);
             channel.put("url", path);
             channel.put("type", type);
+
             output.put(channel);
         }
     }
 
     private JSONArray parseM3U(String content) throws Exception {
         JSONArray result = new JSONArray();
+
         String name = "Channel";
         String group = "Live";
         String logo = "";
@@ -103,7 +106,8 @@ public class IptvBridge {
 
             if (line.startsWith("#EXTINF")) {
                 int comma = line.lastIndexOf(',');
-                name = comma >= 0 ? line.substring(comma + 1).trim()
+                name = comma >= 0
+                        ? line.substring(comma + 1).trim()
                         : "Channel";
 
                 group = getAttribute(line, "group-title");
@@ -116,18 +120,23 @@ public class IptvBridge {
                 item.put("logo", logo);
                 item.put("url", line);
                 item.put("type", "live");
+
                 result.put(item);
             }
         }
+
         return result;
     }
 
     private String getAttribute(String line, String key) {
         String marker = key + "=\"";
         int start = line.indexOf(marker);
+
         if (start < 0) return "";
+
         start += marker.length();
         int end = line.indexOf('"', start);
+
         return end < 0 ? "" : line.substring(start, end);
     }
 
@@ -139,16 +148,22 @@ public class IptvBridge {
         connection.setReadTimeout(20000);
         connection.setRequestProperty("User-Agent", "B-ALIN-3D");
 
-        try (InputStream stream = connection.getInputStream();
-             BufferedReader reader = new BufferedReader(
-                     new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+        try {
+            InputStream stream = connection.getInputStream();
+
+            BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(stream, StandardCharsets.UTF_8));
 
             StringBuilder result = new StringBuilder();
             String line;
+
             while ((line = reader.readLine()) != null) {
                 result.append(line).append('\n');
             }
+
+            reader.close();
             return result.toString();
+
         } finally {
             connection.disconnect();
         }
@@ -160,6 +175,9 @@ public class IptvBridge {
 
     @JavascriptInterface
     public void playChannel(String streamUrl, String title) {
-        // تشغيل القناة يتم عبر PlayerActivity في MainActivity.
+        Intent intent = new Intent(context, PlayerActivity.class);
+        intent.putExtra("url", streamUrl);
+        intent.putExtra("title", title);
+        context.startActivity(intent);
     }
 }
