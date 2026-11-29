@@ -101,6 +101,12 @@ body{padding-bottom:94px}
 .bottom-nav .tab:hover,.nav-settings:hover{color:#f5d995}
 @media(max-width:380px){.bottom-nav{gap:1px;padding-left:5px;padding-right:5px}.bottom-nav .tab,.nav-settings{font-size:9px}.nav-settings{flex-basis:54px}.bottom-nav .nav-icon{font-size:15px}}
 
+
+.bottom-nav .nav-add{min-width:0;flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 3px;border:1px solid rgba(230,196,119,.32);border-radius:10px;background:linear-gradient(145deg,rgba(230,196,119,.16),rgba(184,137,54,.06));color:#e6c477;font-size:10px;font-weight:700;white-space:nowrap}
+.bottom-nav .nav-add .nav-icon{font-size:18px;line-height:1.1}
+.bottom-nav .nav-add:hover{background:rgba(230,196,119,.22);color:#ffe4a5}
+@media(max-width:380px){.bottom-nav .nav-add{font-size:9px}.bottom-nav .nav-add .nav-icon{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -113,6 +119,7 @@ body{padding-bottom:94px}
 
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
  <button class="nav-settings" onclick="showSettings()" aria-label="الإعدادات"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
+ <button class="nav-add" onclick="showConnect()" aria-label="إضافة اشتراك"><span class="nav-icon">＋</span><span>إضافة اشتراك</span></button>
  <button class="tab active" onclick="selectSection('live',this)"><span class="nav-icon">▣</span><span>LIVE TV</span></button>
  <button class="tab" onclick="selectSection('movie',this)"><span class="nav-icon">▤</span><span>الأفلام</span></button>
  <button class="tab" onclick="selectSection('series',this)"><span class="nav-icon">▥</span><span>المسلسلات</span></button>
