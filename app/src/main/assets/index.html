@@ -154,6 +154,18 @@ body[data-bg="none"]{background-image:radial-gradient(ellipse at 12% 8%,rgba(20,
 .club-card img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
 @media(max-width:700px){.visual-gallery{width:94%}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.visual-card,.visual-card img{height:118px;min-height:118px}.club-card{flex-basis:122px}}
 
+
+/* Home screen: one dominant channel tile, no decorative photo gallery */
+.home-feature{min-height:48vh;max-width:1250px;display:grid;grid-template-columns:1fr minmax(230px,42%);align-items:center;gap:22px;padding:26px}
+.home-feature-copy{position:relative;z-index:2}
+.home-feature .hero-orbit,.home-feature .stats{display:none}
+.featured-channel{width:100%;min-height:300px;border:1px solid rgba(230,196,119,.72);border-radius:22px;background:radial-gradient(circle at 50% 38%,#214f7d 0,#102d4b 38%,#071629 78%);box-shadow:0 0 38px rgba(49,137,214,.18),inset 0 0 30px rgba(230,196,119,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff}
+.featured-icon{width:min(190px,65%);aspect-ratio:1;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#e6c477,#a87529);box-shadow:0 12px 40px #d7b56b44;color:#071326}
+.tv-glyph{font-size:clamp(64px,10vw,108px);font-weight:900;line-height:1}
+.featured-label{font-size:23px;font-weight:900;letter-spacing:3px;color:#f1d58f}
+.featured-sub{font-size:12px;color:#b7c8da}
+@media(max-width:700px){.home-feature{grid-template-columns:1fr;gap:18px;min-height:auto;padding:22px 17px}.home-feature-copy{order:1}.featured-channel{order:0;min-height:235px}.featured-icon{width:145px}.home-feature h1{font-size:27px}}
+
 </style>
 </head>
 <body>
@@ -162,7 +174,19 @@ body[data-bg="none"]{background-image:radial-gradient(ellipse at 12% 8%,rgba(20,
  <div class="brand-lockup"><div class="brand-mark">B<span>3D</span></div><div><div class="logo">B-ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
 </header>
 
-<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> YOUR WORLD OF ENTERTAINMENT</span><h1>Tout votre divertissement, <em>au même endroit</em></h1><p>Retrouvez la TV en direct, le sport, les films et les séries dans vos playlists.</p><div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ Explorer les chaînes gratuites</button><button class="secondary" onclick="showConnect()">＋ Add playlist</button></div></div><div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">B<span>3D</span></div><div class="orbit-dot"></div></div><div class="stats"><div class="stat"><b>01</b><span>Chaînes internationales</span></div><div class="stat"><b>02</b><span>Chaînes algériennes</span></div><div class="stat"><b>03</b><span>Gratuit et abonnements</span></div></div></section>
+<section class="hero home-feature">
+ <div class="home-feature-copy">
+  <span class="eyebrow"><i></i> B-ALIN 3D · IPTV</span>
+  <h1>Votre télévision, <em>en direct</em></h1>
+  <p>Accédez à vos chaînes et à vos playlists depuis une interface simple.</p>
+  <div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ Ouvrir LIVE TV</button><button class="secondary" onclick="showConnect()">＋ Add playlist</button></div>
+ </div>
+ <button class="featured-channel" onclick="loadDefaultChannels()" aria-label="Ouvrir les chaînes en direct">
+  <span class="featured-icon"><span class="tv-glyph">▶</span></span>
+  <span class="featured-label">LIVE TV</span>
+  <span class="featured-sub">Appuyez pour regarder</span>
+ </button>
+</section>
 
 
 <nav class="bottom-nav" aria-label="Navigation principale">
