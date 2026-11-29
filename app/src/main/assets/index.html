@@ -346,11 +346,11 @@ function loadDefaultChannels(){
   }
 
   allItems=items;
-  currentSection="all";
+  currentSection="live";
   visibleLimit=180;
   document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
   document.querySelector('.tab[onclick*="live"]').classList.add("active");
-  document.getElementById("sectionTitle").textContent="Toutes les chaînes";
+  document.getElementById("sectionTitle").textContent="LIVE TV · Toutes les chaînes";
   document.getElementById("search").value="";
   renderItems();
   message("Chargement terminé : "+items.length+" chaîne(s) ou flux depuis la playlist.");
