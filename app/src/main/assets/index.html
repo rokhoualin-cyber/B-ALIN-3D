@@ -3,54 +3,45 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071326">
 <title>B-ALIN 3D</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071326;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-header{height:70px;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;background:#0b1c34;border-bottom:1px solid #b9954b}
-.logo{font-size:24px;font-weight:bold;color:#e6c477;letter-spacing:2px}
-.logo span{color:white}
+body{margin:0;background:#071326;color:#fff;font-family:Arial,sans-serif}
+header{padding:15px 5%;background:#0b1c34;border-bottom:1px solid #c49b4c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#e6c477}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.top-btn{background:#172d4b;color:#e6c477;border:1px solid #a98643;padding:10px 15px;border-radius:10px}
-.hero{margin:22px auto;width:90%;max-width:1200px;min-height:220px;border-radius:18px;padding:35px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#071326 5%,#102c4c 65%,#172d43);border:1px solid #314765}
-.hero h1{font-size:32px;color:#e6c477;margin:0 0 12px}
-.hero p{color:#c3ccda;line-height:1.8}
-.sections{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:90%;max-width:1200px;margin:20px auto}
-.section{min-height:95px;border:1px solid #344a66;border-radius:14px;background:#102541;color:white;font-weight:bold;font-size:15px}
-.section.active,.section:hover{border-color:#e6c477;background:#1c3553;color:#f3d48c}
-.section span{display:block;font-size:25px;margin-bottom:8px;color:#e6c477}
-main{width:90%;max-width:1200px;margin:25px auto}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.btn{background:#c49b4c;color:#071326;border:0;padding:11px 16px;border-radius:9px;font-weight:bold}
+.secondary{background:#1b3554;color:white;border:1px solid #536985;padding:10px 14px;border-radius:9px}
+.hero{margin:20px auto;width:92%;padding:25px;border-radius:16px;background:linear-gradient(120deg,#102541,#071326);border:1px solid #344a66}
+.hero h1{color:#e6c477;margin:0 0 10px}
+.hero p{color:#c3ccda;line-height:1.7}
+nav{width:92%;margin:15px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tab{background:#102541;color:white;border:1px solid #344a66;border-radius:10px;padding:13px 5px;font-weight:bold}
+.tab.active,.tab:hover{border-color:#e6c477;color:#e6c477}
+main{width:92%;margin:20px auto}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
+input,select{background:#0b1c34;color:white;border:1px solid #3a506c;border-radius:9px;padding:13px;width:100%}
 .toolbar input{flex:1;min-width:180px}
-input,select{background:#0b1c34;color:white;border:1px solid #3a506c;border-radius:9px;padding:13px;width:100%;outline:none}
-input:focus{border-color:#e6c477}
-.panel{background:#0d2039;border:1px solid #263e5b;padding:20px;border-radius:15px;margin:18px 0}
+.panel{background:#0d2039;border:1px solid #263e5b;padding:17px;border-radius:13px;margin:15px 0}
 .panel h2{color:#e6c477;margin-top:0}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.action{background:#c49b4c;color:#071326;border:0;padding:13px 22px;border-radius:9px;font-weight:bold}
-.secondary{background:#1b3554;color:#fff;border:1px solid #536985;padding:12px 18px;border-radius:9px}
-.status{color:#c8d4e4;margin:12px 0;min-height:24px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
-.item{background:#102541;border:1px solid #2a4260;border-radius:12px;padding:12px;min-height:130px;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:#102541;border:1px solid #2a4260;border-radius:12px;padding:11px;min-height:115px;cursor:pointer;overflow:hidden}
 .item:hover{border-color:#e6c477}
-.item img{width:100%;height:95px;object-fit:contain;background:#09172a;border-radius:8px}
-.item strong{display:block;margin-top:10px}
+.item img{width:100%;height:75px;object-fit:contain;background:#09172a;border-radius:7px}
+.item strong{display:block;margin-top:9px;overflow-wrap:anywhere}
 .small{font-size:12px;color:#9eafc4;margin-top:6px}
-footer{text-align:center;color:#8092aa;padding:25px}
+.status{color:#c8d4e4;line-height:1.7;min-height:24px}
 .hidden{display:none}
+footer{text-align:center;color:#8092aa;padding:25px}
 @media(max-width:600px){
- header{padding:10px 4%}
- .logo{font-size:19px}
- .hero{padding:23px;min-height:180px}
- .hero h1{font-size:25px}
- .sections{gap:8px}
- .section{font-size:12px;min-height:82px}
- .section span{font-size:21px}
+ .hero,main,nav{width:94%}
  .form-grid{grid-template-columns:1fr}
- main,.hero,.sections{width:94%}
+ header{padding:12px 4%}
+ .logo{font-size:19px}
 }
 </style>
 </head>
@@ -58,195 +49,280 @@ footer{text-align:center;color:#8092aa;padding:25px}
 
 <header>
  <div class="logo">B-ALIN <span>3D</span></div>
- <button class="top-btn" onclick="showSettings()">⚙ الإعدادات</button>
+ <button class="secondary" onclick="showSettings()">⚙ الإعدادات</button>
 </header>
 
 <section class="hero">
  <h1>B-ALIN 3D</h1>
- <p>عالم الترفيه بين يديك<br>القنوات المباشرة والأفلام والمسلسلات والرياضة والأطفال.</p>
- <button class="top-btn" onclick="showConnect()">إضافة اشتراك IPTV</button>
+ <p>قنوات العالم بين يديك<br>قنوات مباشرة، رياضة، أطفال، أفلام ومسلسلات.</p>
+ <button class="btn" onclick="loadDefaultChannels()">تحديث القنوات المجانية</button>
 </section>
 
-<nav class="sections">
- <button class="section active" onclick="selectSection('live',this)"><span>◉</span>SIRI LIVE</button>
- <button class="section" onclick="selectSection('movie',this)"><span>▶</span>FILM</button>
- <button class="section" onclick="selectSection('kids',this)"><span>☆</span>KIDS</button>
- <button class="section" onclick="selectSection('sport',this)"><span>⚽</span>SPORT</button>
+<nav>
+ <button class="tab active" onclick="selectSection('all',this)">🌍 جميع القنوات</button>
+ <button class="tab" onclick="selectSection('algeria',this)">🇩🇿 الجزائر</button>
+ <button class="tab" onclick="selectSection('arabic',this)">عربي</button>
+ <button class="tab" onclick="selectSection('sport',this)">⚽ SPORT</button>
+ <button class="tab" onclick="selectSection('kids',this)">⭐ KIDS</button>
+ <button class="tab" onclick="selectSection('movie',this)">🎬 FILM</button>
+ <button class="tab" onclick="selectSection('series',this)">SERIES</button>
+ <button class="tab" onclick="selectSection('live',this)">LIVE TV</button>
+ <button class="tab" onclick="selectSection('news',this)">NEWS</button>
 </nav>
 
 <main>
  <div class="toolbar">
-  <input id="search" placeholder="ابحث عن قناة أو فيلم..." oninput="renderItems()">
-  <button class="secondary" onclick="showConnect()">+ إضافة قائمة</button>
+  <input id="search" placeholder="ابحث عن قناة..." oninput="renderItems()">
+  <button class="secondary" onclick="showConnect()">إضافة اشتراك</button>
  </div>
 
- <section id="connectPanel" class="panel">
+ <section class="panel">
+  <h2>حالة القنوات</h2>
+  <div id="status" class="status">جاري تحميل القنوات المجانية...</div>
+ </section>
+
+ <section id="connectPanel" class="panel hidden">
   <h2>إضافة اشتراك IPTV</h2>
-  <p class="small">اختر نوع الاشتراك الذي يوفره لك مزود الخدمة.</p>
   <select id="provider" onchange="changeProvider()">
    <option value="m3u">M3U / M3U8</option>
    <option value="xtream">Xtream Codes</option>
    <option value="stalker">Stalker / MAG</option>
   </select>
 
-  <div id="m3uFields" style="margin-top:14px">
-   <input id="m3uUrl" placeholder="ألصق رابط M3U أو M3U8 هنا">
+  <div id="m3uFields" style="margin-top:12px">
+   <input id="m3uUrl" placeholder="رابط M3U أو M3U8">
   </div>
 
-  <div id="xtreamFields" class="form-grid hidden" style="margin-top:14px">
+  <div id="xtreamFields" class="form-grid hidden" style="margin-top:12px">
    <input id="server" placeholder="Server URL">
    <input id="username" placeholder="Username">
-   <input id="password" placeholder="Password" type="text">
+   <input id="password" placeholder="Password">
   </div>
 
-  <div id="stalkerFields" class="form-grid hidden" style="margin-top:14px">
+  <div id="stalkerFields" class="form-grid hidden" style="margin-top:12px">
    <input id="portal" placeholder="Portal URL">
    <input id="mac" placeholder="MAC Address">
   </div>
 
-  <div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap">
-   <button class="action" onclick="connectProvider()">اتصال</button>
+  <p>
+   <button class="btn" onclick="connectProvider()">اتصال</button>
    <button class="secondary" onclick="hideConnect()">إغلاق</button>
-  </div>
-  <div id="status" class="status">أدخل بيانات اشتراكك للاتصال.</div>
+  </p>
  </section>
 
  <section id="settingsPanel" class="panel hidden">
   <h2>الإعدادات</h2>
-  <button class="secondary" onclick="setLanguage('ar')">العربية</button>
-  <button class="secondary" onclick="setLanguage('fr')">Français</button>
-  <p class="small">B-ALIN 3D IPTV</p>
+  <p>تطبيق B-ALIN 3D</p>
+  <p>قائمة القنوات المجانية العالمية</p>
+  <button class="secondary" onclick="loadDefaultChannels()">تحديث قائمة القنوات</button>
+  <button class="secondary" onclick="showConnect()">إدارة الاشتراكات</button>
+  <p class="small">قد تتوقف بعض القنوات أو تكون محجوبة حسب البلد أو حقوق البث.</p>
  </section>
 
- <h2 id="sectionTitle" style="color:#e6c477">SIRI LIVE</h2>
+ <h2 id="sectionTitle" style="color:#e6c477">جميع القنوات</h2>
  <div id="content" class="cards"></div>
- <p id="empty" class="status">أضف اشتراك IPTV لعرض المحتوى.</p>
+ <p id="empty" class="status">جاري البحث عن القنوات...</p>
 </main>
 
-<footer>B-ALIN 3D · Entertainment</footer>
+<footer>B-ALIN 3D · IPTV</footer>
 
 <script>
+const DEFAULT_PLAYLIST =
+ "https://iptv-org.github.io/iptv/index.country.m3u";
+
 let allItems=[];
-let currentSection='live';
-let currentLanguage='ar';
+let currentSection="all";
+
+function message(text){
+ document.getElementById("status").textContent=text;
+}
 
 function showConnect(){
- document.getElementById('connectPanel').classList.remove('hidden');
- document.getElementById('settingsPanel').classList.add('hidden');
- document.getElementById('connectPanel').scrollIntoView({behavior:'smooth'});
+ document.getElementById("connectPanel").classList.remove("hidden");
+ document.getElementById("settingsPanel").classList.add("hidden");
+ document.getElementById("connectPanel").scrollIntoView({behavior:"smooth"});
 }
+
 function hideConnect(){
- document.getElementById('connectPanel').classList.add('hidden');
+ document.getElementById("connectPanel").classList.add("hidden");
 }
+
 function showSettings(){
- document.getElementById('settingsPanel').classList.toggle('hidden');
+ document.getElementById("settingsPanel").classList.toggle("hidden");
+ document.getElementById("connectPanel").classList.add("hidden");
 }
+
 function changeProvider(){
- const type=document.getElementById('provider').value;
- document.getElementById('m3uFields').classList.toggle('hidden',type!=='m3u');
- document.getElementById('xtreamFields').classList.toggle('hidden',type!=='xtream');
- document.getElementById('stalkerFields').classList.toggle('hidden',type!=='stalker');
+ const type=document.getElementById("provider").value;
+ document.getElementById("m3uFields").classList.toggle("hidden",type!=="m3u");
+ document.getElementById("xtreamFields").classList.toggle("hidden",type!=="xtream");
+ document.getElementById("stalkerFields").classList.toggle("hidden",type!=="stalker");
 }
-function message(text){
- document.getElementById('status').textContent=text;
-}
-function connectProvider(){
- const type=document.getElementById('provider').value;
- message('جاري الاتصال...');
+
+function loadDefaultChannels(){
+ message("جاري تحميل قائمة القنوات العالمية...");
+ document.getElementById("empty").textContent="يرجى الانتظار...";
  try{
-  let result='[]';
-  if(type==='m3u'){
-   const url=document.getElementById('m3uUrl').value.trim();
-   if(!url){message('أدخل رابط القائمة أولاً.');return;}
-   result=AndroidIPTV.loadPlaylist(url);
-  }else if(type==='xtream'){
-   const server=document.getElementById('server').value.trim();
-   const user=document.getElementById('username').value.trim();
-   const pass=document.getElementById('password').value;
-   if(!server||!user||!pass){message('أكمل بيانات Xtream.');return;}
-   result=AndroidIPTV.loadXtream(server,user,pass);
-  }else{
-   const portal=document.getElementById('portal').value.trim();
-   const mac=document.getElementById('mac').value.trim();
-   if(!portal||!mac){message('أدخل Portal وMAC.');return;}
-   result=AndroidIPTV.loadStalker(portal,mac);
-  }
-  const items=JSON.parse(result||'[]');
-  if(items.length===0){
-   message(type==='stalker'
-    ?'تم إرسال طلب Stalker، لكن جلب القنوات غير مكتمل في المحرك الحالي.'
-    :'لم يتم العثور على محتوى. تحقق من الرابط وبيانات الاشتراك.');
+  const result=AndroidIPTV.loadPlaylist(DEFAULT_PLAYLIST);
+  const items=JSON.parse(result||"[]");
+  if(!items.length){
+   message("لم يتم تحميل القنوات. تحقق من الإنترنت وحاول التحديث.");
+   document.getElementById("empty").textContent="لم يتم العثور على قنوات.";
    return;
   }
   allItems=items;
+  currentSection="all";
+  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+  document.querySelector(".tab").classList.add("active");
+  document.getElementById("sectionTitle").textContent="جميع القنوات";
+  document.getElementById("search").value="";
   renderItems();
-  message('تم تحميل '+items.length+' عنصر.');
-  hideConnect();
+  message("تم تحميل "+items.length+" قناة أو بث من القائمة العالمية.");
  }catch(e){
-  message('تعذر الاتصال. تحقق من البيانات والإنترنت.');
+  message("تعذر التحميل. تأكد من اتصال الإنترنت.");
  }
 }
+
+function connectProvider(){
+ const type=document.getElementById("provider").value;
+ message("جاري الاتصال بالاشتراك...");
+ try{
+  let result="[]";
+  if(type==="m3u"){
+   const url=document.getElementById("m3uUrl").value.trim();
+   if(!url){message("أدخل رابط القائمة أولاً.");return;}
+   result=AndroidIPTV.loadPlaylist(url);
+  }else if(type==="xtream"){
+   const server=document.getElementById("server").value.trim();
+   const user=document.getElementById("username").value.trim();
+   const pass=document.getElementById("password").value;
+   if(!server||!user||!pass){message("أكمل بيانات Xtream.");return;}
+   result=AndroidIPTV.loadXtream(server,user,pass);
+  }else{
+   const portal=document.getElementById("portal").value.trim();
+   const mac=document.getElementById("mac").value.trim();
+   if(!portal||!mac){message("أدخل Portal وMAC.");return;}
+   result=AndroidIPTV.loadStalker(portal,mac);
+  }
+
+  const items=JSON.parse(result||"[]");
+  if(!items.length){
+   message(type==="stalker"
+    ?"دعم جلب قنوات Stalker غير مكتمل في المحرك الحالي."
+    :"لم يتم العثور على محتوى. تحقق من البيانات.");
+   return;
+  }
+
+  allItems=items;
+  currentSection="all";
+  renderItems();
+  message("تم تحميل "+items.length+" عنصر من اشتراكك.");
+  hideConnect();
+ }catch(e){
+  message("تعذر الاتصال. تحقق من البيانات والإنترنت.");
+ }
+}
+
+function getType(item){
+ const value=((item.type||"")+" "+(item.name||"")+" "+(item.group||"")).toLowerCase();
+ if(value.includes("series")||value.includes("مسلسل"))return "series";
+ if(value.includes("movie")||value.includes("film")||value.includes("vod")||value.includes("فيلم"))return "movie";
+ if(value.includes("kids")||value.includes("cartoon")||value.includes("children")||value.includes("أطفال"))return "kids";
+ if(value.includes("sport")||value.includes("رياضة"))return "sport";
+ if(value.includes("news")||value.includes("أخبار"))return "news";
+ return "live";
+}
+
 function selectSection(section,button){
  currentSection=section;
- document.querySelectorAll('.section').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- const titles={live:'SIRI LIVE',movie:'FILM',kids:'KIDS',sport:'SPORT'};
- document.getElementById('sectionTitle').textContent=titles[section];
+ document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ const titles={
+  all:"جميع القنوات",
+  algeria:"القنوات الجزائرية",
+  arabic:"القنوات العربية",
+  sport:"القنوات الرياضية",
+  kids:"قنوات الأطفال",
+  movie:"الأفلام",
+  series:"المسلسلات",
+  live:"القنوات المباشرة",
+  news:"قنوات الأخبار"
+ };
+ document.getElementById("sectionTitle").textContent=titles[section];
  renderItems();
 }
+
 function renderItems(){
- const query=document.getElementById('search').value.toLowerCase();
- const container=document.getElementById('content');
- container.innerHTML='';
+ const query=document.getElementById("search").value.toLowerCase();
+ const container=document.getElementById("content");
+ container.innerHTML="";
+
  const filtered=allItems.filter(item=>{
-  const type=(item.type||'live').toLowerCase();
-  const text=(item.name||'').toLowerCase();
-  const group=(item.group||'').toLowerCase();
-  const matchesSection=type===currentSection ||
-   (currentSection==='live' && type==='live');
-  return matchesSection&&(text.includes(query)||group.includes(query));
+  const name=(item.name||"").toLowerCase();
+  const group=(item.group||"").toLowerCase();
+  const type=getType(item);
+  const searchMatch=name.includes(query)||group.includes(query);
+
+  let sectionMatch=true;
+  if(currentSection==="algeria"){
+   sectionMatch=(group.includes("algeria")||group.includes("dz")||name.includes("algeria"));
+  }else if(currentSection==="arabic"){
+   sectionMatch=/arab|عرب|العربية|arabic/.test(name+" "+group);
+  }else if(currentSection!=="all"){
+   sectionMatch=type===currentSection;
+  }
+  return searchMatch&&sectionMatch;
  });
+
  filtered.forEach(item=>{
-  const card=document.createElement('div');
-  card.className='item';
+  const card=document.createElement("div");
+  card.className="item";
+
   if(item.logo){
-   const img=document.createElement('img');
+   const img=document.createElement("img");
    img.src=item.logo;
-   img.alt='';
-   img.onerror=()=>img.style.display='none';
+   img.alt="";
+   img.onerror=()=>img.style.display="none";
    card.appendChild(img);
   }
-  const name=document.createElement('strong');
-  name.textContent=item.name||'بدون اسم';
+
+  const name=document.createElement("strong");
+  name.textContent=item.name||"قناة بدون اسم";
   card.appendChild(name);
-  const group=document.createElement('div');
-  group.className='small';
-  group.textContent=item.group||'';
+
+  const group=document.createElement("div");
+  group.className="small";
+  group.textContent=item.group||"";
   card.appendChild(group);
+
   card.onclick=()=>playItem(item);
   container.appendChild(card);
  });
- document.getElementById('empty').style.display=filtered.length?'none':'block';
- if(!filtered.length)document.getElementById('empty').textContent=
-  allItems.length?'لا يوجد محتوى في هذا القسم.':'أضف اشتراك IPTV لعرض المحتوى.';
+
+ document.getElementById("empty").style.display=filtered.length?"none":"block";
+ if(!filtered.length){
+  document.getElementById("empty").textContent=
+   allItems.length?"لا توجد قنوات في هذا القسم. جرّب البحث أو قسم جميع القنوات.":"لا توجد قنوات محمّلة.";
+ }
 }
+
 function playItem(item){
- if(!item.url){message('رابط التشغيل غير متوفر.');return;}
+ if(!item.url){message("رابط التشغيل غير متوفر.");return;}
  try{
-  AndroidIPTV.playChannel(item.url,item.name||'B-ALIN 3D');
+  AndroidIPTV.playChannel(item.url,item.name||"B-ALIN 3D");
  }catch(e){
-  message('تعذر فتح المشغل.');
+  message("تعذر فتح المشغل.");
  }
 }
-function setLanguage(lang){
- currentLanguage=lang;
- message(lang==='fr'?'Langue sélectionnée: Français':'تم اختيار العربية');
-}
-document.addEventListener('keydown',function(e){
- if(e.key==='Escape'||e.key==='Backspace'){
-  const panel=document.getElementById('connectPanel');
-  if(!panel.classList.contains('hidden'))hideConnect();
+
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"){
+  hideConnect();
  }
+});
+
+window.addEventListener("load",function(){
+ setTimeout(loadDefaultChannels,500);
 });
 </script>
 </body>
