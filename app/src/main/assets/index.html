@@ -563,6 +563,11 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 }
 @media(prefers-reduced-motion:reduce){.splash-emblem,.splash-emblem .balin-symbol{animation:none!important}}
 
+.platform-mark{appearance:none;-webkit-appearance:none;cursor:pointer;font-family:Arial,sans-serif}
+.platform-mark:hover,.platform-mark:focus-visible{outline:2px solid #f2cf78;outline-offset:3px;transform:translateY(-2px);filter:brightness(1.15)}
+.platform-mark.paramount{color:#bcd5ff;font-size:13px;letter-spacing:1px;text-shadow:0 0 12px rgba(93,151,255,.3)}
+.platform-mark.paramount .paramount-plus{font-size:18px;margin-left:3px;color:#fff}
+.platform-mark:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -630,12 +635,12 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
  <div class="platform-section">
   <div class="home-section-head platform-head"><div><span class="home-section-kicker">VOS PLATEFORMES</span><h2>Streaming</h2></div><span class="home-section-note">Selon vos playlists</span></div>
   <div class="platform-rail" aria-label="Plateformes de streaming">
-   <div class="platform-mark netflix"><span>NETFLIX</span></div>
-   <div class="platform-mark prime"><span>prime video</span></div>
-   <div class="platform-mark disney"><span>Disney<sup>+</sup></span></div>
-   <div class="platform-mark max"><span>max</span></div>
-   <div class="platform-mark hulu"><span>hulu</span></div>
-   <div class="platform-mark peacock"><span>peacock <i>●●●</i></span></div>
+   <button type="button" class="platform-mark netflix" onclick="openStreamingService('netflix')" aria-label="Ouvrir Netflix"><span>NETFLIX</span></button>
+   <button type="button" class="platform-mark prime" onclick="openStreamingService('prime')" aria-label="Ouvrir Prime Video"><span>prime video</span></button>
+   <button type="button" class="platform-mark disney" onclick="openStreamingService('disney')" aria-label="Ouvrir Disney Plus"><span>Disney<sup>+</sup></span></button>
+   <button type="button" class="platform-mark paramount" onclick="openStreamingService('paramount')" aria-label="Ouvrir Paramount Plus"><span>PARAMOUNT<span class="paramount-plus">+</span></span></button>
+   <button type="button" class="platform-mark hulu" onclick="openStreamingService('hulu')" aria-label="Ouvrir Hulu"><span>hulu</span></button>
+   <button type="button" class="platform-mark peacock" onclick="openStreamingService('peacock')" aria-label="Ouvrir Peacock"><span>peacock <i>●●●</i></span></button>
   </div>
  </div>
  <div class="home-section-head home-poster-heading"><div><span class="home-section-kicker">VOTRE BIBLIOTHÈQUE</span><h2>Films et séries</h2></div><button class="home-see-all" onclick="openHomeSection('movie')">Voir les films <b>›</b></button></div>
@@ -753,6 +758,23 @@ function svgIcon(kind){
   settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"/>'
  };
  return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(paths[kind]||paths.live)+'</svg>';
+}
+
+function openStreamingService(service){
+ const urls={
+  netflix:"https://www.netflix.com/",
+  prime:"https://www.primevideo.com/",
+  disney:"https://www.disneyplus.com/",
+  paramount:"https://www.paramountplus.com/",
+  hulu:"https://www.hulu.com/",
+  peacock:"https://www.peacocktv.com/"
+ };
+ if(!urls[service])return;
+ if(window.AndroidIPTV&&typeof AndroidIPTV.openStreamingService==="function"){
+  AndroidIPTV.openStreamingService(service);
+ }else{
+  window.location.href=urls[service];
+ }
 }
 
 function message(text){
