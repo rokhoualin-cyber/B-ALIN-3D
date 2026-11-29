@@ -247,8 +247,8 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 
 
 /* Luxury five-second startup identity */
-#brandSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:radial-gradient(ellipse at center,#1b1830 0%,#090910 48%,#020205 100%);opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease;animation:splashFailsafe 2.2s forwards}
-#brandSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}@keyframes splashFailsafe{0%,78%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
+#brandSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:radial-gradient(ellipse at center,#1b1830 0%,#090910 48%,#020205 100%);opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease;animation:splashFailsafe 7.5s forwards}
+#brandSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}@keyframes splashFailsafe{0%,93%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
 .splash-emblem{width:150px;height:150px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 24px #d9b45a55);animation:emblemTurn 1.15s cubic-bezier(.2,.75,.25,1) 1 both}@keyframes emblemTurn{0%{transform:rotate(-18deg) scale(.92)}72%{transform:rotate(375deg) scale(1.03)}100%{transform:rotate(360deg) scale(1)}}
 .splash-emblem:before,.splash-emblem:after{content:"";position:absolute;inset:3px;border:1px solid #e8c875;border-radius:34px;transform:rotate(45deg);box-shadow:0 0 22px #d9b45a25,inset 0 0 22px #d9b45a18}
 .splash-emblem:after{inset:14px;border-color:#63d9f5;border-radius:27px;transform:rotate(0deg);opacity:.65}
@@ -259,7 +259,7 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 .splash-name{font-size:24px;font-weight:900;letter-spacing:3px;color:#f8e6b2;text-shadow:0 0 18px #d9b45a44}
 .splash-tag{font-size:9px;letter-spacing:4px;color:#9bdcf0}
 .splash-loader{width:112px;height:2px;background:#ffffff20;border-radius:4px;overflow:hidden;margin-top:8px}
-.splash-loader:after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,#63d9f5,#e9c96b,#b58cff);animation:splashLoad 2s ease-in-out forwards}
+.splash-loader:after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,#63d9f5,#e9c96b,#b58cff);animation:splashLoad 7s ease-in-out forwards}
 @keyframes splashSpin{to{transform:none}}
 @keyframes splashLoad{from{width:0}to{width:100%}}
 @media(prefers-reduced-motion:reduce){.splash-orbit,.splash-loader:after{animation:none}}
@@ -385,6 +385,87 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
  .dashboard-topline{display:none}
 }
 
+/* Hybrid TV home: cinema feature, circular category shortcuts and real poster shelf */
+.home-library{width:auto;max-width:none;margin:0 0 30px}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:8px 2px 15px}
+.home-section-kicker{display:block;color:#bd9c5c;font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:5px}
+.home-section-head h2{margin:0;color:#f2eadb;font-size:22px;letter-spacing:.2px}
+.home-section-note{color:#918a99;font-size:12px}
+.category-rail{display:flex;align-items:flex-start;gap:clamp(17px,3vw,34px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:#806536 transparent;padding:8px 4px 20px}
+.category-circle{flex:0 0 88px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;background:transparent;color:#dcd5e1;font-size:12px;font-weight:700}
+.category-orb{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(226,206,162,.44);background:radial-gradient(circle at 30% 25%,#343044,#12121d 72%);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.09);transition:transform .18s,border-color .18s,box-shadow .18s}
+.category-orb svg{width:31px;height:31px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.category-circle:nth-child(1) .category-orb{color:#51d8f5}
+.category-circle:nth-child(2) .category-orb{color:#ff819b}
+.category-circle:nth-child(3) .category-orb{color:#b795ff}
+.category-circle:nth-child(4) .category-orb{color:#ffad60}
+.category-circle:nth-child(5) .category-orb{color:#72dfa9}
+.category-circle:nth-child(6) .category-orb{color:#f4d37c}
+.category-circle:hover .category-orb,.category-circle:focus-visible .category-orb{transform:translateY(-4px) scale(1.04);border-color:#f2cf78;box-shadow:0 10px 30px rgba(214,174,91,.2)}
+.category-circle:focus-visible{outline:none;color:#ffe6a5}
+.home-poster-heading{margin-top:4px;padding-top:10px;border-top:1px solid rgba(201,163,75,.18)}
+.home-see-all{border:0;background:transparent;color:#e8ca83;font-size:13px;font-weight:700;padding:8px}
+.home-see-all b{font-size:20px;margin-left:5px}
+.home-poster-rail{display:flex;align-items:flex-start;gap:15px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#806536 transparent;padding:5px 3px 18px;scroll-snap-type:x proximity}
+.home-poster-card{flex:0 0 154px;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0;text-align:left;border:0;background:transparent;color:#f4edf3;scroll-snap-align:start}
+.home-poster-frame{position:relative;width:100%;height:204px;overflow:hidden;border:1px solid rgba(226,206,162,.25);border-radius:13px;background:linear-gradient(145deg,#28243a,#0c1019);box-shadow:0 12px 24px rgba(0,0,0,.34);display:grid;place-items:center}
+.home-poster-frame img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s}
+.home-poster-card:hover .home-poster-frame img,.home-poster-card:focus-visible .home-poster-frame img{transform:scale(1.05)}
+.poster-fallback{width:100%;height:100%;display:grid;place-items:center;color:#e6c477;background:radial-gradient(circle at center,#41334b,#11121c 72%)}
+.poster-fallback svg{width:48px;height:48px}
+.home-poster-title{font-size:13px;font-weight:700;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.home-poster-kind{font-size:10px;letter-spacing:1.2px;color:#bca16d}
+.home-poster-card:focus-visible{outline:2px solid #f6d778;outline-offset:5px;border-radius:13px}
+.home-empty{flex:1 0 100%;min-height:145px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:18px 20px;border:1px dashed rgba(201,163,75,.36);border-radius:14px;background:linear-gradient(110deg,rgba(35,28,38,.62),rgba(12,13,20,.82))}
+.home-empty>span{font-size:23px;color:#e6c477}
+.home-empty strong{font-size:15px;color:#f3e8d2}
+.home-empty p{margin:0;color:#aaa1b0;font-size:12px;line-height:1.6}
+.home-empty button{margin-top:6px}
+.nav-utility-row{display:flex;gap:9px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:13px;border-top:1px solid rgba(201,163,75,.24)}
+.nav-utility{flex:1 1 0;height:58px;display:grid;place-items:center;border:1px solid rgba(201,163,75,.42);border-radius:11px;background:linear-gradient(145deg,#1b1922,#0c0d14);color:#f2d27e}
+.nav-utility svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-utility:hover,.nav-utility:focus-visible{outline:2px solid #f6d778;outline-offset:2px;background:#302638}
+.featured-channel{position:relative;isolation:isolate;overflow:hidden;align-items:flex-start;justify-content:flex-end;text-align:left;padding:0;background-color:#13131d;background-image:linear-gradient(120deg,rgba(15,18,31,.95),rgba(10,10,18,.55) 48%,rgba(8,9,15,.92)),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85');background-position:center;background-size:cover}
+.featured-backdrop{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;display:none;opacity:.88}
+.featured-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,7,13,.91),rgba(5,7,13,.48) 54%,rgba(5,7,13,.16)),linear-gradient(0deg,rgba(3,5,11,.86),transparent 65%)}
+.featured-content{position:relative;z-index:2;width:min(92%,560px);display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:30px}
+.featured-tag{display:flex;align-items:center;gap:9px;color:#f4d990;font-size:10px;font-weight:900;letter-spacing:2px}
+.featured-tag i{width:6px;height:6px;border-radius:50%;background:#59d99f;box-shadow:0 0 10px #59d99f}
+.featured-content strong{font-size:clamp(27px,3vw,45px);line-height:1.08;color:#fff;text-shadow:0 4px 18px #0008}
+.featured-meta{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#f1d28a}
+.featured-description{max-width:480px;color:#ddd6dc;font-size:14px;line-height:1.65}
+.featured-action{display:inline-flex;align-items:center;gap:11px;margin-top:6px;padding:10px 16px;border:1px solid rgba(247,220,151,.7);border-radius:8px;background:rgba(13,14,22,.48);color:#ffe6a0;font-size:12px;font-weight:800}
+.featured-action b{font-size:22px;line-height:12px}
+@media(min-width:900px){
+ .hero.home-feature{min-height:clamp(390px,48vh,560px);grid-template-rows:auto minmax(320px,1fr);margin-bottom:22px}
+ .featured-channel{min-height:330px}
+ .home-library{margin-bottom:32px}
+ .category-orb{width:82px;height:82px}
+ .category-circle{flex-basis:100px}
+ .home-poster-card{flex-basis:164px}
+ .home-poster-frame{height:218px}
+}
+@media(max-width:899px){
+ .home-library{width:94%;margin:0 auto 24px}
+ .home-section-head h2{font-size:19px}
+ .category-rail{gap:12px}
+ .category-circle{flex-basis:78px;font-size:11px}
+ .category-orb{width:66px;height:66px}
+ .home-poster-card{flex-basis:126px}
+ .home-poster-frame{height:170px}
+ .featured-content{padding:20px}
+ .featured-content strong{font-size:28px}
+ .featured-description{font-size:12px}
+ .nav-utility-row{display:none}
+}
+@media(max-width:420px){
+ .home-poster-card{flex-basis:112px}
+ .home-poster-frame{height:152px}
+ .category-circle{flex-basis:70px}
+ .category-orb{width:60px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){.splash-emblem,.splash-emblem .balin-symbol{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -419,19 +500,38 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 </svg></div><div><div class="logo" dir="ltr">B ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
 </header>
 
-<section class="hero home-feature">
+<section class="hero home-feature" id="homeHero">
  <div class="dashboard-topline"><span class="dashboard-kicker">B ALIN 3D <i></i> ESPACE MULTIMÉDIA</span><div class="dashboard-datetime"><span id="homeDate">—</span><strong id="homeClock">--:--</strong></div></div>
  <div class="home-feature-copy">
-  <span class="eyebrow"><i></i> B-ALIN 3D · IPTV</span>
-  <h1>Votre télévision, <em>en direct</em></h1>
-  <p>Accédez à vos chaînes et à vos playlists depuis une interface simple.</p>
+  <span class="eyebrow"><i></i> B-ALIN 3D · IPTV PREMIUM</span>
+  <h1>Tout votre divertissement, <em>au même endroit</em></h1>
+  <p>La télévision en direct, les films et les séries dans une expérience cinéma pensée pour votre téléviseur.</p>
   <div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ Ouvrir LIVE TV</button><button class="secondary" onclick="showConnect()">＋ Add playlist</button></div>
  </div>
- <button class="featured-channel" onclick="loadDefaultChannels()" aria-label="Ouvrir les chaînes en direct">
-  <span class="featured-icon"><span class="tv-glyph">▶</span></span>
-  <span class="featured-label">LIVE TV</span>
-  <span class="featured-sub">Appuyez pour regarder</span>
+ <button class="featured-channel" id="featuredPanel" onclick="playFeaturedOrLive()" aria-label="Ouvrir le contenu à la une">
+  <img class="featured-backdrop" id="featuredBackdrop" alt="" aria-hidden="true">
+  <span class="featured-scrim"></span>
+  <span class="featured-content">
+   <span class="featured-tag">À LA UNE <i></i> B ALIN 3D</span>
+   <strong id="featuredTitle">Votre univers de divertissement</strong>
+   <span class="featured-meta" id="featuredMeta">LIVE TV · FILMS · SÉRIES</span>
+   <span class="featured-description" id="featuredDescription">Ajoutez votre playlist pour découvrir vos chaînes, films et séries.</span>
+   <span class="featured-action" id="featuredAction">Explorer <b>›</b></span>
+  </span>
  </button>
+</section>
+<section class="home-library" id="homeLibrary">
+ <div class="home-section-head"><div><span class="home-section-kicker">EXPLOREZ</span><h2>Catégories</h2></div><span class="home-section-note">Accès rapide</span></div>
+ <div class="category-rail" aria-label="Catégories">
+  <button class="category-circle" onclick="openHomeSection('live')"><span class="category-orb live-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span>LIVE TV</span></button>
+  <button class="category-circle" onclick="openHomeSection('movie')"><span class="category-orb film-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 15h4"/></svg></span><span>Films</span></button>
+  <button class="category-circle" onclick="openHomeSection('series')"><span class="category-orb series-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><span>Séries</span></button>
+  <button class="category-circle" onclick="openHomeSection('sport')"><span class="category-orb sport-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 2-1 4h-4L9 9z"/></svg></span><span>SPORT</span></button>
+  <button class="category-circle" onclick="openHomeSection('kids')"><span class="category-orb kids-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.1L20 10l-5.8 1.9L12 17l-2.2-5.1L4 10l5.8-1.9z"/></svg></span><span>Enfants</span></button>
+  <button class="category-circle" onclick="showConnect()"><span class="category-orb playlist-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Playlists</span></button>
+ </div>
+ <div class="home-section-head home-poster-heading"><div><span class="home-section-kicker">VOTRE BIBLIOTHÈQUE</span><h2>Films et séries</h2></div><button class="home-see-all" onclick="openHomeSection('movie')">Voir les films <b>›</b></button></div>
+ <div class="home-poster-rail" id="homePosterRail"><div class="home-empty"><span>＋</span><strong>Votre sélection vous attend</strong><p>Ajoutez une playlist contenant des films ou des séries pour afficher leurs affiches ici.</p><button class="secondary" onclick="showConnect()">Add playlist</button></div></div>
 </section>
 
 
@@ -442,7 +542,11 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
  <button class="tab" onclick="selectSection('kids',this)"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.2 5.1L20 10l-5.8 1.9L12 17l-2.2-5.1L4 10l5.8-1.9L12 3Z"/></svg></span><span>Enfants</span></button>
  <button class="tab" onclick="selectSection('sport',this)"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m12 7 3 2-1 4h-4L9 9l3-2Z"/></svg></span><span>SPORT</span></button>
  <button class="nav-add" onclick="showConnect()" aria-label="Add playlist"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span>Add playlist</span></button>
- <button class="nav-settings" onclick="showSettings()" aria-label="Paramètres"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.7l1.4-1.1-1.5-2.6-1.7.7a7 7 0 0 0-1.5-.9L15.2 4h-3l-.3 2.4a7 7 0 0 0-1.5.9l-1.7-.7-1.5 2.6 1.4 1.1a7 7 0 0 0 0 3.4l-1.4 1.1 1.5 2.6 1.7-.7a7 7 0 0 0 1.5.9l.3 2.4h3l.3-2.4a7 7 0 0 0 1.5-.9l1.7.7 1.5-2.6-1.4-1.1A7 7 0 0 0 19 12Z"/></svg></span><span>Paramètres</span></button>
+ <div class="nav-utility-row" aria-label="Outils">
+  <button class="nav-utility" onclick="showSettings()" aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.2-1.7l1.4-1.1-1.5-2.6-1.7.7a7 7 0 0 0-1.5-.9L15.2 4h-3l-.3 2.4a7 7 0 0 0-1.5.9l-1.7-.7-1.5 2.6 1.4 1.1a7 7 0 0 0 0 3.4l-1.4 1.1 1.5 2.6 1.7-.7a7 7 0 0 0 1.5.9l.3 2.4h3l.3-2.4a7 7 0 0 0 1.5-.9l1.7.7 1.5-2.6-1.4-1.1A7 7 0 0 0 19 12Z"/></svg></button>
+  <button class="nav-utility" onclick="loadDefaultChannels()" aria-label="Actualiser" title="Actualiser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 17.5 6L20 12M4 12l2.5 6a7 7 0 0 0 11.9-3"/></svg></button>
+  <button class="nav-utility" onclick="showHome()" aria-label="Accueil" title="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></button>
+ </div>
 </nav>
 
 <main id="mediaMain" class="hidden">
