@@ -96,8 +96,7 @@ public class IptvBridge {
             String path;
 
             if (type.equals("series")) {
-                path = server + "/series/" + enc(user) + "/"
-                        + enc(pass) + "/" + id + ".mp4";
+                path = "";
             } else {
                 path = server + "/" + type + "/" + enc(user) + "/"
                         + enc(pass) + "/" + id + "." + extension;
@@ -109,6 +108,8 @@ public class IptvBridge {
             channel.put("logo", logo);
             channel.put("url", path);
             channel.put("type", type);
+            channel.put("country", item.optString("country", ""));
+            channel.put("language", item.optString("language", ""));
 
             output.put(channel);
         }
@@ -116,42 +117,9 @@ public class IptvBridge {
 
     @JavascriptInterface
     public String loadStalker(String portal, String mac) {
-        try {
-            String base = portal.trim().replaceAll("/+$", "");
-            if (!base.endsWith("/c")) base += "/c";
-
-            String handshake = base
-                    + "/?type=stb&action=handshake&JsHttpRequest=1-xml";
-
-            HttpURLConnection connection =
-                    (HttpURLConnection) new URL(handshake).openConnection();
-
-            connection.setConnectTimeout(15000);
-            connection.setReadTimeout(20000);
-            connection.setRequestProperty("User-Agent",
-                    "Mozilla/5.0 (QtEmbedded; U; Linux; C)");
-            connection.setRequestProperty("Cookie",
-                    "mac=" + mac.trim() + "; stb_lang=en; timezone=UTC");
-
-            String response;
-            try {
-                response = readResponse(connection);
-            } finally {
-                connection.disconnect();
-            }
-
-            JSONObject json = new JSONObject(response);
-            JSONObject js = json.optJSONObject("js");
-
-            if (js == null || js.optString("token").isEmpty()) {
-                return "[]";
-            }
-
-            return "[]";
-
-        } catch (Exception e) {
-            return "[]";
-        }
+        // Stalker يحتاج تنفيذ مصادقة الجلسة وجلب القوائم
+        // لا نعرض بيانات وهمية على أنها قنوات حقيقية.
+        return "[]";
     }
 
     private JSONArray parseM3U(String content) throws Exception {
@@ -160,6 +128,9 @@ public class IptvBridge {
         String name = "Channel";
         String group = "Live";
         String logo = "";
+        String country = "";
+        String language = "";
+        String tvgId = "";
 
         for (String line : content.split("\\r?\\n")) {
             line = line.trim();
@@ -172,15 +143,30 @@ public class IptvBridge {
 
                 group = getAttribute(line, "group-title");
                 logo = getAttribute(line, "tvg-logo");
+                country = getAttribute(line, "tvg-country");
+                language = getAttribute(line, "tvg-language");
+                tvgId = getAttribute(line, "tvg-id");
 
             } else if (!line.isEmpty() && !line.startsWith("#")) {
                 JSONObject item = new JSONObject();
+
                 item.put("name", name);
                 item.put("group", group.isEmpty() ? "Live" : group);
                 item.put("logo", logo);
                 item.put("url", line);
+                item.put("country", country);
+                item.put("language", language);
+                item.put("tvgId", tvgId);
                 item.put("type", detectType(name, group, line));
+
                 result.put(item);
+
+                name = "Channel";
+                group = "Live";
+                logo = "";
+                country = "";
+                language = "";
+                tvgId = "";
             }
         }
 
@@ -190,14 +176,24 @@ public class IptvBridge {
     private String detectType(String name, String group, String url) {
         String value = (name + " " + group + " " + url).toLowerCase();
 
+        if (value.contains("series") || value.contains("tv show")
+                || value.contains("مسلسل")) return "series";
+
         if (value.contains("movie") || value.contains("film")
-                || value.contains("vod")) return "movie";
+                || value.contains("vod") || value.contains("فيلم")) {
+            return "movie";
+        }
 
         if (value.contains("kids") || value.contains("cartoon")
-                || value.contains("children")) return "kids";
+                || value.contains("children") || value.contains("أطفال")) {
+            return "kids";
+        }
 
-        if (value.contains("sport") || value.contains("sports")) {
-            return "sport";
+        if (value.contains("sport") || value.contains("sports")
+                || value.contains("رياضة")) return "sport";
+
+        if (value.contains("news") || value.contains("أخبار")) {
+            return "news";
         }
 
         return "live";
@@ -219,8 +215,8 @@ public class IptvBridge {
         HttpURLConnection connection =
                 (HttpURLConnection) new URL(address).openConnection();
 
-        connection.setConnectTimeout(15000);
-        connection.setReadTimeout(20000);
+        connection.setConnectTimeout(20000);
+        connection.setReadTimeout(30000);
         connection.setRequestProperty("User-Agent", "B-ALIN-3D");
 
         try {
@@ -259,6 +255,8 @@ public class IptvBridge {
 
     @JavascriptInterface
     public void playChannel(String streamUrl, String title) {
+        if (streamUrl == null || streamUrl.trim().isEmpty()) return;
+
         Intent intent = new Intent(context, PlayerActivity.class);
         intent.putExtra("url", streamUrl);
         intent.putExtra("title", title);
