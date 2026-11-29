@@ -249,14 +249,14 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 /* Luxury five-second startup identity */
 #brandSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:radial-gradient(ellipse at center,#1b1830 0%,#090910 48%,#020205 100%);opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease;animation:splashFailsafe 2.2s forwards}
 #brandSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none;animation:none}@keyframes splashFailsafe{0%,78%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden;pointer-events:none}}
-.splash-emblem{width:150px;height:150px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 24px #d9b45a55)}
+.splash-emblem{width:150px;height:150px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 24px #d9b45a55);animation:emblemTurn 1.15s cubic-bezier(.2,.75,.25,1) 1 both}@keyframes emblemTurn{0%{transform:rotate(-18deg) scale(.92)}72%{transform:rotate(375deg) scale(1.03)}100%{transform:rotate(360deg) scale(1)}}
 .splash-emblem:before,.splash-emblem:after{content:"";position:absolute;inset:3px;border:1px solid #e8c875;border-radius:34px;transform:rotate(45deg);box-shadow:0 0 22px #d9b45a25,inset 0 0 22px #d9b45a18}
 .splash-emblem:after{inset:14px;border-color:#63d9f5;border-radius:27px;transform:rotate(0deg);opacity:.65}
 .splash-monogram{position:relative;z-index:1;font-size:45px;font-weight:900;letter-spacing:-5px;color:#fff;text-shadow:0 0 18px #e9c96b}
 .splash-monogram b{color:#e9c96b}
 .splash-orbit{display:none!important;animation:none!important}
 .splash-orbit:before{content:"";position:absolute;width:10px;height:10px;top:16px;left:22px;border-radius:50%;background:#ff719b;box-shadow:0 0 15px #ff719b}
-.splash-name{font-size:24px;font-weight:900;letter-spacing:1px;color:#f8e6b2;text-shadow:0 0 18px #d9b45a44}
+.splash-name{font-size:24px;font-weight:900;letter-spacing:3px;color:#f8e6b2;text-shadow:0 0 18px #d9b45a44}
 .splash-tag{font-size:9px;letter-spacing:4px;color:#9bdcf0}
 .splash-loader{width:112px;height:2px;background:#ffffff20;border-radius:4px;overflow:hidden;margin-top:8px}
 .splash-loader:after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,#63d9f5,#e9c96b,#b58cff);animation:splashLoad 2s ease-in-out forwards}
@@ -287,7 +287,7 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
  <path d="M39 61 67 45v13L39 74Z" fill="url(#balinBlue)" opacity=".95"/>
  <path d="M23 77 50 92l27-15" fill="none" stroke="url(#balinGold)" stroke-width="2" stroke-linecap="round"/>
 </svg></div>
- <div class="splash-name" dir="rtl">بالطروادي</div>
+ <div class="splash-name" dir="ltr">B ALIN 3D</div>
  <div class="splash-tag">PREMIUM ENTERTAINMENT</div>
  <div class="splash-loader"></div>
 </div>
@@ -303,7 +303,7 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
  <path d="M39 29 67 45 39 61Z" fill="url(#balinGold)" stroke="#fff0b3" stroke-width="1.2" stroke-linejoin="round"/>
  <path d="M39 61 67 45v13L39 74Z" fill="url(#balinBlue)" opacity=".95"/>
  <path d="M23 77 50 92l27-15" fill="none" stroke="url(#balinGold)" stroke-width="2" stroke-linecap="round"/>
-</svg></div><div><div class="logo" dir="rtl">بالطروادي</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
+</svg></div><div><div class="logo" dir="ltr">B ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
 </header>
 
 <section class="hero home-feature">
