@@ -1,1 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B ALIN 3D</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080808;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px 15px;
+ text-align:center;
+ background:linear-gradient(135deg,#17120a,#050505);
+ border-bottom:1px solid #b58a32;
+}
+.logo{
+ color:#e8bd59;
+ font-size:30px;
+ font-weight:bold;
+ text-shadow:0 0 15px #b58a32;
+}
+header p{color:#aaa}
+nav{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ padding:15px;
+}
+button{
+ background:#171717;
+ color:#e8bd59;
+ border:1px solid #9c762e;
+ border-radius:12px;
+ padding:12px 18px;
+ font-size:15px;
+}
+button:active{background:#806022;color:white}
+main{padding:15px}
+h2{color:#e8bd59}
+.panel{
+ background:#151515;
+ border:1px solid #37302a;
+ border-radius:16px;
+ padding:20px;
+ margin-bottom:15px;
+}
+input{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ background:#080808;
+ color:white;
+ border:1px solid #8d6b2d;
+ border-radius:9px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.item{
+ background:linear-gradient(145deg,#242019,#101010);
+ border:1px solid #9c762e;
+ border-radius:14px;
+ padding:25px 8px;
+ text-align:center;
+ color:#e8bd59;
+ font-weight:bold;
+}
+footer{text-align:center;color:#777;padding:25px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">★ B ALIN 3D ★</div>
+ <p>Premium IPTV Player</p>
+ <p>مرحبا بك في عالم الترفيه</p>
+</header>
+
+<nav>
+ <button onclick="lang('ar')">العربية</button>
+ <button onclick="lang('fr')">Français</button>
+ <button onclick="lang('en')">English</button>
+</nav>
+
+<main>
+ <section class="panel">
+  <h2 id="welcome">الرئيسية</h2>
+  <p id="description">أضف اشتراك IPTV الخاص بك للبدء.</p>
+  <input id="playlist" placeholder="M3U / M3U8 URL">
+  <button onclick="addPlaylist()" id="add">إضافة اشتراك</button>
+  <p id="status"></p>
+ </section>
+
+ <h2 id="categories">الأقسام</h2>
+ <div class="grid">
+  <div class="item">📺 LIVE TV</div>
+  <div class="item">🎬 MOVIES</div>
+  <div class="item">📚 SERIES</div>
+  <div class="item">⚽ SPORT</div>
+  <div class="item">🧸 KIDS</div>
+  <div class="item">⭐ FAVORITES</div>
+ </div>
+
+ <section class="panel" style="margin-top:20px">
+  <h2 id="subscriptions">اشتراكاتي</h2>
+  <div id="list">لا توجد اشتراكات بعد</div>
+ </section>
+</main>
+
+<footer>B ALIN 3D © 2026</footer>
+
+<script>
+let playlists=[];
+
+function addPlaylist(){
+ const url=document.getElementById('playlist').value.trim();
+ const status=document.getElementById('status');
+
+ if(!url){
+  status.textContent="أدخل رابط الاشتراك أولاً";
+  return;
+ }
+
+ playlists.push(url);
+ document.getElementById('list').innerHTML=
+ playlists.map((p,i)=>`<p>اشتراك ${i+1}: ${p.replace(/</g,"&lt;")}</p>`).join('');
+
+ document.getElementById('playlist').value='';
+ status.textContent="تمت إضافة الاشتراك";
+}
+
+function lang(language){
+ const data={
+ ar:['الرئيسية','أضف اشتراك IPTV الخاص بك للبدء.','إضافة اشتراك','الأقسام','اشتراكاتي'],
+ fr:['Accueil','Ajoutez votre abonnement IPTV.','Ajouter abonnement','Catégories','Mes abonnements'],
+ en:['Home','Add your IPTV subscription to start.','Add subscription','Categories','My subscriptions']
+ };
+ const d=data[language];
+ document.documentElement.lang=language;
+ document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ ['welcome','description','add','categories','subscriptions'].forEach((id,i)=>{
+  document.getElementById(id).textContent=d[i];
+ });
+}
+</script>
+
+</body>
+</html>
