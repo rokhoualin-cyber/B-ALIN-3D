@@ -797,7 +797,7 @@ function renderItems(){
   icon.className="item-icon";
   const itemType=getType(item);
   const imageUrl=(item.logo||item.stream_icon||item.cover||item.poster||"").trim();
-  if(imageUrl && /^https?:\\/\\//i.test(imageUrl)){
+  if(imageUrl && /^https?:\/\//i.test(imageUrl)){
    const poster=document.createElement("img");
    poster.className="media-poster";
    poster.src=imageUrl;
