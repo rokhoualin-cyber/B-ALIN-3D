@@ -9,39 +9,48 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071326;color:#fff;font-family:Arial,sans-serif}
-header{padding:15px 5%;background:#0b1c34;border-bottom:1px solid #c49b4c;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#e6c477}
+header{position:sticky;top:0;z-index:5;padding:13px 4%;background:#0b1c34;border-bottom:1px solid #c49b4c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#e6c477;letter-spacing:1px}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.btn{background:#c49b4c;color:#071326;border:0;padding:11px 16px;border-radius:9px;font-weight:bold}
+.btn{background:linear-gradient(120deg,#e6c477,#b88936);color:#071326;border:0;padding:11px 16px;border-radius:9px;font-weight:bold}
 .secondary{background:#1b3554;color:white;border:1px solid #536985;padding:10px 14px;border-radius:9px}
-.hero{margin:20px auto;width:92%;padding:25px;border-radius:16px;background:linear-gradient(120deg,#102541,#071326);border:1px solid #344a66}
+.hero{margin:20px auto;width:92%;padding:25px;border-radius:16px;background:linear-gradient(120deg,#102b4b,#071326);border:1px solid #344a66}
 .hero h1{color:#e6c477;margin:0 0 10px}
-.hero p{color:#c3ccda;line-height:1.7}
-nav{width:92%;margin:15px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.tab{background:#102541;color:white;border:1px solid #344a66;border-radius:10px;padding:13px 5px;font-weight:bold}
-.tab.active,.tab:hover{border-color:#e6c477;color:#e6c477}
+.hero p{color:#c3ccda;line-height:1.8}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap}
+nav{width:92%;margin:15px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.tab{background:#102541;color:white;border:1px solid #344a66;border-radius:10px;padding:12px 5px;font-weight:bold}
+.tab.active,.tab:hover{border-color:#e6c477;color:#e6c477;background:#183454}
 main{width:92%;margin:20px auto}
 .toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}
-input,select{background:#0b1c34;color:white;border:1px solid #3a506c;border-radius:9px;padding:13px;width:100%}
+input,select{background:#0b1c34;color:white;border:1px solid #3a506c;border-radius:9px;padding:13px;width:100%;min-width:0}
 .toolbar input{flex:1;min-width:180px}
 .panel{background:#0d2039;border:1px solid #263e5b;padding:17px;border-radius:13px;margin:15px 0}
 .panel h2{color:#e6c477;margin-top:0}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.item{background:#102541;border:1px solid #2a4260;border-radius:12px;padding:11px;min-height:115px;cursor:pointer;overflow:hidden}
-.item:hover{border-color:#e6c477}
-.item img{width:100%;height:75px;object-fit:contain;background:#09172a;border-radius:7px}
-.item strong{display:block;margin-top:9px;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px}
+.item{background:#102541;border:1px solid #2a4260;border-radius:12px;padding:10px;min-height:112px;cursor:pointer;overflow:hidden;transition:.2s}
+.item:hover{border-color:#e6c477;transform:translateY(-2px)}
+.item img{width:100%;height:66px;object-fit:contain;background:#09172a;border-radius:7px}
+.item strong{display:block;margin-top:8px;overflow-wrap:anywhere;font-size:14px}
 .small{font-size:12px;color:#9eafc4;margin-top:6px}
-.status{color:#c8d4e4;line-height:1.7;min-height:24px}
-.hidden{display:none}
+.status{color:#c8d4e4;line-height:1.8;min-height:24px}
+.hidden{display:none!important}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stat{background:#091a30;border:1px solid #263e5b;border-radius:9px;padding:9px 12px;color:#d5dfec;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 footer{text-align:center;color:#8092aa;padding:25px}
+#loadMore{display:block;margin:20px auto}
 @media(max-width:600px){
  .hero,main,nav{width:94%}
  .form-grid{grid-template-columns:1fr}
  header{padding:12px 4%}
  .logo{font-size:19px}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}
+}
+@media(min-width:900px){
+ .hero,main,nav{max-width:1250px}
 }
 </style>
 </head>
@@ -54,31 +63,40 @@ footer{text-align:center;color:#8092aa;padding:25px}
 
 <section class="hero">
  <h1>B-ALIN 3D</h1>
- <p>قنوات العالم بين يديك<br>قنوات مباشرة، رياضة، أطفال، أفلام ومسلسلات.</p>
- <button class="btn" onclick="loadDefaultChannels()">تحديث القنوات المجانية</button>
+ <p>عالم القنوات بين يديك<br>قنوات مباشرة، رياضة، أطفال، أفلام ومسلسلات من مصادر البث المتاحة.</p>
+ <div class="hero-actions">
+  <button class="btn" onclick="loadDefaultChannels()">⟳ تحديث القنوات المجانية</button>
+  <button class="secondary" onclick="showConnect()">＋ إضافة اشتراك</button>
+ </div>
+ <div class="stats">
+  <div class="stat">🌍 قنوات عالمية</div>
+  <div class="stat">🇩🇿 قنوات جزائرية</div>
+  <div class="stat">📺 بث مجاني واشتراكات</div>
+ </div>
 </section>
 
 <nav>
- <button class="tab active" onclick="selectSection('all',this)">🌍 جميع القنوات</button>
+ <button class="tab active" onclick="selectSection('all',this)">🌍 الكل</button>
  <button class="tab" onclick="selectSection('algeria',this)">🇩🇿 الجزائر</button>
  <button class="tab" onclick="selectSection('arabic',this)">عربي</button>
  <button class="tab" onclick="selectSection('sport',this)">⚽ SPORT</button>
  <button class="tab" onclick="selectSection('kids',this)">⭐ KIDS</button>
  <button class="tab" onclick="selectSection('movie',this)">🎬 FILM</button>
- <button class="tab" onclick="selectSection('series',this)">SERIES</button>
- <button class="tab" onclick="selectSection('live',this)">LIVE TV</button>
- <button class="tab" onclick="selectSection('news',this)">NEWS</button>
+ <button class="tab" onclick="selectSection('series',this)">🎞 SERIES</button>
+ <button class="tab" onclick="selectSection('live',this)">📺 LIVE TV</button>
+ <button class="tab" onclick="selectSection('news',this)">📰 NEWS</button>
 </nav>
 
 <main>
  <div class="toolbar">
-  <input id="search" placeholder="ابحث عن قناة..." oninput="renderItems()">
+  <input id="search" placeholder="ابحث عن قناة أو بلد..." oninput="renderItems()">
   <button class="secondary" onclick="showConnect()">إضافة اشتراك</button>
  </div>
 
  <section class="panel">
   <h2>حالة القنوات</h2>
-  <div id="status" class="status">جاري تحميل القنوات المجانية...</div>
+  <div id="status" class="status">جاري تجهيز قائمة القنوات...</div>
+  <div id="count" class="small">لم يتم تحميل القنوات بعد.</div>
  </section>
 
  <section id="connectPanel" class="panel hidden">
@@ -88,50 +106,63 @@ footer{text-align:center;color:#8092aa;padding:25px}
    <option value="xtream">Xtream Codes</option>
    <option value="stalker">Stalker / MAG</option>
   </select>
-
   <div id="m3uFields" style="margin-top:12px">
    <input id="m3uUrl" placeholder="رابط M3U أو M3U8">
   </div>
-
   <div id="xtreamFields" class="form-grid hidden" style="margin-top:12px">
    <input id="server" placeholder="Server URL">
    <input id="username" placeholder="Username">
    <input id="password" placeholder="Password">
   </div>
-
   <div id="stalkerFields" class="form-grid hidden" style="margin-top:12px">
    <input id="portal" placeholder="Portal URL">
    <input id="mac" placeholder="MAC Address">
   </div>
-
-  <p>
+  <div class="actions">
    <button class="btn" onclick="connectProvider()">اتصال</button>
    <button class="secondary" onclick="hideConnect()">إغلاق</button>
-  </p>
+  </div>
  </section>
 
  <section id="settingsPanel" class="panel hidden">
-  <h2>الإعدادات</h2>
-  <p>تطبيق B-ALIN 3D</p>
-  <p>قائمة القنوات المجانية العالمية</p>
-  <button class="secondary" onclick="loadDefaultChannels()">تحديث قائمة القنوات</button>
-  <button class="secondary" onclick="showConnect()">إدارة الاشتراكات</button>
-  <p class="small">قد تتوقف بعض القنوات أو تكون محجوبة حسب البلد أو حقوق البث.</p>
+  <h2>إعدادات التطبيق</h2>
+  <label>لغة الواجهة</label>
+  <select id="language">
+   <option value="ar">العربية</option>
+   <option value="fr">Français</option>
+  </select>
+  <p></p>
+  <label>حجم عرض القنوات</label>
+  <select id="cardSize" onchange="changeCardSize()">
+   <option value="normal">عادي</option>
+   <option value="compact">صغير</option>
+  </select>
+  <div class="actions">
+   <button class="secondary" onclick="loadDefaultChannels()">تحديث القنوات</button>
+   <button class="secondary" onclick="showConnect()">إدارة الاشتراكات</button>
+   <button class="secondary" onclick="resetSettings()">إعادة ضبط الإعدادات</button>
+  </div>
+  <p class="small">B-ALIN 3D — قد تتوقف بعض القنوات أو تكون محجوبة حسب البلد وحقوق البث.</p>
  </section>
 
  <h2 id="sectionTitle" style="color:#e6c477">جميع القنوات</h2>
  <div id="content" class="cards"></div>
- <p id="empty" class="status">جاري البحث عن القنوات...</p>
+ <p id="empty" class="status">جاري تحميل القنوات...</p>
+ <button id="loadMore" class="secondary hidden" onclick="showMore()">عرض المزيد من القنوات</button>
 </main>
 
 <footer>B-ALIN 3D · IPTV</footer>
 
 <script>
+"use strict";
+
 const DEFAULT_PLAYLIST =
- "https://iptv-org.github.io/iptv/index.country.m3u";
+ "https://iptv-org.github.io/iptv/index.m3u";
 
 let allItems=[];
 let currentSection="all";
+let visibleLimit=180;
+let loading=false;
 
 function message(text){
  document.getElementById("status").textContent=text;
@@ -160,34 +191,57 @@ function changeProvider(){
 }
 
 function loadDefaultChannels(){
- message("جاري تحميل قائمة القنوات العالمية...");
+ if(loading)return;
+ loading=true;
+ message("جاري تحميل قائمة القنوات المجانية من المصدر...");
  document.getElementById("empty").textContent="يرجى الانتظار...";
+ document.getElementById("empty").style.display="block";
+
  try{
-  const result=AndroidIPTV.loadPlaylist(DEFAULT_PLAYLIST);
-  const items=JSON.parse(result||"[]");
-  if(!items.length){
-   message("لم يتم تحميل القنوات. تحقق من الإنترنت وحاول التحديث.");
-   document.getElementById("empty").textContent="لم يتم العثور على قنوات.";
+  if(!window.AndroidIPTV || !AndroidIPTV.loadPlaylist){
+   message("محرك التطبيق غير متصل. تحقق من نسخة التطبيق.");
+   loading=false;
    return;
   }
+
+  const result=AndroidIPTV.loadPlaylist(DEFAULT_PLAYLIST);
+  const items=JSON.parse(result||"[]");
+
+  if(!Array.isArray(items)||!items.length){
+   message("لم يتم تحميل القنوات. تحقق من الإنترنت وحاول مرة أخرى.");
+   document.getElementById("empty").textContent="لم يتم العثور على قنوات.";
+   loading=false;
+   return;
+  }
+
   allItems=items;
   currentSection="all";
+  visibleLimit=180;
   document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
   document.querySelector(".tab").classList.add("active");
   document.getElementById("sectionTitle").textContent="جميع القنوات";
   document.getElementById("search").value="";
   renderItems();
-  message("تم تحميل "+items.length+" قناة أو بث من القائمة العالمية.");
+  message("تم تحميل "+items.length+" قناة أو بث من القائمة.");
+  document.getElementById("count").textContent="عدد العناصر المحمّلة: "+items.length;
  }catch(e){
-  message("تعذر التحميل. تأكد من اتصال الإنترنت.");
+  message("تعذر التحميل. تحقق من اتصال الإنترنت وحاول مجدداً.");
+  document.getElementById("empty").textContent="تعذر تحميل القنوات.";
  }
+ loading=false;
 }
 
 function connectProvider(){
  const type=document.getElementById("provider").value;
  message("جاري الاتصال بالاشتراك...");
  try{
+  if(!window.AndroidIPTV){
+   message("محرك التطبيق غير متصل.");
+   return;
+  }
+
   let result="[]";
+
   if(type==="m3u"){
    const url=document.getElementById("m3uUrl").value.trim();
    if(!url){message("أدخل رابط القائمة أولاً.");return;}
@@ -208,15 +262,17 @@ function connectProvider(){
   const items=JSON.parse(result||"[]");
   if(!items.length){
    message(type==="stalker"
-    ?"دعم جلب قنوات Stalker غير مكتمل في المحرك الحالي."
-    :"لم يتم العثور على محتوى. تحقق من البيانات.");
+    ?"لم يرجع محرك Stalker قنوات بعد. دعم جلب القنوات يحتاج إصلاحاً في المحرك."
+    :"لم يتم العثور على محتوى. تحقق من بيانات الاشتراك.");
    return;
   }
 
   allItems=items;
   currentSection="all";
+  visibleLimit=180;
   renderItems();
   message("تم تحميل "+items.length+" عنصر من اشتراكك.");
+  document.getElementById("count").textContent="عدد العناصر المحمّلة: "+items.length;
   hideConnect();
  }catch(e){
   message("تعذر الاتصال. تحقق من البيانات والإنترنت.");
@@ -235,8 +291,10 @@ function getType(item){
 
 function selectSection(section,button){
  currentSection=section;
+ visibleLimit=180;
  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
+
  const titles={
   all:"جميع القنوات",
   algeria:"القنوات الجزائرية",
@@ -252,29 +310,41 @@ function selectSection(section,button){
  renderItems();
 }
 
+function isAlgerian(item){
+ const value=((item.country||"")+" "+(item.name||"")+" "+(item.group||"")).toLowerCase();
+ return value.includes("algeria")||value.includes("algérie")||
+        value.includes("dz")||value.includes("الجزائر");
+}
+
+function isArabic(item){
+ const value=((item.language||"")+" "+(item.name||"")+" "+(item.group||"")).toLowerCase();
+ return value.includes("arab")||value.includes("العربية")||
+        value.includes("عربي")||value.includes("arabic");
+}
+
 function renderItems(){
- const query=document.getElementById("search").value.toLowerCase();
+ const query=document.getElementById("search").value.toLowerCase().trim();
  const container=document.getElementById("content");
  container.innerHTML="";
 
  const filtered=allItems.filter(item=>{
   const name=(item.name||"").toLowerCase();
   const group=(item.group||"").toLowerCase();
+  const country=(item.country||"").toLowerCase();
   const type=getType(item);
-  const searchMatch=name.includes(query)||group.includes(query);
+  const searchMatch=name.includes(query)||group.includes(query)||country.includes(query);
 
   let sectionMatch=true;
-  if(currentSection==="algeria"){
-   sectionMatch=(group.includes("algeria")||group.includes("dz")||name.includes("algeria"));
-  }else if(currentSection==="arabic"){
-   sectionMatch=/arab|عرب|العربية|arabic/.test(name+" "+group);
-  }else if(currentSection!=="all"){
-   sectionMatch=type===currentSection;
-  }
+  if(currentSection==="algeria")sectionMatch=isAlgerian(item);
+  else if(currentSection==="arabic")sectionMatch=isArabic(item);
+  else if(currentSection!=="all")sectionMatch=type===currentSection;
+
   return searchMatch&&sectionMatch;
  });
 
- filtered.forEach(item=>{
+ const shown=filtered.slice(0,visibleLimit);
+
+ shown.forEach(item=>{
   const card=document.createElement("div");
   card.className="item";
 
@@ -282,6 +352,7 @@ function renderItems(){
    const img=document.createElement("img");
    img.src=item.logo;
    img.alt="";
+   img.loading="lazy";
    img.onerror=()=>img.style.display="none";
    card.appendChild(img);
   }
@@ -292,7 +363,7 @@ function renderItems(){
 
   const group=document.createElement("div");
   group.className="small";
-  group.textContent=item.group||"";
+  group.textContent=item.group||item.country||"قناة";
   card.appendChild(group);
 
   card.onclick=()=>playItem(item);
@@ -300,10 +371,19 @@ function renderItems(){
  });
 
  document.getElementById("empty").style.display=filtered.length?"none":"block";
- if(!filtered.length){
-  document.getElementById("empty").textContent=
-   allItems.length?"لا توجد قنوات في هذا القسم. جرّب البحث أو قسم جميع القنوات.":"لا توجد قنوات محمّلة.";
- }
+ document.getElementById("empty").textContent=
+  allItems.length?"لا توجد قنوات في هذا القسم. جرّب البحث أو قسم جميع القنوات.":"لا توجد قنوات محمّلة.";
+
+ const more=document.getElementById("loadMore");
+ more.classList.toggle("hidden",filtered.length<=visibleLimit);
+
+ document.getElementById("count").textContent=
+  "النتائج: "+filtered.length+" — المعروض: "+shown.length;
+}
+
+function showMore(){
+ visibleLimit+=180;
+ renderItems();
 }
 
 function playItem(item){
@@ -315,9 +395,23 @@ function playItem(item){
  }
 }
 
+function changeCardSize(){
+ const size=document.getElementById("cardSize").value;
+ document.getElementById("content").style.gridTemplateColumns=
+  size==="compact"?"repeat(auto-fill,minmax(105px,1fr))":"";
+}
+
+function resetSettings(){
+ document.getElementById("cardSize").value="normal";
+ changeCardSize();
+ document.getElementById("language").value="ar";
+ message("تمت إعادة ضبط خيارات العرض.");
+}
+
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"){
   hideConnect();
+  document.getElementById("settingsPanel").classList.add("hidden");
  }
 });
 
