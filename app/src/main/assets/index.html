@@ -254,12 +254,12 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 .splash-emblem:after{inset:14px;border-color:#63d9f5;border-radius:27px;transform:rotate(0deg);opacity:.65}
 .splash-monogram{position:relative;z-index:1;font-size:45px;font-weight:900;letter-spacing:-5px;color:#fff;text-shadow:0 0 18px #e9c96b}
 .splash-monogram b{color:#e9c96b}
-.splash-orbit{position:absolute;inset:-12px;border:1px dashed #b58cff88;border-radius:50%;animation:splashSpin 8s linear infinite}
+.splash-orbit{position:absolute;inset:-12px;border:1px dashed #b58cff88;border-radius:50%;animation:splashSpin 1.4s ease-out 1 forwards}
 .splash-orbit:before{content:"";position:absolute;width:10px;height:10px;top:16px;left:22px;border-radius:50%;background:#ff719b;box-shadow:0 0 15px #ff719b}
 .splash-name{font-size:24px;font-weight:900;letter-spacing:5px;color:#f8e6b2;text-shadow:0 0 18px #d9b45a44}
 .splash-tag{font-size:9px;letter-spacing:4px;color:#9bdcf0}
 .splash-loader{width:112px;height:2px;background:#ffffff20;border-radius:4px;overflow:hidden;margin-top:8px}
-.splash-loader:after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,#63d9f5,#e9c96b,#b58cff);animation:splashLoad 4.5s ease-in-out forwards}
+.splash-loader:after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,#63d9f5,#e9c96b,#b58cff);animation:splashLoad 2s ease-in-out forwards}
 @keyframes splashSpin{to{transform:rotate(405deg)}}
 @keyframes splashLoad{from{width:0}to{width:100%}}
 @media(prefers-reduced-motion:reduce){.splash-orbit,.splash-loader:after{animation:none}}
@@ -755,8 +755,8 @@ window.addEventListener("load",function(){
  loadAppearance();
  document.getElementById("mediaMain").classList.add("hidden");
  const splash=document.getElementById("brandSplash");
- window.setTimeout(function(){if(splash)splash.classList.add("is-hidden");},5000);
- window.setTimeout(function(){if(splash)splash.remove();},5900);
+ window.setTimeout(function(){if(splash)splash.classList.add("is-hidden");},3000);
+ window.setTimeout(function(){if(splash)splash.remove();},3700);
 });
 </script>
 </body>
