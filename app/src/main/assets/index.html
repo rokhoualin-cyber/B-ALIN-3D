@@ -4,576 +4,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080e1c">
-<title>B-ALIN 3D IPTV</title>
-
+<meta name="theme-color" content="#071326">
+<title>B-ALIN 3D</title>
 <style>
-:root {
-  --bg:#080e1c;
-  --panel:#111c30;
-  --gold:#e8bd65;
-  --blue:#2588e8;
-  --text:#f5f7fc;
-  --muted:#91a0b8;
-}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-}
-button,input{font:inherit}
+body{margin:0;background:#071326;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{height:70px;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;background:#0b1c34;border-bottom:1px solid #b9954b}
+.logo{font-size:24px;font-weight:bold;color:#e6c477;letter-spacing:2px}
+.logo span{color:white}
+button,input,select{font:inherit}
 button{cursor:pointer}
-header{
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 5%;
-  background:#0b1425;
-  border-bottom:1px solid #ffffff12;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.logo{
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:1px;
-  color:var(--gold);
-}
-.logo span{color:#fff}
-.header-actions{display:flex;gap:10px}
-.small-btn{
-  border:1px solid #ffffff22;
-  background:#14243c;
-  color:white;
-  padding:10px 15px;
-  border-radius:10px;
-}
-.hero{
-  min-height:330px;
-  padding:55px 7%;
-  display:flex;
-  align-items:center;
-  background:
-  linear-gradient(90deg,#080e1c 5%,#080e1cdd 48%,#080e1c66),
-  linear-gradient(0deg,#080e1c,#080e1c33),
-  url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85")
-  center/cover;
-}
-.hero-content{max-width:600px}
-.hero-tag{
-  color:var(--gold);
-  font-size:13px;
-  letter-spacing:3px;
-  font-weight:bold;
-}
-.hero h1{
-  font-size:clamp(30px,5vw,54px);
-  margin:15px 0;
-}
+.top-btn{background:#172d4b;color:#e6c477;border:1px solid #a98643;padding:10px 15px;border-radius:10px}
+.hero{margin:22px auto;width:90%;max-width:1200px;min-height:220px;border-radius:18px;padding:35px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#071326 5%,#102c4c 65%,#172d43);border:1px solid #314765}
+.hero h1{font-size:32px;color:#e6c477;margin:0 0 12px}
 .hero p{color:#c3ccda;line-height:1.8}
-.primary-btn{
-  background:linear-gradient(135deg,#e8bd65,#b9822f);
-  border:0;
-  border-radius:10px;
-  padding:13px 25px;
-  color:#111827;
-  font-weight:bold;
-}
-main{padding:25px 5% 100px}
-.section-title{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin:25px 0 17px;
-}
-.section-title h2{font-size:20px;margin:0}
-.section-title span{color:var(--muted);font-size:13px}
-.categories{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:14px;
-}
-.category{
-  min-height:105px;
-  border:1px solid #ffffff16;
-  background:linear-gradient(145deg,#172944,#101a2b);
-  color:white;
-  border-radius:15px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:12px;
-  transition:.2s;
-}
-.category:hover,.category.active{
-  border-color:var(--gold);
-  background:linear-gradient(145deg,#263b58,#14243c);
-  transform:translateY(-2px);
-}
-.category svg{width:31px;height:31px;stroke:var(--gold)}
-.category strong{font-size:14px;letter-spacing:1px}
-.toolbar{
-  display:flex;
-  gap:12px;
-  margin:20px 0;
-}
-.search{
-  flex:1;
-  min-width:0;
-  background:#111c30;
-  border:1px solid #ffffff20;
-  border-radius:10px;
-  padding:13px;
-  color:white;
-  outline:none;
-}
-.search:focus,.field:focus{border-color:var(--blue)}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
-  gap:15px;
-}
-.card{
-  background:#111c30;
-  border:1px solid #ffffff12;
-  border-radius:13px;
-  overflow:hidden;
-  cursor:pointer;
-  transition:.2s;
-}
-.card:hover{transform:translateY(-4px);border-color:#e8bd6577}
-.poster{
-  height:135px;
-  background:linear-gradient(145deg,#1b3554,#101827);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--gold);
-}
-.poster img{width:100%;height:100%;object-fit:cover}
-.poster svg{width:42px;height:42px;opacity:.8}
-.card-info{padding:11px}
-.card-info strong{
-  display:block;
-  font-size:13px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.card-info small{color:var(--muted);display:block;margin-top:7px}
-.empty{
-  text-align:center;
-  padding:45px 15px;
-  color:var(--muted);
-  background:#111c30;
-  border-radius:14px;
-  line-height:2;
-}
-.panel{
-  display:none;
-  background:#111c30;
-  border:1px solid #ffffff18;
-  padding:20px;
-  border-radius:15px;
-  margin-top:25px;
-}
-.panel.show{display:block}
-.panel h3{margin-top:0;color:var(--gold)}
-.field{
-  display:block;
-  width:100%;
-  margin:10px 0;
-  padding:13px;
-  border-radius:9px;
-  border:1px solid #ffffff22;
-  background:#091426;
-  color:white;
-  outline:none;
-}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap}
-.secondary-btn{
-  border:1px solid #ffffff25;
-  background:#1a2b44;
-  color:white;
-  padding:12px 18px;
-  border-radius:9px;
-}
-.status{color:#a9bbd2;font-size:13px;margin-top:12px}
-.bottom-nav{
-  display:none;
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:20;
-  background:#0c1729f5;
-  border-top:1px solid #ffffff18;
-  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
-  justify-content:space-around;
-}
-.bottom-nav button{
-  border:0;background:none;color:#aab7ca;
-  font-size:11px;display:flex;flex-direction:column;
-  align-items:center;gap:5px;
-}
-.bottom-nav svg{width:21px;height:21px;stroke:var(--gold)}
-footer{
-  text-align:center;
-  color:#718098;
-  font-size:12px;
-  padding:25px;
-}
-button:focus-visible,.card:focus-visible{
-  outline:2px solid var(--gold);
-  outline-offset:3px;
-}
-@media(max-width:650px){
-  header{height:62px;padding:0 4%}
-  .logo{font-size:19px}
-  .header-actions .small-btn{padding:8px 10px;font-size:12px}
-  .hero{min-height:260px;padding:35px 6%}
-  main{padding:15px 4% 100px}
-  .categories{gap:8px}
-  .category{min-height:83px;flex-direction:column;gap:5px}
-  .category svg{width:25px;height:25px}
-  .category strong{font-size:11px}
-  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .poster{height:125px}
-  .bottom-nav{display:flex}
-}
-@media(min-width:900px){
-  .cards{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
-  .poster{height:160px}
+.sections{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:90%;max-width:1200px;margin:20px auto}
+.section{min-height:95px;border:1px solid #344a66;border-radius:14px;background:#102541;color:white;font-weight:bold;font-size:15px}
+.section.active,.section:hover{border-color:#e6c477;background:#1c3553;color:#f3d48c}
+.section span{display:block;font-size:25px;margin-bottom:8px;color:#e6c477}
+main{width:90%;max-width:1200px;margin:25px auto}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.toolbar input{flex:1;min-width:180px}
+input,select{background:#0b1c34;color:white;border:1px solid #3a506c;border-radius:9px;padding:13px;width:100%;outline:none}
+input:focus{border-color:#e6c477}
+.panel{background:#0d2039;border:1px solid #263e5b;padding:20px;border-radius:15px;margin:18px 0}
+.panel h2{color:#e6c477;margin-top:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.action{background:#c49b4c;color:#071326;border:0;padding:13px 22px;border-radius:9px;font-weight:bold}
+.secondary{background:#1b3554;color:#fff;border:1px solid #536985;padding:12px 18px;border-radius:9px}
+.status{color:#c8d4e4;margin:12px 0;min-height:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+.item{background:#102541;border:1px solid #2a4260;border-radius:12px;padding:12px;min-height:130px;cursor:pointer}
+.item:hover{border-color:#e6c477}
+.item img{width:100%;height:95px;object-fit:contain;background:#09172a;border-radius:8px}
+.item strong{display:block;margin-top:10px}
+.small{font-size:12px;color:#9eafc4;margin-top:6px}
+footer{text-align:center;color:#8092aa;padding:25px}
+.hidden{display:none}
+@media(max-width:600px){
+ header{padding:10px 4%}
+ .logo{font-size:19px}
+ .hero{padding:23px;min-height:180px}
+ .hero h1{font-size:25px}
+ .sections{gap:8px}
+ .section{font-size:12px;min-height:82px}
+ .section span{font-size:21px}
+ .form-grid{grid-template-columns:1fr}
+ main,.hero,.sections{width:94%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">B-ALIN <span>3D</span></div>
-  <div class="header-actions">
-    <button class="small-btn" onclick="showPanel('settings')">⚙ الإعدادات</button>
-    <button class="small-btn" onclick="showPanel('connect')">اشتراكاتي</button>
-  </div>
+ <div class="logo">B-ALIN <span>3D</span></div>
+ <button class="top-btn" onclick="showSettings()">⚙ الإعدادات</button>
 </header>
 
 <section class="hero">
-  <div class="hero-content">
-    <div class="hero-tag">WELCOME TO B-ALIN 3D</div>
-    <h1>عالم الترفيه بين يديك</h1>
-    <p>القنوات المباشرة، الأفلام، الأطفال والرياضة في تطبيق واحد.</p>
-    <button class="primary-btn" onclick="showPanel('connect')">ابدأ المشاهدة</button>
-  </div>
+ <h1>B-ALIN 3D</h1>
+ <p>عالم الترفيه بين يديك<br>القنوات المباشرة والأفلام والمسلسلات والرياضة والأطفال.</p>
+ <button class="top-btn" onclick="showConnect()">إضافة اشتراك IPTV</button>
 </section>
 
-<main>
-  <div class="section-title">
-    <h2>اكتشف الأقسام</h2>
-    <span>YOUR ENTERTAINMENT</span>
-  </div>
-
-  <div class="categories">
-    <button class="category active" onclick="selectCategory('live',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
-        <rect x="3" y="5" width="18" height="14" rx="2"/>
-        <path d="M8 22h8M12 19v3M9 9l6 3-6 3z"/>
-      </svg>
-      <strong>SIRI LIVE</strong>
-    </button>
-
-    <button class="category" onclick="selectCategory('movie',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
-        <rect x="3" y="4" width="18" height="16" rx="2"/>
-        <path d="M7 4v4m5-4v4m5-4v4M7 20v-4m5 4v-4m5 4v-4M3 9h18"/>
-      </svg>
-      <strong>FILM</strong>
-    </button>
-
-    <button class="category" onclick="selectCategory('kids',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
-        <path d="M12 3a9 9 0 1 0 9 9"/>
-        <path d="M8 10h.01M15 10h.01M8 15c2 2 6 2 8 0M16 3v5h5"/>
-      </svg>
-      <strong>KIDS</strong>
-    </button>
-
-    <button class="category" onclick="selectCategory('sport',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7">
-        <circle cx="12" cy="12" r="9"/>
-        <path d="m12 3 3 5-3 4-6-1-3 4m18-4-6 1-3 5 3 4M9 21l-1-6"/>
-      </svg>
-      <strong>SPORT</strong>
-    </button>
-  </div>
-
-  <div class="section-title">
-    <h2 id="contentTitle">القنوات المباشرة</h2>
-    <span id="contentCount">0 محتوى</span>
-  </div>
-
-  <div class="toolbar">
-    <input id="search" class="search" placeholder="ابحث عن قناة أو فيلم..." oninput="renderItems()">
-  </div>
-
-  <div id="cards" class="cards"></div>
-
-  <div id="connect" class="panel">
-    <h3>إضافة اشتراك IPTV</h3>
-    <p class="status">أدخل بيانات اشتراكك أو رابط قائمة M3U الذي تملك حق استخدامه.</p>
-
-    <input id="m3uUrl" class="field" placeholder="رابط M3U / M3U8">
-    <div class="form-actions">
-      <button class="primary-btn" onclick="loadM3U()">تحميل M3U</button>
-    </div>
-
-    <div style="border-top:1px solid #ffffff18;margin:20px 0"></div>
-
-    <h3>Xtream Codes</h3>
-    <input id="xtServer" class="field" placeholder="Server URL">
-    <input id="xtUser" class="field" placeholder="Username">
-    <input id="xtPass" class="field" type="password" placeholder="Password">
-
-    <div class="form-actions">
-      <button class="primary-btn" onclick="loadXtream()">اتصال Xtream</button>
-    </div>
-    <div id="connectStatus" class="status"></div>
-  </div>
-
-  <div id="settings" class="panel">
-    <h3>الإعدادات</h3>
-    <button class="secondary-btn" onclick="changeLanguage()">العربية / Français</button>
-    <button class="secondary-btn" onclick="showFavorites()">المفضلة ★</button>
-    <button class="secondary-btn" onclick="clearData()">مسح القنوات المحملة</button>
-    <p class="status">B-ALIN 3D IPTV — Version 1.2</p>
-  </div>
-</main>
-
-<nav class="bottom-nav">
-  <button onclick="selectCategory('live')">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
-    LIVE
-  </button>
-  <button onclick="selectCategory('movie')">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/></svg>
-    FILM
-  </button>
-  <button onclick="selectCategory('kids')">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>
-    KIDS
-  </button>
-  <button onclick="selectCategory('sport')">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/></svg>
-    SPORT
-  </button>
+<nav class="sections">
+ <button class="section active" onclick="selectSection('live',this)"><span>◉</span>SIRI LIVE</button>
+ <button class="section" onclick="selectSection('movie',this)"><span>▶</span>FILM</button>
+ <button class="section" onclick="selectSection('kids',this)"><span>☆</span>KIDS</button>
+ <button class="section" onclick="selectSection('sport',this)"><span>⚽</span>SPORT</button>
 </nav>
 
-<footer>B-ALIN 3D © 2026 — All rights reserved</footer>
+<main>
+ <div class="toolbar">
+  <input id="search" placeholder="ابحث عن قناة أو فيلم..." oninput="renderItems()">
+  <button class="secondary" onclick="showConnect()">+ إضافة قائمة</button>
+ </div>
+
+ <section id="connectPanel" class="panel">
+  <h2>إضافة اشتراك IPTV</h2>
+  <p class="small">اختر نوع الاشتراك الذي يوفره لك مزود الخدمة.</p>
+  <select id="provider" onchange="changeProvider()">
+   <option value="m3u">M3U / M3U8</option>
+   <option value="xtream">Xtream Codes</option>
+   <option value="stalker">Stalker / MAG</option>
+  </select>
+
+  <div id="m3uFields" style="margin-top:14px">
+   <input id="m3uUrl" placeholder="ألصق رابط M3U أو M3U8 هنا">
+  </div>
+
+  <div id="xtreamFields" class="form-grid hidden" style="margin-top:14px">
+   <input id="server" placeholder="Server URL">
+   <input id="username" placeholder="Username">
+   <input id="password" placeholder="Password" type="text">
+  </div>
+
+  <div id="stalkerFields" class="form-grid hidden" style="margin-top:14px">
+   <input id="portal" placeholder="Portal URL">
+   <input id="mac" placeholder="MAC Address">
+  </div>
+
+  <div style="margin-top:15px;display:flex;gap:10px;flex-wrap:wrap">
+   <button class="action" onclick="connectProvider()">اتصال</button>
+   <button class="secondary" onclick="hideConnect()">إغلاق</button>
+  </div>
+  <div id="status" class="status">أدخل بيانات اشتراكك للاتصال.</div>
+ </section>
+
+ <section id="settingsPanel" class="panel hidden">
+  <h2>الإعدادات</h2>
+  <button class="secondary" onclick="setLanguage('ar')">العربية</button>
+  <button class="secondary" onclick="setLanguage('fr')">Français</button>
+  <p class="small">B-ALIN 3D IPTV</p>
+ </section>
+
+ <h2 id="sectionTitle" style="color:#e6c477">SIRI LIVE</h2>
+ <div id="content" class="cards"></div>
+ <p id="empty" class="status">أضف اشتراك IPTV لعرض المحتوى.</p>
+</main>
+
+<footer>B-ALIN 3D · Entertainment</footer>
 
 <script>
-let allItems = [];
-let currentCategory = "live";
-let favorites = [];
-let favoriteMode = false;
+let allItems=[];
+let currentSection='live';
+let currentLanguage='ar';
 
-const titles = {
-  live:"القنوات المباشرة",
-  movie:"الأفلام",
-  kids:"قنوات الأطفال",
-  sport:"القنوات الرياضية"
-};
-
-function showPanel(id){
-  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("show"));
-  const panel=document.getElementById(id);
-  if(panel) panel.classList.add("show");
-  panel?.scrollIntoView({behavior:"smooth",block:"start"});
+function showConnect(){
+ document.getElementById('connectPanel').classList.remove('hidden');
+ document.getElementById('settingsPanel').classList.add('hidden');
+ document.getElementById('connectPanel').scrollIntoView({behavior:'smooth'});
 }
-
-function classify(item){
-  const text=(item.name+" "+item.group).toLowerCase();
-
-  if(item.type==="movie") return "movie";
-  if(/kid|cartoon|disney|طفال|كرتون|أطفال|اطفال/.test(text)) return "kids";
-  if(/sport|bein|football|soccer|رياض|كرة|رياضة/.test(text)) return "sport";
-  return "live";
+function hideConnect(){
+ document.getElementById('connectPanel').classList.add('hidden');
 }
-
-function selectCategory(category,button){
-  currentCategory=category;
-  favoriteMode=false;
-
-  document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
-  if(button) button.classList.add("active");
-
-  document.getElementById("contentTitle").textContent=titles[category];
-  renderItems();
-  window.scrollTo({top:300,behavior:"smooth"});
+function showSettings(){
+ document.getElementById('settingsPanel').classList.toggle('hidden');
 }
-
-function renderItems(){
-  const container=document.getElementById("cards");
-  const query=document.getElementById("search").value.toLowerCase();
-
-  let list=allItems.filter(item=>{
-    const category=classify(item);
-    const matchesCategory=category===currentCategory;
-    const matchesSearch=(item.name+" "+item.group).toLowerCase().includes(query);
-    const matchesFavorite=!favoriteMode||favorites.includes(item.url);
-    return matchesCategory&&matchesSearch&&matchesFavorite;
-  });
-
-  document.getElementById("contentCount").textContent=list.length+" محتوى";
-  container.innerHTML="";
-
-  if(!list.length){
-    container.innerHTML='<div class="empty">لا يوجد محتوى في هذا القسم حالياً.<br>أضف قائمة IPTV من زر اشتراكاتي.</div>';
-    return;
-  }
-
-  list.forEach(item=>{
-    const card=document.createElement("div");
-    card.className="card";
-    card.tabIndex=0;
-
-    const poster=document.createElement("div");
-    poster.className="poster";
-
-    if(item.logo){
-      const img=document.createElement("img");
-      img.src=item.logo;
-      img.alt="";
-      img.onerror=()=>{img.remove();poster.textContent="B-ALIN 3D";};
-      poster.appendChild(img);
-    }else{
-      poster.textContent="B-ALIN 3D";
-    }
-
-    const info=document.createElement("div");
-    info.className="card-info";
-
-    const name=document.createElement("strong");
-    name.textContent=item.name;
-
-    const group=document.createElement("small");
-    group.textContent=item.group||"IPTV";
-
-    info.append(name,group);
-    card.append(poster,info);
-
-    card.onclick=()=>playItem(item);
-    card.onkeydown=e=>{if(e.key==="Enter")playItem(item);};
-    container.appendChild(card);
-  });
+function changeProvider(){
+ const type=document.getElementById('provider').value;
+ document.getElementById('m3uFields').classList.toggle('hidden',type!=='m3u');
+ document.getElementById('xtreamFields').classList.toggle('hidden',type!=='xtream');
+ document.getElementById('stalkerFields').classList.toggle('hidden',type!=='stalker');
 }
-
-function setStatus(message){
-  document.getElementById("connectStatus").textContent=message;
+function message(text){
+ document.getElementById('status').textContent=text;
 }
-
-function loadM3U(){
-  const url=document.getElementById("m3uUrl").value.trim();
-  if(!url){setStatus("أدخل رابط M3U أولاً.");return;}
-
-  if(!window.AndroidIPTV){
-    setStatus("افتح التطبيق على Android لتحميل القائمة.");
-    return;
-  }
-
-  setStatus("جاري تحميل القائمة...");
-
-  setTimeout(()=>{
-    try{
-      const result=AndroidIPTV.loadPlaylist(url);
-      importItems(result);
-    }catch(e){
-      setStatus("تعذر تحميل القائمة. تحقق من الرابط.");
-    }
-  },100);
-}
-
-function loadXtream(){
-  const server=document.getElementById("xtServer").value.trim();
-  const user=document.getElementById("xtUser").value.trim();
-  const pass=document.getElementById("xtPass").value;
-
-  if(!server||!user||!pass){
-    setStatus("أكمل بيانات Xtream Codes.");
-    return;
-  }
-
-  if(!window.AndroidIPTV){
-    setStatus("افتح التطبيق على Android للاتصال.");
-    return;
-  }
-
-  setStatus("جاري الاتصال...");
-
-  setTimeout(()=>{
-    try{
-      const result=AndroidIPTV.loadXtream(server,user,pass);
-      importItems(result);
-    }catch(e){
-      setStatus("فشل الاتصال. تحقق من البيانات.");
-    }
-  },100);
-}
-
-function importItems(data){
-  try{
-    const items=JSON.parse(data||"[]");
-    if(!Array.isArray(items)||items.length===0){
-      setStatus("لم يتم العثور على قنوات. تحقق من بيانات الاشتراك.");
-      return;
-    }
-
-    allItems=items;
-    favoriteMode=false;
-    setStatus("تم تحميل "+items.length+" عنصر بنجاح.");
-    renderItems();
-    showPanel("connect");
-  }catch(e){
-    setStatus("تعذر قراءة القائمة.");
-  }
-}
-
-function playItem(item){
-  if(!item.url)return;
-
-  if(window.AndroidIPTV){
-    AndroidIPTV.playChannel(item.url,item.name);
+function connectProvider(){
+ const type=document.getElementById('provider').value;
+ message('جاري الاتصال...');
+ try{
+  let result='[]';
+  if(type==='m3u'){
+   const url=document.getElementById('m3uUrl').value.trim();
+   if(!url){message('أدخل رابط القائمة أولاً.');return;}
+   result=AndroidIPTV.loadPlaylist(url);
+  }else if(type==='xtream'){
+   const server=document.getElementById('server').value.trim();
+   const user=document.getElementById('username').value.trim();
+   const pass=document.getElementById('password').value;
+   if(!server||!user||!pass){message('أكمل بيانات Xtream.');return;}
+   result=AndroidIPTV.loadXtream(server,user,pass);
   }else{
-    window.open(item.url,"_blank");
+   const portal=document.getElementById('portal').value.trim();
+   const mac=document.getElementById('mac').value.trim();
+   if(!portal||!mac){message('أدخل Portal وMAC.');return;}
+   result=AndroidIPTV.loadStalker(portal,mac);
   }
-}
-
-function showFavorites(){
-  favoriteMode=true;
-  document.getElementById("contentTitle").textContent="المفضلة ★";
+  const items=JSON.parse(result||'[]');
+  if(items.length===0){
+   message(type==='stalker'
+    ?'تم إرسال طلب Stalker، لكن جلب القنوات غير مكتمل في المحرك الحالي.'
+    :'لم يتم العثور على محتوى. تحقق من الرابط وبيانات الاشتراك.');
+   return;
+  }
+  allItems=items;
   renderItems();
-  window.scrollTo({top:300,behavior:"smooth"});
+  message('تم تحميل '+items.length+' عنصر.');
+  hideConnect();
+ }catch(e){
+  message('تعذر الاتصال. تحقق من البيانات والإنترنت.');
+ }
 }
-
-function clearData(){
-  if(confirm("هل تريد مسح القنوات المحملة؟")){
-    allItems=[];
-    favoriteMode=false;
-    renderItems();
-    setStatus("تم مسح القنوات.");
+function selectSection(section,button){
+ currentSection=section;
+ document.querySelectorAll('.section').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ const titles={live:'SIRI LIVE',movie:'FILM',kids:'KIDS',sport:'SPORT'};
+ document.getElementById('sectionTitle').textContent=titles[section];
+ renderItems();
+}
+function renderItems(){
+ const query=document.getElementById('search').value.toLowerCase();
+ const container=document.getElementById('content');
+ container.innerHTML='';
+ const filtered=allItems.filter(item=>{
+  const type=(item.type||'live').toLowerCase();
+  const text=(item.name||'').toLowerCase();
+  const group=(item.group||'').toLowerCase();
+  const matchesSection=type===currentSection ||
+   (currentSection==='live' && type==='live');
+  return matchesSection&&(text.includes(query)||group.includes(query));
+ });
+ filtered.forEach(item=>{
+  const card=document.createElement('div');
+  card.className='item';
+  if(item.logo){
+   const img=document.createElement('img');
+   img.src=item.logo;
+   img.alt='';
+   img.onerror=()=>img.style.display='none';
+   card.appendChild(img);
   }
+  const name=document.createElement('strong');
+  name.textContent=item.name||'بدون اسم';
+  card.appendChild(name);
+  const group=document.createElement('div');
+  group.className='small';
+  group.textContent=item.group||'';
+  card.appendChild(group);
+  card.onclick=()=>playItem(item);
+  container.appendChild(card);
+ });
+ document.getElementById('empty').style.display=filtered.length?'none':'block';
+ if(!filtered.length)document.getElementById('empty').textContent=
+  allItems.length?'لا يوجد محتوى في هذا القسم.':'أضف اشتراك IPTV لعرض المحتوى.';
 }
-
-function changeLanguage(){
-  alert("الواجهة العربية متاحة. سيتم إضافة الترجمة الفرنسية في تحديث لاحق.");
+function playItem(item){
+ if(!item.url){message('رابط التشغيل غير متوفر.');return;}
+ try{
+  AndroidIPTV.playChannel(item.url,item.name||'B-ALIN 3D');
+ }catch(e){
+  message('تعذر فتح المشغل.');
+ }
 }
-
-renderItems();
+function setLanguage(lang){
+ currentLanguage=lang;
+ message(lang==='fr'?'Langue sélectionnée: Français':'تم اختيار العربية');
+}
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'||e.key==='Backspace'){
+  const panel=document.getElementById('connectPanel');
+  if(!panel.classList.contains('hidden'))hideConnect();
+ }
+});
 </script>
-
 </body>
 </html>
