@@ -163,6 +163,43 @@ body[data-bg="none"]{background-image:linear-gradient(180deg,rgba(3,10,24,.78),r
 .featured-sub{font-size:12px;color:#b7c8da}
 @media(max-width:700px){.home-feature{grid-template-columns:1fr;gap:18px;min-height:auto;padding:22px 17px}.home-feature-copy{order:1}.featured-channel{order:0;min-height:235px}.featured-icon{width:145px}.home-feature h1{font-size:27px}}
 
+
+/* Morph-inspired TV launcher layout: spacious dashboard and remote-friendly rail */
+@media (min-width: 900px) {
+ body { padding-bottom: 24px; }
+ header { padding-left: 34px; padding-right: 34px; }
+ .bottom-nav {
+  top: 88px; bottom: 22px; left: 22px; right: auto;
+  width: 92px; max-width: 92px; margin: 0; padding: 14px 8px;
+  flex-direction: column; justify-content: flex-start; gap: 9px;
+  border: 1px solid rgba(214,182,109,.28); border-radius: 20px;
+  background: rgba(5,15,29,.94); box-shadow: 0 14px 38px #0007;
+ }
+ .bottom-nav .tab,.bottom-nav .nav-add,.bottom-nav .nav-settings {
+  flex: 0 0 68px; width: 100%; min-width: 0; border-radius: 13px;
+  font-size: 10px; gap: 7px; padding: 8px 3px;
+ }
+ .bottom-nav .nav-icon,.bottom-nav .nav-add .nav-icon { font-size: 22px; }
+ .bottom-nav .nav-settings { margin-top: auto; border-left: 0; border-top: 1px solid #d6b66d35; }
+ .hero, main { width: min( calc(100% - 175px), 1250px); margin-left: 145px; margin-right: 30px; }
+ .hero.home-feature { min-height: 54vh; padding: 42px; border-radius: 24px; }
+ .featured-channel { min-height: 350px; border-radius: 26px; }
+ .featured-icon { width: 205px; border-radius: 42px; }
+ .hero h1 { font-size: clamp(36px,4vw,54px); }
+ .hero p { font-size: 16px; }
+ main { margin-top: 28px; }
+ .cards { grid-template-columns: repeat(auto-fill,minmax(190px,1fr)); gap: 16px; }
+ .item { min-height: 175px; }
+ .item-icon { height: 112px !important; }
+ footer { margin-left: 140px; }
+}
+@media (min-width: 900px) and (max-height: 650px) {
+ .bottom-nav { top: 76px; bottom: 12px; }
+ .bottom-nav .tab,.bottom-nav .nav-add,.bottom-nav .nav-settings { flex-basis: 55px; }
+ .hero.home-feature { min-height: 45vh; }
+ .featured-channel { min-height: 260px; }
+}
+
 </style>
 </head>
 <body>
