@@ -59,6 +59,7 @@ public class IptvBridge {
 
             addStreams(result, base, username, password,
                     "series", "get_series");
+            addSeriesEpisodes(result, base, username, password);
 
             return result.toString();
 
@@ -112,6 +113,56 @@ public class IptvBridge {
             channel.put("language", item.optString("language", ""));
 
             output.put(channel);
+        }
+    }
+
+
+    private void addSeriesEpisodes(JSONArray output, String server,
+            String user, String pass) throws Exception {
+        String api = server + "/player_api.php?username=" + enc(user)
+                + "&password=" + enc(pass) + "&action=get_series";
+        JSONArray series = new JSONArray(fetch(api));
+
+        for (int i = 0; i < series.length(); i++) {
+            JSONObject show = series.optJSONObject(i);
+            if (show == null) continue;
+            String seriesId = show.optString("series_id", "");
+            if (seriesId.isEmpty()) continue;
+
+            String infoUrl = server + "/player_api.php?username=" + enc(user)
+                    + "&password=" + enc(pass) + "&action=get_series_info"
+                    + "&series_id=" + enc(seriesId);
+            JSONObject details = new JSONObject(fetch(infoUrl));
+            JSONObject seasons = details.optJSONObject("episodes");
+            if (seasons == null) continue;
+
+            java.util.Iterator<String> keys = seasons.keys();
+            while (keys.hasNext()) {
+                String season = keys.next();
+                JSONArray episodes = seasons.optJSONArray(season);
+                if (episodes == null) continue;
+
+                for (int j = 0; j < episodes.length(); j++) {
+                    JSONObject episode = episodes.optJSONObject(j);
+                    if (episode == null) continue;
+                    String id = episode.optString("id", "");
+                    if (id.isEmpty()) continue;
+                    String ext = episode.optString("container_extension", "mp4");
+                    String title = episode.optString("title",
+                            episode.optString("name", "Episode " + (j + 1)));
+                    JSONObject item = new JSONObject();
+                    item.put("name", show.optString("name", "Series")
+                            + " - " + title);
+                    item.put("group", show.optString("category_name", "Series"));
+                    item.put("logo", show.optString("cover", ""));
+                    item.put("url", server + "/series/" + enc(user) + "/"
+                            + enc(pass) + "/" + id + "." + ext);
+                    item.put("type", "series");
+                    item.put("seriesId", seriesId);
+                    item.put("season", season);
+                    output.put(item);
+                }
+            }
         }
     }
 
