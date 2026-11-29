@@ -89,26 +89,35 @@ nav{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:th
  .item img{height:104px!important;padding:4px!important}
 }
 
+
+/* Compact fixed bottom navigation */
+body{padding-bottom:94px}
+.bottom-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;width:100%;max-width:none;margin:0;padding:9px max(10px,calc((100% - 900px)/2)) calc(9px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:5px;overflow:visible;background:rgba(5,15,29,.96);border-top:1px solid rgba(214,182,109,.38);box-shadow:0 -10px 30px rgba(0,0,0,.38);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.bottom-nav .tab,.nav-settings{min-width:0;flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 3px;border:1px solid transparent;border-radius:10px;background:transparent;color:#9fb1c5;font-size:10px;font-weight:600;white-space:nowrap}
+.bottom-nav .tab.active{background:linear-gradient(145deg,rgba(230,196,119,.18),rgba(184,137,54,.08));border-color:#c49b4c65;color:#f0d28d;box-shadow:none}
+.bottom-nav .nav-icon{font-size:17px;line-height:1.1;color:#d8b56b}
+.nav-settings{flex:0 0 64px;border-left:1px solid rgba(214,182,109,.22);border-radius:0;color:#e6c477}
+.nav-settings .nav-icon{font-size:18px}
+.bottom-nav .tab:hover,.nav-settings:hover{color:#f5d995}
+@media(max-width:380px){.bottom-nav{gap:1px;padding-left:5px;padding-right:5px}.bottom-nav .tab,.nav-settings{font-size:9px}.nav-settings{flex-basis:54px}.bottom-nav .nav-icon{font-size:15px}}
+
 </style>
 </head>
 <body>
 
 <header>
- <div class="brand-lockup"><div class="brand-mark">B<span>3D</span></div><div><div class="logo">B-ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span><button class="secondary" onclick="showSettings()">⚙ الإعدادات</button></div>
+ <div class="brand-lockup"><div class="brand-mark">B<span>3D</span></div><div><div class="logo">B-ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
 </header>
 
 <section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> YOUR WORLD OF ENTERTAINMENT</span><h1>كل الترفيه، <em>في مكان واحد</em></h1><p>اكتشف القنوات المباشرة والرياضة والأفلام والمسلسلات من قوائم البث المتاحة.</p><div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ استكشف القنوات المجانية</button><button class="secondary" onclick="showConnect()">＋ ربط اشتراكك</button></div></div><div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">B<span>3D</span></div><div class="orbit-dot"></div></div><div class="stats"><div class="stat"><b>01</b><span>قنوات عالمية</span></div><div class="stat"><b>02</b><span>قنوات جزائرية</span></div><div class="stat"><b>03</b><span>مجاني واشتراكات</span></div></div></section>
 
-<nav aria-label="تصنيفات القنوات">
- <button class="tab active" onclick="selectSection('all',this)">🌍 الكل</button>
- <button class="tab" onclick="selectSection('algeria',this)">🇩🇿 الجزائر</button>
- <button class="tab" onclick="selectSection('arabic',this)">عربي</button>
- <button class="tab" onclick="selectSection('sport',this)">⚽ SPORT</button>
- <button class="tab" onclick="selectSection('kids',this)">⭐ KIDS</button>
- <button class="tab" onclick="selectSection('movie',this)">🎬 FILM</button>
- <button class="tab" onclick="selectSection('series',this)">🎞 SERIES</button>
- <button class="tab" onclick="selectSection('live',this)">📺 LIVE TV</button>
- <button class="tab" onclick="selectSection('news',this)">📰 NEWS</button>
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+ <button class="nav-settings" onclick="showSettings()" aria-label="الإعدادات"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
+ <button class="tab active" onclick="selectSection('live',this)"><span class="nav-icon">▣</span><span>LIVE TV</span></button>
+ <button class="tab" onclick="selectSection('movie',this)"><span class="nav-icon">▤</span><span>الأفلام</span></button>
+ <button class="tab" onclick="selectSection('series',this)"><span class="nav-icon">▥</span><span>المسلسلات</span></button>
+ <button class="tab" onclick="selectSection('kids',this)"><span class="nav-icon">✦</span><span>الأطفال</span></button>
+ <button class="tab" onclick="selectSection('sport',this)"><span class="nav-icon">⚽</span><span>SPORT</span></button>
 </nav>
 
 <main>
