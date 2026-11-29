@@ -272,6 +272,119 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 .brand-mark .balin-symbol{width:100%;height:100%;filter:drop-shadow(0 0 7px #e5bd6240)}
 .splash-emblem .balin-symbol{width:132px;height:132px;transform-origin:50% 50%;animation:logoIntro 1.15s cubic-bezier(.2,.75,.25,1) 1 both}@keyframes logoIntro{0%{transform:rotate(0deg) scale(.88)}70%{transform:rotate(390deg) scale(1.04)}100%{transform:rotate(360deg) scale(1)}}
 
+
+/* B ALIN 3D — TV-first dashboard based on the approved reference */
+.dashboard-topline{display:none}
+@media (min-width:900px){
+ html,body{min-height:100%;background-color:#050507}
+ body{
+  padding:28px 30px 30px 290px;
+  background-image:radial-gradient(ellipse at 78% 12%,rgba(39,54,79,.28),transparent 38%),linear-gradient(140deg,#090a10 0%,#05060b 55%,#10101a 100%);
+  background-attachment:fixed;
+ }
+ header{
+  position:fixed;left:0;top:0;bottom:0;right:auto;width:260px;height:100vh;
+  padding:28px 20px 24px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:28px;
+  background:linear-gradient(180deg,rgba(10,11,18,.99),rgba(5,6,11,.99));
+  border:0;border-right:1px solid rgba(201,163,75,.42);border-radius:0;
+  box-shadow:12px 0 36px rgba(0,0,0,.38);backdrop-filter:blur(18px);
+ }
+ .brand-lockup{gap:13px;padding:4px 8px 17px;border-bottom:1px solid rgba(201,163,75,.22)}
+ .brand-mark{width:52px;height:52px;flex:0 0 52px}
+ .logo{font-size:21px;letter-spacing:1.4px}
+ .brand-sub{font-size:9px;letter-spacing:2.2px}
+ .header-actions{margin-top:auto;justify-content:center;padding:14px 8px;border-top:1px solid rgba(201,163,75,.22)}
+ .live-indicator{font-size:11px;letter-spacing:1.5px}
+ .bottom-nav{
+  position:fixed;z-index:25;left:14px;right:auto;top:125px;bottom:18px;
+  width:232px;max-width:232px;margin:0;padding:0;
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#806536 transparent;
+  background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;
+ }
+ .bottom-nav .tab,.bottom-nav .nav-add,.bottom-nav .nav-settings{
+  width:100%;min-width:0;min-height:64px;flex:0 0 64px;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;
+  padding:9px 12px;border:1px solid rgba(114,104,91,.42);border-radius:12px;
+  background:linear-gradient(105deg,rgba(25,25,35,.96),rgba(11,12,19,.96));
+  color:#e7e1d6;font-size:15px;font-weight:700;letter-spacing:.1px;text-align:left;
+  white-space:normal;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:background .16s,border-color .16s,transform .16s;
+ }
+ .bottom-nav .nav-icon,.bottom-nav .nav-add .nav-icon{
+  width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+  border-radius:10px;background:rgba(246,215,120,.09);color:#f0c75e;font-size:21px;
+ }
+ .bottom-nav .nav-icon svg{width:25px;height:25px}
+ .bottom-nav .tab.active{
+  background:linear-gradient(105deg,rgba(198,151,54,.28),rgba(35,28,21,.96));
+  border-color:#d7ad53;color:#ffe5a0;box-shadow:inset 3px 0 #f0c75e,0 6px 18px rgba(0,0,0,.22);
+ }
+ .bottom-nav .tab:nth-child(1) .nav-icon{color:#42d9ff}
+ .bottom-nav .tab:nth-child(2) .nav-icon{color:#ff7897}
+ .bottom-nav .tab:nth-child(3) .nav-icon{color:#b58cff}
+ .bottom-nav .tab:nth-child(4) .nav-icon{color:#55df9a}
+ .bottom-nav .tab:nth-child(5) .nav-icon{color:#ff9b45}
+ .bottom-nav .tab.active .nav-icon{color:inherit}
+ .bottom-nav .nav-add{margin-top:7px;border-color:rgba(201,163,75,.58);background:linear-gradient(105deg,rgba(103,76,29,.34),rgba(20,17,13,.98));color:#f6d778}
+ .bottom-nav .nav-add .nav-icon{background:rgba(246,215,120,.16);color:#ffe49a}
+ .bottom-nav .nav-settings{margin-top:auto;border-color:rgba(201,163,75,.36);background:rgba(17,16,23,.98);color:#f6d778}
+ .bottom-nav .tab:hover,.bottom-nav .nav-add:hover,.bottom-nav .nav-settings:hover{border-color:#f0c75e;background:linear-gradient(105deg,rgba(75,60,34,.68),rgba(18,18,27,.98))}
+ .bottom-nav button:focus-visible{outline:3px solid #f6d778;outline-offset:2px;transform:translateX(3px);background:linear-gradient(105deg,rgba(95,73,35,.72),rgba(18,18,27,.98));color:#fff}
+ .hero.home-feature,main{
+  width:auto;max-width:none;margin:0 0 28px 0;
+ }
+ .hero.home-feature{
+  min-height:calc(100vh - 56px);padding:26px 30px;
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(360px,1.18fr);
+  grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:22px;
+  border-radius:22px;border:1px solid rgba(201,163,75,.45);
+  background:linear-gradient(125deg,rgba(21,19,28,.97),rgba(8,9,15,.97) 67%,rgba(30,22,16,.95));
+  box-shadow:0 22px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.04);
+ }
+ .dashboard-topline{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 2px 16px;border-bottom:1px solid rgba(201,163,75,.2);
+ }
+ .dashboard-kicker{display:flex;align-items:center;gap:10px;color:#c9b98f;font-size:11px;font-weight:800;letter-spacing:2px}
+ .dashboard-kicker i{width:6px;height:6px;border-radius:50%;background:#53d69a;box-shadow:0 0 10px #53d69a}
+ .dashboard-datetime{display:flex;align-items:center;gap:18px;color:#a9a3b1;font-size:12px}
+ .dashboard-datetime strong{font-size:23px;font-weight:700;letter-spacing:1px;color:#f5dc9a;font-variant-numeric:tabular-nums}
+ .home-feature-copy{grid-column:1;grid-row:2;align-self:center;max-width:520px;padding:14px 0}
+ .home-feature-copy .eyebrow{text-align:left}
+ .hero.home-feature h1{font-size:clamp(36px,3.8vw,58px);line-height:1.13;max-width:540px;margin:0 0 18px}
+ .hero.home-feature p{font-size:16px;line-height:1.85;color:#c9c3cf;max-width:470px}
+ .hero-actions{gap:12px}
+ .hero-actions button{min-height:50px;padding:13px 19px;font-size:14px}
+ .featured-channel{
+  grid-column:2;grid-row:2;position:relative;isolation:isolate;overflow:hidden;
+  min-height: min(68vh,650px);height:100%;width:100%;padding:28px;
+  border:1px solid rgba(230,196,119,.72);border-radius:20px;
+  background-color:#101421;
+  background-image:linear-gradient(180deg,rgba(3,6,14,.12) 0%,rgba(3,6,14,.25) 42%,rgba(3,6,14,.92) 100%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1400&q=85');
+  background-position:center;background-size:cover;
+  box-shadow:0 16px 44px rgba(0,0,0,.48),inset 0 0 45px rgba(0,0,0,.16);
+ }
+ .featured-channel:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(7,12,24,.1),rgba(5,7,13,.42) 58%,rgba(5,7,13,.88))}
+ .featured-icon{width:clamp(115px,13vw,190px);border-radius:30px;background:linear-gradient(145deg,rgba(246,215,120,.94),rgba(178,126,34,.92));border:1px solid rgba(255,239,186,.7);box-shadow:0 12px 40px rgba(0,0,0,.34)}
+ .tv-glyph{font-size:clamp(58px,7vw,96px)}
+ .featured-label{font-size:clamp(28px,3vw,40px);letter-spacing:4px;text-shadow:0 4px 22px #000}
+ .featured-sub{font-size:14px;color:#f0e7d4;text-shadow:0 2px 8px #000}
+ main{margin-top:0}
+ main .section-toolbar{padding:4px 2px 14px}
+ main .panel{background:linear-gradient(145deg,rgba(23,21,31,.98),rgba(8,9,15,.98));border-color:rgba(201,163,75,.28)}
+ footer{display:none}
+}
+@media (min-width:900px) and (max-width:1100px){
+ body{padding-left:278px;padding-right:18px}
+ header{width:248px;padding-left:15px;padding-right:15px}
+ .bottom-nav{left:10px;width:228px;max-width:228px}
+ .hero.home-feature{grid-template-columns:minmax(0,.7fr) minmax(320px,1.3fr);padding:22px;gap:16px}
+ .bottom-nav .tab,.bottom-nav .nav-add,.bottom-nav .nav-settings{min-height:58px;flex-basis:58px;font-size:14px}
+}
+@media(max-width:899px){
+ .dashboard-topline{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -307,6 +420,7 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 </header>
 
 <section class="hero home-feature">
+ <div class="dashboard-topline"><span class="dashboard-kicker">B ALIN 3D <i></i> ESPACE MULTIMÉDIA</span><div class="dashboard-datetime"><span id="homeDate">—</span><strong id="homeClock">--:--</strong></div></div>
  <div class="home-feature-copy">
   <span class="eyebrow"><i></i> B-ALIN 3D · IPTV</span>
   <h1>Votre télévision, <em>en direct</em></h1>
@@ -765,8 +879,18 @@ document.addEventListener("keydown",function(e){
  }
 });
 
+function updateHomeClock(){
+ const now=new Date();
+ const clock=document.getElementById("homeClock");
+ const date=document.getElementById("homeDate");
+ if(clock)clock.textContent=new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(now);
+ if(date)date.textContent=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+}
+
 document.addEventListener("DOMContentLoaded",function(){
  try{loadAppearance();}catch(e){console.error("Appearance:",e);}
+ updateHomeClock();
+ window.setInterval(updateHomeClock,15000);
  const media=document.getElementById("mediaMain");
  if(media)media.classList.add("hidden");
  const splash=document.getElementById("brandSplash");
