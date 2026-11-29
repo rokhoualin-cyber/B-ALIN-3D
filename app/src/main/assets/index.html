@@ -315,7 +315,7 @@ function selectSection(section,button){
   kids:"قنوات الأطفال",
   movie:"الأفلام",
   series:"المسلسلات",
-  live:"القنوات المباشرة",
+  live:"LIVE TV · جميع القنوات",
   news:"قنوات الأخبار"
  };
  document.getElementById("sectionTitle").textContent=titles[section];
@@ -349,7 +349,7 @@ function renderItems(){
   let sectionMatch=true;
   if(currentSection==="algeria")sectionMatch=isAlgerian(item);
   else if(currentSection==="arabic")sectionMatch=isArabic(item);
-  else if(currentSection!=="all")sectionMatch=type===currentSection;
+  else if(currentSection!=="all"&&currentSection!=="live")sectionMatch=type===currentSection;
 
   return searchMatch&&sectionMatch;
  });
