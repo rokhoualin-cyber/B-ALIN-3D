@@ -322,6 +322,15 @@ function changeProvider(){
 }
 
 function loadDefaultChannels(){
+ // Les chaînes restent exclusivement dans l'écran LIVE TV.
+ document.getElementById("mediaMain").classList.remove("hidden");
+ document.querySelector(".hero").classList.add("hidden");
+ document.querySelector(".visual-gallery").classList.add("hidden");
+ currentSection="live";
+ document.querySelectorAll(".bottom-nav .tab").forEach(b=>b.classList.remove("active"));
+ const liveButton=document.querySelector('.bottom-nav .tab[onclick*="live"]');
+ if(liveButton)liveButton.classList.add("active");
+ document.getElementById("sectionTitle").textContent="LIVE TV · Toutes les chaînes";
  if(loading)return;
  loading=true;
  message("Chargement de la playlist gratuite...");
