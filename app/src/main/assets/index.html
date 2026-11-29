@@ -750,13 +750,15 @@ document.addEventListener("keydown",function(e){
  }
 });
 
-window.addEventListener("load",function(){
- setNavigationIcons();
- loadAppearance();
- document.getElementById("mediaMain").classList.add("hidden");
+document.addEventListener("DOMContentLoaded",function(){
+ try{setNavigationIcons();}catch(e){console.error("Navigation:",e);}
+ try{loadAppearance();}catch(e){console.error("Appearance:",e);}
+ const media=document.getElementById("mediaMain");
+ if(media)media.classList.add("hidden");
  const splash=document.getElementById("brandSplash");
- window.setTimeout(function(){if(splash)splash.classList.add("is-hidden");},3000);
- window.setTimeout(function(){if(splash)splash.remove();},3700);
+ // Do not wait for remote images or window.load: they can keep the splash spinning.
+ window.setTimeout(function(){if(splash)splash.classList.add("is-hidden");},2200);
+ window.setTimeout(function(){if(splash)splash.remove();},2800);
 });
 </script>
 </body>
