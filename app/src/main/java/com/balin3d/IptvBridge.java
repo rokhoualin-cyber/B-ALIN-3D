@@ -1,3 +1,4 @@
+
 package com.balin3d;
 
 import android.content.Context;
@@ -26,7 +27,8 @@ public class IptvBridge {
     @JavascriptInterface
     public String loadPlaylist(String address) {
         try {
-            return parseM3U(fetch(address)).toString();
+            if (address == null || address.trim().isEmpty()) return "[]";
+            return parseM3U(fetch(address.trim())).toString();
         } catch (Exception e) {
             return "[]";
         }
@@ -36,13 +38,16 @@ public class IptvBridge {
     public String loadXtream(String server, String username, String password) {
         try {
             String base = server.trim().replaceAll("/+$", "");
-
-            String check = base + "/player_api.php?username="
+            String auth = base + "/player_api.php?username="
                     + enc(username) + "&password=" + enc(password);
 
-            JSONObject account = new JSONObject(fetch(check));
+            JSONObject account = new JSONObject(fetch(auth));
+            JSONObject info = account.optJSONObject("user_info");
 
-            if (!account.has("user_info")) return "[]";
+            if (info == null ||
+                    !"Active".equalsIgnoreCase(info.optString("status"))) {
+                return "[]";
+            }
 
             JSONArray result = new JSONArray();
 
@@ -51,6 +56,9 @@ public class IptvBridge {
 
             addStreams(result, base, username, password,
                     "movie", "get_vod_streams");
+
+            addStreams(result, base, username, password,
+                    "series", "get_series");
 
             return result.toString();
 
@@ -72,16 +80,28 @@ public class IptvBridge {
         for (int i = 0; i < items.length(); i++) {
             JSONObject item = items.getJSONObject(i);
 
-            String id = item.optString("stream_id", "");
+            String id = item.optString(
+                    type.equals("series") ? "series_id" : "stream_id", "");
+
+            if (id.isEmpty()) continue;
+
             String name = item.optString("name", "Unknown");
-            String logo = item.optString("stream_icon", "");
+            String logo = item.optString("stream_icon",
+                    item.optString("cover", ""));
             String group = item.optString("category_name", type);
+
             String extension = item.optString("container_extension",
                     type.equals("live") ? "ts" : "mp4");
 
-            String path = server + "/" + type + "/"
-                    + enc(user) + "/" + enc(pass) + "/"
-                    + id + "." + extension;
+            String path;
+
+            if (type.equals("series")) {
+                path = server + "/series/" + enc(user) + "/"
+                        + enc(pass) + "/" + id + ".mp4";
+            } else {
+                path = server + "/" + type + "/" + enc(user) + "/"
+                        + enc(pass) + "/" + id + "." + extension;
+            }
 
             JSONObject channel = new JSONObject();
             channel.put("name", name);
@@ -91,6 +111,46 @@ public class IptvBridge {
             channel.put("type", type);
 
             output.put(channel);
+        }
+    }
+
+    @JavascriptInterface
+    public String loadStalker(String portal, String mac) {
+        try {
+            String base = portal.trim().replaceAll("/+$", "");
+            if (!base.endsWith("/c")) base += "/c";
+
+            String handshake = base
+                    + "/?type=stb&action=handshake&JsHttpRequest=1-xml";
+
+            HttpURLConnection connection =
+                    (HttpURLConnection) new URL(handshake).openConnection();
+
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(20000);
+            connection.setRequestProperty("User-Agent",
+                    "Mozilla/5.0 (QtEmbedded; U; Linux; C)");
+            connection.setRequestProperty("Cookie",
+                    "mac=" + mac.trim() + "; stb_lang=en; timezone=UTC");
+
+            String response;
+            try {
+                response = readResponse(connection);
+            } finally {
+                connection.disconnect();
+            }
+
+            JSONObject json = new JSONObject(response);
+            JSONObject js = json.optJSONObject("js");
+
+            if (js == null || js.optString("token").isEmpty()) {
+                return "[]";
+            }
+
+            return "[]";
+
+        } catch (Exception e) {
+            return "[]";
         }
     }
 
@@ -119,13 +179,28 @@ public class IptvBridge {
                 item.put("group", group.isEmpty() ? "Live" : group);
                 item.put("logo", logo);
                 item.put("url", line);
-                item.put("type", "live");
-
+                item.put("type", detectType(name, group, line));
                 result.put(item);
             }
         }
 
         return result;
+    }
+
+    private String detectType(String name, String group, String url) {
+        String value = (name + " " + group + " " + url).toLowerCase();
+
+        if (value.contains("movie") || value.contains("film")
+                || value.contains("vod")) return "movie";
+
+        if (value.contains("kids") || value.contains("cartoon")
+                || value.contains("children")) return "kids";
+
+        if (value.contains("sport") || value.contains("sports")) {
+            return "sport";
+        }
+
+        return "live";
     }
 
     private String getAttribute(String line, String key) {
@@ -149,24 +224,33 @@ public class IptvBridge {
         connection.setRequestProperty("User-Agent", "B-ALIN-3D");
 
         try {
-            InputStream stream = connection.getInputStream();
-
-            BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(stream, StandardCharsets.UTF_8));
-
-            StringBuilder result = new StringBuilder();
-            String line;
-
-            while ((line = reader.readLine()) != null) {
-                result.append(line).append('\n');
-            }
-
-            reader.close();
-            return result.toString();
-
+            return readResponse(connection);
         } finally {
             connection.disconnect();
         }
+    }
+
+    private String readResponse(HttpURLConnection connection)
+            throws Exception {
+
+        InputStream stream = connection.getResponseCode() >= 400
+                ? connection.getErrorStream()
+                : connection.getInputStream();
+
+        if (stream == null) return "";
+
+        BufferedReader reader = new BufferedReader(
+                new InputStreamReader(stream, StandardCharsets.UTF_8));
+
+        StringBuilder result = new StringBuilder();
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+            result.append(line).append('\n');
+        }
+
+        reader.close();
+        return result.toString();
     }
 
     private String enc(String value) throws Exception {
