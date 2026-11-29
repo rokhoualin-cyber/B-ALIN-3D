@@ -115,7 +115,7 @@ body{padding-bottom:94px}
  <div class="brand-lockup"><div class="brand-mark">B<span>3D</span></div><div><div class="logo">B-ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
 </header>
 
-<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> YOUR WORLD OF ENTERTAINMENT</span><h1>Tout votre divertissement, <em>au même endroit</em></h1><p>Retrouvez la TV en direct, le sport, les films et les séries dans vos playlists.</p><div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ Explorer les chaînes gratuites</button><button class="secondary" onclick="showConnect()">＋ Connecter une playlist</button></div></div><div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">B<span>3D</span></div><div class="orbit-dot"></div></div><div class="stats"><div class="stat"><b>01</b><span>قنوات عالمية</span></div><div class="stat"><b>02</b><span>قنوات جزائرية</span></div><div class="stat"><b>03</b><span>مجاني واشتراكات</span></div></div></section>
+<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> YOUR WORLD OF ENTERTAINMENT</span><h1>Tout votre divertissement, <em>au même endroit</em></h1><p>Retrouvez la TV en direct, le sport, les films et les séries dans vos playlists.</p><div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ Explorer les chaînes gratuites</button><button class="secondary" onclick="showConnect()">＋ Connecter une playlist</button></div></div><div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">B<span>3D</span></div><div class="orbit-dot"></div></div><div class="stats"><div class="stat"><b>01</b><span>Chaînes internationales</span></div><div class="stat"><b>02</b><span>Chaînes algériennes</span></div><div class="stat"><b>03</b><span>Gratuit et abonnements</span></div></div></section>
 
 <nav class="bottom-nav" aria-label="Navigation principale">
  <button class="nav-settings" onclick="showSettings()" aria-label="Paramètres"><span class="nav-icon">⚙</span><span>Paramètres</span></button>
@@ -256,7 +256,7 @@ function loadDefaultChannels(){
   message("Chargement terminé : "+items.length+" chaîne(s) ou flux depuis la playlist.");
   document.getElementById("count").textContent="Éléments chargés : "+items.length;
  }catch(e){
-  message("تعذر التحميل. تحقق من اتصال الإنترنت وحاول مجدداً.");
+  message("Échec du chargement. Vérifiez votre connexion Internet et réessayez.");
   document.getElementById("empty").textContent="Échec du chargement des chaînes.";
  }
  loading=false;
