@@ -1,1 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B ALIN 3D</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ text-align:center;padding:25px;
+ background:linear-gradient(135deg,#241b09,#080808);
+ border-bottom:2px solid #c49a35
+}
+.logo{font-size:30px;color:#e8bd59;font-weight:bold}
+nav{display:flex;justify-content:center;gap:8px;padding:15px;flex-wrap:wrap}
+button{
+ background:#171717;color:#e8bd59;
+ border:1px solid #b58a32;border-radius:10px;
+ padding:12px;cursor:pointer
+}
+main{padding:15px}
+.panel{
+ background:#151515;border:1px solid #574522;
+ border-radius:15px;padding:18px;margin-bottom:18px
+}
+input{
+ width:100%;padding:14px;margin:10px 0;
+ background:#080808;color:white;
+ border:1px solid #b58a32;border-radius:9px
+}
+h2{color:#e8bd59}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px
+}
+.item{
+ padding:22px 5px;text-align:center;
+ background:#19150e;border:1px solid #9c762e;
+ border-radius:12px;color:#e8bd59
+}
+.channel{
+ padding:14px;margin:8px 0;
+ background:#202020;border-radius:10px;
+ border:1px solid #554321;cursor:pointer
+}
+.channel small{display:block;color:#aaa;margin-top:5px}
+#status{color:#e8bd59}
+footer{text-align:center;color:#777;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">★ B ALIN 3D ★</div>
+ <p>PREMIUM IPTV PLAYER</p>
+ <p>مرحبا بك في عالم الترفيه</p>
+</header>
+
+<nav>
+ <button onclick="setLanguage('ar')">العربية</button>
+ <button onclick="setLanguage('fr')">Français</button>
+ <button onclick="setLanguage('en')">English</button>
+</nav>
+
+<main>
+
+<section class="panel">
+ <h2 id="welcome">الرئيسية</h2>
+ <p id="description">أدخل رابط قائمة M3U الخاصة بك.</p>
+
+ <input id="playlist" type="url"
+ placeholder="M3U / M3U8 URL">
+
+ <button onclick="loadPlaylist()" id="add">
+ تحميل الاشتراك
+ </button>
+
+ <p id="status">جاهز</p>
+</section>
+
+<h2 id="categories">الأقسام</h2>
+
+<div class="grid">
+ <div class="item">📺 LIVE TV</div>
+ <div class="item">🎬 MOVIES</div>
+ <div class="item">📚 SERIES</div>
+ <div class="item">⚽ SPORT</div>
+ <div class="item">🧸 KIDS</div>
+ <div class="item">⭐ FAVORITES</div>
+</div>
+
+<section class="panel" style="margin-top:20px">
+ <h2 id="channelTitle">القنوات</h2>
+ <div id="channels">لم يتم تحميل القنوات بعد.</div>
+</section>
+
+</main>
+
+<footer>B ALIN 3D © 2026</footer>
+
+<script>
+const statusBox = document.getElementById("status");
+const channelBox = document.getElementById("channels");
+
+function loadPlaylist(){
+ const url = document.getElementById("playlist").value.trim();
+
+ if(!url){
+  statusBox.textContent="أدخل رابط الاشتراك أولاً";
+  return;
+ }
+
+ if(!/^https?:\/\//i.test(url)){
+  statusBox.textContent="الرابط غير صالح";
+  return;
+ }
+
+ if(!window.AndroidIPTV){
+  statusBox.textContent="يجب تشغيل التطبيق على Android";
+  return;
+ }
+
+ statusBox.textContent="جاري تحميل القنوات...";
+ channelBox.textContent="انتظر قليلاً...";
+
+ window.AndroidIPTV.loadPlaylist(url);
+}
+
+window.onPlaylistLoaded = function(response){
+ try{
+  const result = JSON.parse(response);
+
+  if(!result.success){
+   statusBox.textContent="فشل التحميل: "+result.error;
+   return;
+  }
+
+  const channels = result.channels || [];
+
+  channelBox.replaceChildren();
+
+  if(channels.length === 0){
+   channelBox.textContent="لم يتم العثور على قنوات.";
+   statusBox.textContent="القائمة فارغة";
+   return;
+  }
+
+  channels.forEach(channel=>{
+   const item = document.createElement("div");
+   item.className="channel";
+
+   const name = document.createElement("strong");
+   name.textContent=channel.name || "قناة بدون اسم";
+
+   const group = document.createElement("small");
+   group.textContent=channel.group || "Other";
+
+   item.appendChild(name);
+   item.appendChild(group);
+   channelBox.appendChild(item);
+  });
+
+  statusBox.textContent="تم تحميل "+channels.length+" قناة بنجاح";
+
+ }catch(error){
+  statusBox.textContent="خطأ في قراءة القائمة";
+ }
+};
+
+function setLanguage(lang){
+ const translations={
+  ar:["الرئيسية","أدخل رابط قائمة M3U الخاصة بك.","تحميل الاشتراك","الأقسام","القنوات"],
+  fr:["Accueil","Entrez votre lien M3U.","Charger abonnement","Catégories","Chaînes"],
+  en:["Home","Enter your M3U playlist URL.","Load subscription","Categories","Channels"]
+ };
+
+ const t=translations[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+ ["welcome","description","add","categories","channelTitle"]
+ .forEach((id,i)=>{
+  document.getElementById(id).textContent=t[i];
+ });
+}
+</script>
+
+</body>
+</html>
