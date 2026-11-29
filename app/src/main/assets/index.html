@@ -264,18 +264,46 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 @keyframes splashLoad{from{width:0}to{width:100%}}
 @media(prefers-reduced-motion:reduce){.splash-orbit,.splash-loader:after{animation:none}}
 
+
+/* Refined geometric 3D media emblem */
+.splash-emblem:before,.splash-emblem:after{display:none}
+.balin-symbol{display:block;width:100%;height:100%;position:relative;z-index:1;overflow:visible;filter:drop-shadow(0 0 9px #e5bd6240)}
+.brand-mark{background:transparent!important;box-shadow:none!important;border-radius:0!important;width:43px;height:43px;padding:0;display:grid;place-items:center}
+.brand-mark .balin-symbol{width:100%;height:100%;filter:drop-shadow(0 0 7px #e5bd6240)}
+.splash-emblem .balin-symbol{width:132px;height:132px}
+
 </style>
 </head>
 <body>
 <div id="brandSplash" role="status" aria-label="B-ALIN 3D">
- <div class="splash-emblem"><div class="splash-orbit"></div><div class="splash-monogram">B<b>3</b>D</div></div>
+ <div class="splash-emblem"><div class="splash-orbit"></div><svg class="balin-symbol" viewBox="0 0 100 100" role="img" aria-label="B-ALIN 3D logo" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="balinGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset=".48" stop-color="#e5bd62"/><stop offset="1" stop-color="#9b6826"/></linearGradient>
+  <linearGradient id="balinBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cecff"/><stop offset="1" stop-color="#3978d8"/></linearGradient>
+ </defs>
+ <path d="M50 5 89 27.5v45L50 95 11 72.5v-45Z" fill="#0b1930" stroke="url(#balinGold)" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M50 14 80 31v38L50 86 20 69V31Z" fill="none" stroke="#8cecff" stroke-opacity=".55" stroke-width="1.5"/>
+ <path d="M39 29 67 45 39 61Z" fill="url(#balinGold)" stroke="#fff0b3" stroke-width="1.2" stroke-linejoin="round"/>
+ <path d="M39 61 67 45v13L39 74Z" fill="url(#balinBlue)" opacity=".95"/>
+ <path d="M23 77 50 92l27-15" fill="none" stroke="url(#balinGold)" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
  <div class="splash-name">B-ALIN 3D</div>
  <div class="splash-tag">PREMIUM ENTERTAINMENT</div>
  <div class="splash-loader"></div>
 </div>
 
 <header>
- <div class="brand-lockup"><div class="brand-mark">B<span>3D</span></div><div><div class="logo">B-ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
+ <div class="brand-lockup"><div class="brand-mark"><svg class="balin-symbol" viewBox="0 0 100 100" role="img" aria-label="B-ALIN 3D logo" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="balinGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b3"/><stop offset=".48" stop-color="#e5bd62"/><stop offset="1" stop-color="#9b6826"/></linearGradient>
+  <linearGradient id="balinBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cecff"/><stop offset="1" stop-color="#3978d8"/></linearGradient>
+ </defs>
+ <path d="M50 5 89 27.5v45L50 95 11 72.5v-45Z" fill="#0b1930" stroke="url(#balinGold)" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M50 14 80 31v38L50 86 20 69V31Z" fill="none" stroke="#8cecff" stroke-opacity=".55" stroke-width="1.5"/>
+ <path d="M39 29 67 45 39 61Z" fill="url(#balinGold)" stroke="#fff0b3" stroke-width="1.2" stroke-linejoin="round"/>
+ <path d="M39 61 67 45v13L39 74Z" fill="url(#balinBlue)" opacity=".95"/>
+ <path d="M23 77 50 92l27-15" fill="none" stroke="url(#balinGold)" stroke-width="2" stroke-linecap="round"/>
+</svg></div><div><div class="logo">B-ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
 </header>
 
 <section class="hero home-feature">
