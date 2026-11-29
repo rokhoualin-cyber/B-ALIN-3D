@@ -9,6 +9,8 @@ import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import androidx.media3.common.AudioAttributes;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.MimeTypes;
 import androidx.media3.common.PlaybackException;
@@ -68,6 +70,12 @@ public class PlayerActivity extends Activity {
                 .setMediaSourceFactory(mediaSourceFactory)
                 .build();
 
+        AudioAttributes audioAttributes = new AudioAttributes.Builder()
+                .setUsage(C.USAGE_MEDIA)
+                .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
+                .build();
+        player.setAudioAttributes(audioAttributes, true);
+        player.setVolume(1.0f);
         playerView.setPlayer(player);
         player.addListener(new Player.Listener() {
             @Override
