@@ -980,6 +980,85 @@ function renderItems(){
   "Résultats : "+filtered.length+" — affichés : "+shown.length;
 }
 
+function renderHomeLibrary(){
+ const rail=document.getElementById("homePosterRail");
+ if(!rail)return;
+ rail.innerHTML="";
+ const mediaItems=allItems.filter(item=>["movie","series"].includes(getType(item)));
+ featuredHomeItem=mediaItems.find(item=>item.url)||null;
+ const title=document.getElementById("featuredTitle");
+ const meta=document.getElementById("featuredMeta");
+ const description=document.getElementById("featuredDescription");
+ const backdrop=document.getElementById("featuredBackdrop");
+ const action=document.getElementById("featuredAction");
+ if(featuredHomeItem){
+  const kind=getType(featuredHomeItem);
+  if(title)title.textContent=featuredHomeItem.name||"Contenu sélectionné";
+  if(meta)meta.textContent=(kind==="movie"?"FILM":"SÉRIE")+" · "+(featuredHomeItem.group||"VOTRE BIBLIOTHÈQUE");
+  if(description)description.textContent=(featuredHomeItem.description||featuredHomeItem.plot||"Découvrez ce contenu depuis votre playlist.").slice(0,180);
+  if(action)action.innerHTML="Regarder <b>›</b>";
+  const image=(featuredHomeItem.cover||featuredHomeItem.poster||featuredHomeItem.stream_icon||featuredHomeItem.logo||"").trim();
+  if(backdrop){
+   if(/^https?:\/\//i.test(image)){backdrop.src=image;backdrop.style.display="block";}
+   else{backdrop.removeAttribute("src");backdrop.style.display="none";}
+  }
+ }else{
+  if(title)title.textContent="Votre univers de divertissement";
+  if(meta)meta.textContent="LIVE TV · FILMS · SÉRIES";
+  if(description)description.textContent=allItems.length
+   ?"Votre playlist est chargée. Ajoutez une playlist VOD pour afficher les affiches."
+   :"Ajoutez votre playlist pour découvrir vos chaînes, films et séries.";
+  if(action)action.innerHTML="Ouvrir LIVE TV <b>›</b>";
+  if(backdrop){backdrop.removeAttribute("src");backdrop.style.display="none";}
+ }
+ if(!mediaItems.length){
+  const empty=document.createElement("div");
+  empty.className="home-empty";
+  const mark=document.createElement("span");mark.textContent="＋";
+  const heading=document.createElement("strong");
+  heading.textContent=allItems.length?"Aucun film ou série dans cette playlist":"Votre sélection vous attend";
+  const copy=document.createElement("p");
+  copy.textContent=allItems.length
+   ?"Cette playlist contient des chaînes TV. Ajoutez une playlist avec des films ou des séries pour afficher leurs affiches."
+   :"Ajoutez une playlist contenant des films ou des séries pour afficher les affiches ici.";
+  const add=document.createElement("button");add.className="secondary";add.textContent="Add playlist";add.onclick=showConnect;
+  empty.append(mark,heading,copy,add);
+  rail.appendChild(empty);
+  return;
+ }
+ mediaItems.slice(0,14).forEach(item=>{
+  const card=document.createElement("button");
+  card.type="button";card.className="home-poster-card";card.tabIndex=0;
+  card.setAttribute("aria-label","Lire "+(item.name||"ce contenu"));
+  const frame=document.createElement("span");frame.className="home-poster-frame";
+  const image=(item.cover||item.poster||item.stream_icon||item.logo||"").trim();
+  if(/^https?:\/\//i.test(image)){
+   const img=document.createElement("img");img.src=image;img.alt=item.name||"";
+   img.loading="lazy";img.referrerPolicy="no-referrer";
+   img.onerror=function(){
+    this.remove();
+    const fallback=document.createElement("span");
+    fallback.className="poster-fallback";
+    fallback.innerHTML=svgIcon(getType(item)==="movie"?"film":"series");
+    frame.appendChild(fallback);
+   };
+   frame.appendChild(img);
+  }else{
+   const fallback=document.createElement("span");
+   fallback.className="poster-fallback";
+   fallback.innerHTML=svgIcon(getType(item)==="movie"?"film":"series");
+   frame.appendChild(fallback);
+  }
+  const label=document.createElement("span");label.className="home-poster-title";
+  label.textContent=item.name||"Sans titre";
+  const kind=document.createElement("span");kind.className="home-poster-kind";
+  kind.textContent=getType(item)==="movie"?"FILM":"SÉRIE";
+  card.append(frame,label,kind);
+  card.onclick=()=>playItem(item);
+  rail.appendChild(card);
+ });
+}
+
 function showMore(){
  visibleLimit+=180;
  renderItems();
@@ -1063,6 +1142,7 @@ document.addEventListener("DOMContentLoaded",function(){
  window.setInterval(updateHomeClock,15000);
  const media=document.getElementById("mediaMain");
  if(media)media.classList.add("hidden");
+ renderHomeLibrary();
  const splash=document.getElementById("brandSplash");
  // Do not wait for remote images or window.load: they can keep the splash spinning.
  window.setTimeout(function(){if(splash)splash.classList.add("is-hidden");},1800);
