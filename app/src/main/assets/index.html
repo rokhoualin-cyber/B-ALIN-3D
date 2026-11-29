@@ -80,6 +80,15 @@ nav{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:th
 .panel{border-radius:16px}.btn,.secondary{transition:transform .18s,filter .18s,box-shadow .18s}.btn:hover,.secondary:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 6px 18px #0003}footer{border-top:1px solid #6b82941c;margin-top:45px;font-size:11px;letter-spacing:1px}
 @media(max-width:700px){.hero{padding:25px 20px 18px;min-height:250px}.hero-orbit{left:-40px;top:30px;opacity:.27;transform:scale(.85)}.hero-copy{max-width:100%}.hero:after{right:-190px}.section-toolbar{align-items:stretch;flex-direction:column}.toolbar{width:100%}.search-wrap{flex:1;min-width:0}.toolbar .secondary{white-space:nowrap}.content-caption{display:none}.cards{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}.header-actions{gap:7px}.live-indicator{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Larger channel logos for clearer browsing */
+.item{min-height:190px}
+.item img{height:126px!important;padding:5px!important;object-fit:contain}
+@media(max-width:700px){
+ .item{min-height:166px}
+ .item img{height:104px!important;padding:4px!important}
+}
+
 </style>
 </head>
 <body>
