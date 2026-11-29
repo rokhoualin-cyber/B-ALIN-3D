@@ -140,6 +140,20 @@ body[data-bg="none"]{background-image:radial-gradient(ellipse at 12% 8%,rgba(20,
 .bg-choice[data-bg-choice="none"]{background:linear-gradient(135deg,#071326,#17466a)}
 @media(max-width:420px){.bg-previews{grid-template-columns:1fr 1fr}}
 
+
+/* Photo collections: Islamic heritage, travel, nature and football */
+.visual-gallery{width:92%;max-width:1250px;margin:18px auto 24px}
+.visual-gallery h2{font-size:19px;color:#e6c477;margin:0 0 12px}
+.visual-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.visual-card{position:relative;min-height:145px;border-radius:14px;overflow:hidden;border:1px solid #45617d;background:#0b1c34;box-shadow:0 10px 25px #0004}
+.visual-card img{width:100%;height:145px;object-fit:cover;display:block;transition:transform .35s}
+.visual-card:hover img{transform:scale(1.05)}
+.visual-card span{position:absolute;inset:auto 0 0;padding:22px 10px 10px;background:linear-gradient(transparent,#030b18eF);font-weight:bold;color:#fff;font-size:13px}
+.club-strip{display:flex;gap:10px;overflow-x:auto;padding:3px 2px 12px}
+.club-card{flex:0 0 135px;display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:#102541;border:1px solid #435a75;color:#fff;font-size:12px}
+.club-card img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+@media(max-width:700px){.visual-gallery{width:94%}.visual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.visual-card,.visual-card img{height:118px;min-height:118px}.club-card{flex-basis:122px}}
+
 </style>
 </head>
 <body>
@@ -149,6 +163,25 @@ body[data-bg="none"]{background-image:radial-gradient(ellipse at 12% 8%,rgba(20,
 </header>
 
 <section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> YOUR WORLD OF ENTERTAINMENT</span><h1>Tout votre divertissement, <em>au même endroit</em></h1><p>Retrouvez la TV en direct, le sport, les films et les séries dans vos playlists.</p><div class="hero-actions"><button class="btn" onclick="loadDefaultChannels()">▶ Explorer les chaînes gratuites</button><button class="secondary" onclick="showConnect()">＋ Add playlist</button></div></div><div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">B<span>3D</span></div><div class="orbit-dot"></div></div><div class="stats"><div class="stat"><b>01</b><span>Chaînes internationales</span></div><div class="stat"><b>02</b><span>Chaînes algériennes</span></div><div class="stat"><b>03</b><span>Gratuit et abonnements</span></div></div></section>
+
+
+<section class="visual-gallery" aria-label="Galerie photos">
+ <h2>Patrimoine & destinations</h2>
+ <div class="visual-grid">
+  <article class="visual-card"><img loading="lazy" src="https://mymodernmet.com/wp/wp-content/uploads/2021/03/famous-mosques-10-greatest-mosque-world-thumbnail-1.jpg" alt="Mosquées et architecture islamique"><span>Monuments islamiques</span></article>
+  <article class="visual-card"><img loading="lazy" src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=80" alt="Pyramides et patrimoine touristique"><span>Sites touristiques</span></article>
+  <article class="visual-card"><img loading="lazy" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80" alt="Lac et montagnes"><span>Nature & paysages</span></article>
+  <article class="visual-card"><img loading="lazy" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80" alt="Terrain de football dans un stade"><span>Stades & football</span></article>
+ </div>
+ <h2 style="margin-top:20px">Clubs de football</h2>
+ <div class="club-strip">
+  <div class="club-card"><img loading="lazy" src="https://saudipedia.com/saudipedia/uploads/images/2023/09/12/67480.jpg" alt="Logos de clubs saoudiens"><span>Clubs saoudiens</span></div>
+  <div class="club-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Al%20Hilal%20SFC%20Logo.svg" alt="Al Hilal"><span>Al Hilal</span></div>
+  <div class="club-card"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Real%20Madrid%20CF%20%28ancien%20logo%29.svg" alt="Real Madrid"><span>Real Madrid</span></div>
+  <div class="club-card"><img loading="lazy" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=160&q=70" alt="Football"><span>Football international</span></div>
+ </div>
+ <p class="small">Galerie illustrative. Les images sont chargées depuis Internet.</p>
+</section>
 
 <nav class="bottom-nav" aria-label="Navigation principale">
  <button class="tab active" onclick="selectSection('live',this)"><span class="nav-icon">▣</span><span>LIVE TV</span></button>
