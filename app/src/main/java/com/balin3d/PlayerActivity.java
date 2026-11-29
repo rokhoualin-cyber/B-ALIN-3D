@@ -2,6 +2,7 @@ package com.balin3d;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.WindowManager;
@@ -103,6 +104,16 @@ public class PlayerActivity extends Activity {
         player.setMediaItem(mediaItem.build());
         player.prepare();
         player.play();
+    }
+
+
+    @Override
+    public void onBackPressed() {
+        // Always return to the app's main screen instead of leaving the app.
+        Intent home = new Intent(this, MainActivity.class);
+        home.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        startActivity(home);
+        finish();
     }
 
     private void showPlaybackError(String message) {
