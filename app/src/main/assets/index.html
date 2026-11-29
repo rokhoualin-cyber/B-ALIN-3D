@@ -163,13 +163,7 @@ body{padding-bottom:94px}
 
  <section id="settingsPanel" class="panel hidden">
   <h2>Paramètres de l’application</h2>
-  <label>Langue de l’interface</label>
-  <select id="language">
-   
-   <label>Format des cartes</label><option value="fr">Français</option>
-  </select>
-  <p></p>
-  
+  <label>Format des cartes</label>
   <select id="cardSize" onchange="changeCardSize()">
    <option value="normal">Normal</option>
    <option value="compact">Compact</option>
@@ -441,7 +435,7 @@ function changeCardSize(){
 function resetSettings(){
  document.getElementById("cardSize").value="normal";
  changeCardSize();
- document.getElementById("language").value="fr";
+ 
  message("Les paramètres d’affichage ont été réinitialisés.");
 }
 
