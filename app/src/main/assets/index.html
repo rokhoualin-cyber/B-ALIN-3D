@@ -3,121 +3,107 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071426">
 <title>B-ALIN 3D</title>
 
 <style>
 :root {
   --bg:#071426;
-  --panel:#10223b;
-  --gold:#e9b94f;
-  --blue:#087cf0;
-  --text:#ffffff;
-  --muted:#9eacc0;
+  --panel:#10233c;
+  --gold:#e9bd61;
+  --blue:#1678d2;
+  --text:#fff;
+  --muted:#a7b5c8;
 }
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 body {
   margin:0;
-  background:radial-gradient(circle at top,#17385e,#071426 60%);
   color:var(--text);
+  background:radial-gradient(ellipse at top,#1b3c60,#071426 65%);
   font-family:Arial,sans-serif;
   min-height:100vh;
 }
 header {
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  padding:17px 22px;
-  background:#07101eea;
-  border-bottom:1px solid #b58a38;
+  align-items:center;
+  padding:15px 20px;
+  background:#07101fee;
+  border-bottom:1px solid #94732f;
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:5;
 }
-.logo {
-  font-size:25px;
-  font-weight:900;
-  color:var(--gold);
-  letter-spacing:1px;
-}
-.logo span { color:white; }
-.top-actions { display:flex;gap:9px; }
+.logo {font-size:23px;font-weight:bold;color:var(--gold)}
+.logo span {color:white}
 button {
-  border:1px solid #45617e;
-  background:#142944;
+  border:1px solid #385675;
+  background:#183451;
   color:white;
-  border-radius:10px;
-  padding:10px 14px;
+  padding:11px 14px;
+  border-radius:9px;
   cursor:pointer;
-  font-size:14px;
 }
-button:active { transform:scale(.97); }
-button.active {
-  background:linear-gradient(120deg,#d59b2d,#f4d47d);
+button:active {transform:scale(.97)}
+.primary {
+  width:100%;
+  background:linear-gradient(110deg,#b78227,#f2d17a);
   color:#101827;
-  border-color:var(--gold);
+  border:0;
   font-weight:bold;
+  margin-top:8px;
 }
 .layout {
-  display:grid;
-  grid-template-columns:190px 1fr;
-  gap:15px;
-  padding:16px;
-  max-width:1500px;
+  max-width:1450px;
   margin:auto;
+  padding:16px;
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:15px;
 }
 .sidebar {
   background:#0d1d32;
   border:1px solid #294563;
-  border-radius:16px;
-  padding:12px;
+  border-radius:14px;
+  padding:10px;
   height:max-content;
   position:sticky;
-  top:85px;
+  top:80px;
 }
 .nav-btn {
   width:100%;
   display:flex;
+  gap:10px;
   align-items:center;
-  gap:12px;
   text-align:right;
   margin:5px 0;
-  padding:13px;
   background:transparent;
-  border:1px solid transparent;
-  font-size:15px;
+  border-color:transparent;
 }
 .nav-btn.active {
-  background:linear-gradient(100deg,#a87925,#f0ce78);
+  background:linear-gradient(110deg,#a87925,#f0ce78);
   color:#101827;
+  font-weight:bold;
 }
-.nav-icon { font-size:21px; }
-main { min-width:0; }
+.nav-icon {font-size:19px}
+main {min-width:0}
 .welcome {
+  padding:23px;
   border:1px solid #385778;
-  border-radius:17px;
-  padding:22px;
+  border-radius:15px;
   margin-bottom:17px;
-  background:linear-gradient(110deg,#15385e,#0b192c);
+  background:linear-gradient(110deg,#173c63,#0b192c);
 }
-.welcome h1 {
-  color:var(--gold);
-  margin:0 0 8px;
-  font-size:25px;
-}
-.welcome p { color:#c4d2e2;margin:0; }
+.welcome h1 {color:var(--gold);margin:0 0 8px}
+.welcome p {margin:0;color:#c5d2e0}
 .section-title {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin:20px 2px 12px;
+  margin:18px 2px 12px;
 }
-.section-title h2 {
-  font-size:19px;
-  margin:0;
-}
-.section-title small { color:var(--muted); }
+.section-title h2 {font-size:19px;margin:0}
 .grid {
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
@@ -128,21 +114,16 @@ main { min-width:0; }
   border:1px solid #304d6c;
   border-radius:13px;
   padding:12px 8px;
-  min-height:115px;
+  min-height:125px;
   text-align:center;
-  transition:.2s;
 }
-.card:active { border-color:var(--gold); }
 .card img {
   width:65px;
-  height:52px;
+  height:55px;
   object-fit:contain;
   margin-bottom:7px;
 }
-.card .placeholder {
-  font-size:30px;
-  height:52px;
-}
+.placeholder {font-size:30px;height:55px}
 .card strong {
   display:block;
   font-size:13px;
@@ -152,22 +133,17 @@ main { min-width:0; }
   color:var(--muted);
   display:block;
   margin-top:5px;
-  font-size:11px;
 }
-.card button {
-  margin-top:9px;
-  padding:7px 12px;
-  background:#173c65;
-  border-color:#3b78b3;
-}
+.card button {margin-top:9px;padding:7px 10px}
 .panel {
   background:#0d1d32;
   border:1px solid #294563;
-  border-radius:15px;
-  padding:15px;
-  margin-bottom:15px;
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:14px;
 }
-input,select {
+.panel h2 {color:var(--gold);margin-top:0}
+input {
   width:100%;
   padding:13px;
   margin:7px 0;
@@ -177,23 +153,15 @@ input,select {
   color:white;
   outline:none;
 }
-input:focus { border-color:var(--gold); }
-.primary {
-  background:linear-gradient(110deg,#b78227,#f2d17a);
-  color:#101827;
-  font-weight:bold;
-  border:0;
-  width:100%;
-  padding:13px;
-}
-#status {
+input:focus {border-color:var(--gold)}
+.status {
   color:var(--gold);
   margin-top:10px;
-  white-space:pre-wrap;
   font-size:13px;
+  white-space:pre-wrap;
 }
-.hidden { display:none !important; }
-.search { margin-bottom:12px; }
+.muted {color:var(--muted);font-size:13px}
+.hidden {display:none!important}
 footer {
   text-align:center;
   color:#8193a9;
@@ -201,37 +169,31 @@ footer {
   font-size:12px;
 }
 @media(max-width:650px) {
-  header { padding:13px; }
-  .logo { font-size:20px; }
-  .layout {
-    display:flex;
-    flex-direction:column;
-    padding:10px;
-  }
+  header {padding:12px}
+  .logo {font-size:19px}
+  .layout {display:flex;flex-direction:column;padding:10px}
   .sidebar {
     position:static;
     display:flex;
     overflow-x:auto;
-    gap:5px;
-    padding:7px;
+    gap:4px;
+    padding:6px;
   }
   .nav-btn {
     width:auto;
-    min-width:75px;
+    min-width:72px;
     flex-direction:column;
     justify-content:center;
     text-align:center;
-    gap:4px;
     font-size:11px;
-    padding:9px;
+    padding:9px 7px;
   }
-  .nav-icon { font-size:19px; }
-  .welcome { padding:17px; }
-  .welcome h1 { font-size:21px; }
-  .grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:8px; }
-  .card { padding:9px 5px;min-height:105px; }
-  .card strong { font-size:11px; }
-  .top-actions button { padding:8px; }
+  .nav-icon {font-size:19px}
+  .welcome {padding:17px}
+  .welcome h1 {font-size:21px}
+  .grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .card {padding:9px 5px}
+  .card strong {font-size:11px}
 }
 </style>
 </head>
@@ -240,10 +202,7 @@ footer {
 
 <header>
   <div class="logo">▣ <span>B-ALIN</span> 3D</div>
-  <div class="top-actions">
-    <button onclick="showPage('playlist')">＋ اشتراك</button>
-    <button onclick="setLang()">FR / AR</button>
-  </div>
+  <button onclick="showPage('playlist')">＋ اشتراك</button>
 </header>
 
 <div class="layout">
@@ -262,7 +221,7 @@ footer {
     <span class="nav-icon">⭐</span> FAVORITES
   </button>
   <button class="nav-btn" onclick="showPage('playlist',this)">
-    <span class="nav-icon">📡</span> IPTV PLAYLIST
+    <span class="nav-icon">📡</span> IPTV
   </button>
   <button class="nav-btn" onclick="showPage('settings',this)">
     <span class="nav-icon">⚙️</span> SETTINGS
@@ -272,39 +231,30 @@ footer {
 <main>
 
 <section class="welcome">
-  <h1>B-ALIN 3D PREMIUM IPTV</h1>
-  <p>Bienvenue dans votre univers de divertissement</p>
+  <h1>B-ALIN 3D PREMIUM</h1>
+  <p>Votre univers de divertissement</p>
 </section>
 
 <section id="page-live">
   <div class="section-title">
     <h2>📺 Live TV - القنوات المباشرة</h2>
-    <small id="channelCount">0 قناة</small>
+    <small id="channelCount">0</small>
   </div>
-  <input class="search" id="searchLive"
-    placeholder="🔍 ابحث عن قناة..."
-    oninput="render()">
+  <input id="searchLive" placeholder="🔍 ابحث عن قناة..." oninput="render()">
   <div class="grid" id="liveGrid"></div>
 </section>
 
 <section id="page-movies" class="hidden">
-  <div class="section-title">
-    <h2>🎬 Movies - الأفلام</h2>
-  </div>
-  <input class="search" id="searchMovies"
-    placeholder="ابحث عن فيلم..."
-    oninput="render()">
+  <div class="section-title"><h2>🎬 Movies - الأفلام</h2></div>
+  <input id="searchMovies" placeholder="ابحث عن فيلم..." oninput="render()">
   <div class="grid" id="moviesGrid"></div>
 </section>
 
 <section id="page-series" class="hidden">
-  <div class="section-title">
-    <h2>📚 Series - المسلسلات</h2>
-  </div>
-  <input class="search" id="searchSeries"
-    placeholder="ابحث عن مسلسل..."
-    oninput="render()">
+  <div class="section-title"><h2>📚 Series - المسلسلات</h2></div>
+  <input id="searchSeries" placeholder="ابحث عن مسلسل..." oninput="render()">
   <div class="grid" id="seriesGrid"></div>
+  <p class="muted">سيتم تفعيل المسلسلات وحلقاتها في مرحلة الربط القادمة.</p>
 </section>
 
 <section id="page-favorites" class="hidden">
@@ -313,141 +263,210 @@ footer {
 </section>
 
 <section id="page-playlist" class="hidden">
+
   <div class="panel">
-    <h2>📡 IPTV Playlist</h2>
-    <p>أدخل رابط قائمة M3U أو M3U8 الخاص باشتراكك.</p>
+    <h2>📡 M3U / M3U8</h2>
+    <p class="muted">أدخل رابط قائمة الاشتراك.</p>
     <input id="playlistUrl" placeholder="https://example.com/playlist.m3u">
-    <button class="primary" onclick="addPlaylist()">تحميل الاشتراك</button>
-    <div id="status"></div>
+    <button class="primary" onclick="addPlaylist()">تحميل M3U</button>
+    <div class="status" id="m3uStatus"></div>
   </div>
+
   <div class="panel">
-    <h3>اشتراكاتي</h3>
-    <div id="savedPlaylists">لا توجد اشتراكات محملة</div>
+    <h2>🔐 Xtream Codes</h2>
+    <p class="muted">أدخل بيانات الاشتراك من مزود الخدمة.</p>
+    <input id="xtreamServer" placeholder="Server URL">
+    <input id="xtreamUser" placeholder="Username">
+    <input id="xtreamPass" type="password" placeholder="Password">
+    <button class="primary" onclick="connectXtream()">Connect - اتصال</button>
+    <div class="status" id="xtreamStatus"></div>
   </div>
+
+  <div class="panel">
+    <h2>اشتراكاتي</h2>
+    <div id="savedPlaylists" class="muted">لا توجد اشتراكات محفوظة</div>
+  </div>
+
 </section>
 
 <section id="page-settings" class="hidden">
   <div class="panel">
-    <h2>⚙️ Settings - الإعدادات</h2>
-    <p>اللغة</p>
+    <h2>⚙️ Settings</h2>
+    <p> B-ALIN 3D </p>
+    <p class="muted">Version 1.0</p>
     <button onclick="setLang()">العربية / Français</button>
-    <p>إصدار التطبيق: B-ALIN 3D</p>
   </div>
 </section>
 
 </main>
 </div>
 
-<footer>B-ALIN 3D © 2026 - PREMIUM IPTV</footer>
+<footer>B-ALIN 3D © 2026</footer>
 
 <script>
 let channels = [];
 let currentPage = "live";
 let language = "ar";
-let favorites = JSON.parse(localStorage.getItem("balin_favs") || "[]");
-let playlists = JSON.parse(localStorage.getItem("balin_playlists") || "[]");
 
-function showPage(page, button) {
+let favorites = JSON.parse(
+  localStorage.getItem("balin_favs") || "[]"
+);
+
+let playlists = JSON.parse(
+  localStorage.getItem("balin_playlists") || "[]"
+);
+
+function showPage(page,button) {
   currentPage = page;
 
-  document.querySelectorAll("main section").forEach(s => {
-    s.classList.add("hidden");
-  });
+  document.querySelectorAll("main section").forEach(s =>
+    s.classList.add("hidden")
+  );
 
   const target = document.getElementById("page-" + page);
-  if (target) target.classList.remove("hidden");
+  if(target) target.classList.remove("hidden");
 
-  document.querySelectorAll(".nav-btn").forEach(b => {
-    b.classList.remove("active");
-  });
+  document.querySelectorAll(".nav-btn").forEach(b =>
+    b.classList.remove("active")
+  );
 
-  if (button) button.classList.add("active");
+  if(button) button.classList.add("active");
   render();
 }
 
-function getCategory(group, name) {
+function getCategory(group,name,type) {
+  if(type === "movie" || type === "movies") return "movies";
+  if(type === "series") return "series";
+
   const value = (group + " " + name).toLowerCase();
 
-  if (/movie|film|vod|cinema|أفلام/.test(value)) return "movies";
-  if (/series|serie|season|episode|مسلسل/.test(value)) return "series";
+  if(/movie|film|vod|cinema|أفلام/.test(value)) return "movies";
+  if(/series|serie|season|episode|مسلسل/.test(value)) return "series";
 
   return "live";
 }
 
+function importChannels(parsed,source) {
+  channels = parsed.map((c,i) => ({
+    ...c,
+    id: source + "_" + i,
+    category: getCategory(c.group || "",c.name || "",c.type || "")
+  }));
+
+  render();
+}
+
 function addPlaylist() {
   const url = document.getElementById("playlistUrl").value.trim();
-  const status = document.getElementById("status");
+  const status = document.getElementById("m3uStatus");
 
-  if (!/^https?:\/\//i.test(url)) {
+  if(!/^https?:\/\//i.test(url)) {
     status.textContent = "أدخل رابط HTTP أو HTTPS صحيح.";
     return;
   }
 
-  if (!window.AndroidIPTV) {
-    status.textContent = "افتح التطبيق على هاتف Android لتحميل القائمة.";
+  if(!window.AndroidIPTV) {
+    status.textContent = "افتح التطبيق على Android لتحميل القائمة.";
     return;
   }
 
-  status.textContent = "⏳ جاري تحميل الاشتراك...";
+  status.textContent = "⏳ جاري تحميل القائمة...";
 
   try {
     const raw = AndroidIPTV.loadPlaylist(url);
-
-    if (raw.startsWith("ERROR:")) {
-      status.textContent = "تعذر تحميل الاشتراك: " + raw;
-      return;
-    }
-
     const parsed = JSON.parse(raw);
 
-    if (!parsed.length) {
-      status.textContent = "القائمة فارغة أو غير مدعومة.";
+    if(!parsed.length) {
+      status.textContent = "القائمة فارغة أو تعذر تحميلها.";
       return;
     }
 
-    channels = parsed.map((c, i) => ({
-      ...c,
-      id: url + "_" + i,
-      category: getCategory(c.group || "", c.name || "")
-    }));
+    importChannels(parsed,url);
 
-    if (!playlists.includes(url)) playlists.push(url);
+    if(!playlists.includes(url)) playlists.push(url);
+    localStorage.setItem("balin_playlists",JSON.stringify(playlists));
 
-    localStorage.setItem("balin_playlists", JSON.stringify(playlists));
-    document.getElementById("savedPlaylists").textContent =
-      playlists.map((p, i) => "اشتراك " + (i + 1) + ": " + p).join("\n");
-
-    document.getElementById("playlistUrl").value = "";
-    status.textContent = "✅ تم تحميل " + channels.length + " عنصر.";
-
+    updateSaved();
+    status.textContent = "✅ تم تحميل " + parsed.length + " عنصر.";
     showPage("live");
-  } catch (error) {
-    status.textContent = "حدث خطأ: " + error.message;
+
+  } catch(e) {
+    status.textContent = "خطأ: " + e.message;
   }
+}
+
+function connectXtream() {
+  const server = document.getElementById("xtreamServer").value.trim();
+  const user = document.getElementById("xtreamUser").value.trim();
+  const pass = document.getElementById("xtreamPass").value;
+  const status = document.getElementById("xtreamStatus");
+
+  if(!server || !user || !pass) {
+    status.textContent = "أكمل Server URL وUsername وPassword.";
+    return;
+  }
+
+  if(!/^https?:\/\//i.test(server)) {
+    status.textContent = "Server URL يجب أن يبدأ بـ http:// أو https://";
+    return;
+  }
+
+  if(!window.AndroidIPTV ||
+     typeof AndroidIPTV.loadXtream !== "function") {
+    status.textContent = "افتح التطبيق بعد تثبيت نسخة Android المحدثة.";
+    return;
+  }
+
+  status.textContent = "⏳ جاري الاتصال بمزود الخدمة...";
+
+  try {
+    const raw = AndroidIPTV.loadXtream(server,user,pass);
+    const parsed = JSON.parse(raw);
+
+    if(!parsed.length) {
+      status.textContent = "لم تصل أي قنوات أو أفلام. تحقق من بيانات الاشتراك.";
+      return;
+    }
+
+    importChannels(parsed,"xtream");
+
+    status.textContent = "✅ تم تحميل " + parsed.length + " عنصر.";
+    showPage("live");
+
+  } catch(e) {
+    status.textContent = "تعذر الاتصال: " + e.message;
+  }
+}
+
+function updateSaved() {
+  const box = document.getElementById("savedPlaylists");
+
+  box.textContent = playlists.length
+    ? playlists.map((p,i) => "اشتراك " + (i+1) + ": " + p).join("\n")
+    : "لا توجد اشتراكات محفوظة";
 }
 
 function render() {
   const live = channels.filter(c => c.category === "live");
   const movies = channels.filter(c => c.category === "movies");
   const series = channels.filter(c => c.category === "series");
-
-  drawGrid("liveGrid", live, "searchLive");
-  drawGrid("moviesGrid", movies, "searchMovies");
-  drawGrid("seriesGrid", series, "searchSeries");
-
   const fav = channels.filter(c => favorites.includes(c.id));
-  drawGrid("favoritesGrid", fav, null);
+
+  drawGrid("liveGrid",live,"searchLive");
+  drawGrid("moviesGrid",movies,"searchMovies");
+  drawGrid("seriesGrid",series,"searchSeries");
+  drawGrid("favoritesGrid",fav,null);
 
   document.getElementById("channelCount").textContent =
     live.length + " قناة";
 }
 
-function drawGrid(elementId, list, searchId) {
+function drawGrid(elementId,list,searchId) {
   const grid = document.getElementById(elementId);
-  if (!grid) return;
+  if(!grid) return;
 
   const query = searchId
-    ? (document.getElementById(searchId).value || "").toLowerCase()
+    ? document.getElementById(searchId).value.toLowerCase()
     : "";
 
   const filtered = list.filter(c =>
@@ -455,61 +474,61 @@ function drawGrid(elementId, list, searchId) {
   );
 
   grid.innerHTML = filtered.map(c => {
-    const safeName = escapeHtml(c.name);
-    const safeGroup = escapeHtml(c.group);
+    const index = channels.indexOf(c);
     const logo = c.logo
-      ? `<img src="${escapeHtml(c.logo)}" onerror="this.style.display='none'">`
-      : `<div class="placeholder">📺</div>`;
+      ? '<img src="' + escapeHtml(c.logo) +
+        '" onerror="this.style.display=\'none\'">'
+      : '<div class="placeholder">📺</div>';
 
     const favorite = favorites.includes(c.id);
 
     return `
       <div class="card">
         ${logo}
-        <strong>${safeName}</strong>
-        <small>${safeGroup}</small>
-        <button onclick="playChannel('${encodeURIComponent(c.url)}','${encodeURIComponent(c.name)}')">
-          ▶ تشغيل
-        </button>
-        <button onclick="toggleFavorite('${encodeURIComponent(c.id)}')">
+        <strong>${escapeHtml(c.name)}</strong>
+        <small>${escapeHtml(c.group)}</small>
+        <button onclick="playItem(${index})">▶ تشغيل</button>
+        <button onclick="toggleFavorite(${index})">
           ${favorite ? "★" : "☆"}
         </button>
       </div>
     `;
   }).join("");
 
-  if (!filtered.length) {
-    grid.innerHTML = '<p style="color:#9eacc0">لا يوجد محتوى في هذا القسم حالياً.</p>';
+  if(!filtered.length) {
+    grid.innerHTML =
+      '<p class="muted">لا يوجد محتوى في هذا القسم حالياً.</p>';
   }
 }
 
-function playChannel(url, name) {
-  if (!window.AndroidIPTV) {
-    alert("خاصية التشغيل متاحة داخل تطبيق Android.");
+function playItem(index) {
+  const item = channels[index];
+  if(!item) return;
+
+  if(!window.AndroidIPTV) {
+    alert("التشغيل متاح داخل تطبيق Android.");
     return;
   }
 
-  AndroidIPTV.playChannel(
-    decodeURIComponent(url),
-    decodeURIComponent(name)
-  );
+  AndroidIPTV.playChannel(item.url,item.name);
 }
 
-function toggleFavorite(id) {
-  id = decodeURIComponent(id);
+function toggleFavorite(index) {
+  const item = channels[index];
+  if(!item) return;
 
-  if (favorites.includes(id)) {
-    favorites = favorites.filter(x => x !== id);
+  if(favorites.includes(item.id)) {
+    favorites = favorites.filter(x => x !== item.id);
   } else {
-    favorites.push(id);
+    favorites.push(item.id);
   }
 
-  localStorage.setItem("balin_favs", JSON.stringify(favorites));
+  localStorage.setItem("balin_favs",JSON.stringify(favorites));
   render();
 }
 
 function escapeHtml(value) {
-  return String(value || "").replace(/[&<>"']/g, c => ({
+  return String(value || "").replace(/[&<>"']/g,c => ({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
@@ -522,14 +541,12 @@ function setLang() {
   language = language === "ar" ? "fr" : "ar";
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-  alert(language === "ar" ? "تم اختيار العربية" : "Langue française sélectionnée");
+  alert(language === "ar"
+    ? "تم اختيار العربية"
+    : "Langue française sélectionnée");
 }
 
-document.getElementById("savedPlaylists").textContent =
-  playlists.length
-    ? playlists.map((p, i) => "اشتراك " + (i + 1) + ": " + p).join("\n")
-    : "لا توجد اشتراكات محملة";
-
+updateSaved();
 render();
 </script>
 
