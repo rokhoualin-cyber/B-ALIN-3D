@@ -245,9 +245,34 @@ body[data-theme="royal"]{--accent:#63c9ff;--accent2:#4264ce}
 body[data-theme="purple"]{--accent:#c18cff;--accent2:#7445b8}
 body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 
+
+/* Luxury five-second startup identity */
+#brandSplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:radial-gradient(ellipse at center,#1b1830 0%,#090910 48%,#020205 100%);opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+#brandSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-emblem{width:150px;height:150px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 24px #d9b45a55)}
+.splash-emblem:before,.splash-emblem:after{content:"";position:absolute;inset:3px;border:1px solid #e8c875;border-radius:34px;transform:rotate(45deg);box-shadow:0 0 22px #d9b45a25,inset 0 0 22px #d9b45a18}
+.splash-emblem:after{inset:14px;border-color:#63d9f5;border-radius:27px;transform:rotate(0deg);opacity:.65}
+.splash-monogram{position:relative;z-index:1;font-size:45px;font-weight:900;letter-spacing:-5px;color:#fff;text-shadow:0 0 18px #e9c96b}
+.splash-monogram b{color:#e9c96b}
+.splash-orbit{position:absolute;inset:-12px;border:1px dashed #b58cff88;border-radius:50%;animation:splashSpin 8s linear infinite}
+.splash-orbit:before{content:"";position:absolute;width:10px;height:10px;top:16px;left:22px;border-radius:50%;background:#ff719b;box-shadow:0 0 15px #ff719b}
+.splash-name{font-size:24px;font-weight:900;letter-spacing:5px;color:#f8e6b2;text-shadow:0 0 18px #d9b45a44}
+.splash-tag{font-size:9px;letter-spacing:4px;color:#9bdcf0}
+.splash-loader{width:112px;height:2px;background:#ffffff20;border-radius:4px;overflow:hidden;margin-top:8px}
+.splash-loader:after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,#63d9f5,#e9c96b,#b58cff);animation:splashLoad 4.5s ease-in-out forwards}
+@keyframes splashSpin{to{transform:rotate(405deg)}}
+@keyframes splashLoad{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){.splash-orbit,.splash-loader:after{animation:none}}
+
 </style>
 </head>
 <body>
+<div id="brandSplash" role="status" aria-label="B-ALIN 3D">
+ <div class="splash-emblem"><div class="splash-orbit"></div><div class="splash-monogram">B<b>3</b>D</div></div>
+ <div class="splash-name">B-ALIN 3D</div>
+ <div class="splash-tag">PREMIUM ENTERTAINMENT</div>
+ <div class="splash-loader"></div>
+</div>
 
 <header>
  <div class="brand-lockup"><div class="brand-mark">B<span>3D</span></div><div><div class="logo">B-ALIN 3D</div><div class="brand-sub">SMART ENTERTAINMENT</div></div></div><div class="header-actions"><span class="live-indicator"><i></i> IPTV PLAYER</span></div>
@@ -701,6 +726,9 @@ window.addEventListener("load",function(){
  setNavigationIcons();
  loadAppearance();
  document.getElementById("mediaMain").classList.add("hidden");
+ const splash=document.getElementById("brandSplash");
+ window.setTimeout(function(){if(splash)splash.classList.add("is-hidden");},5000);
+ window.setTimeout(function(){if(splash)splash.remove();},5900);
 });
 </script>
 </body>
