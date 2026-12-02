@@ -578,6 +578,47 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
 .platform-mark.paramount .paramount-plus{font-size:14px;margin-left:3px;color:#fff}
 .platform-mark:active{transform:scale(.97)}
 .home-feature-copy{display:none!important}.dashboard-topline{display:none!important}.hero.home-feature{display:block!important}.hero.home-feature #featuredPanel{width:100%;min-height:100%;}.featured-content{display:none!important}.category-rail,.home-library>.home-section-head:first-child{display:none!important}
+
+/* Approved B-ALIN 3D home reference: channel shelf and cinematic poster rows */
+body{background-color:#030916;background-image:radial-gradient(ellipse at 75% 0%,rgba(15,57,104,.35),transparent 42%),linear-gradient(145deg,#030916,#050914 58%,#020711)!important;color:#f7f8fc}
+@media(min-width:900px){
+ body{padding:22px 24px 30px 290px!important}
+ .hero.home-feature{min-height:170px!important;height:170px!important;margin:0 0 18px!important;padding:0!important;border:1px solid rgba(37,155,255,.35)!important;border-radius:16px!important;background:linear-gradient(110deg,rgba(5,20,40,.92),rgba(5,12,27,.88)),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80') center/cover!important;box-shadow:0 12px 34px #0008!important}
+ .featured-channel{min-height:100%!important;height:100%!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ .hero.home-feature #featuredPanel{min-height:100%!important}
+ .home-library{margin:0!important}
+ .home-section-head{margin:8px 2px 12px!important}
+ .home-section-head h2{font-size:21px!important;color:#f6f8ff!important}
+ .home-section-kicker{color:#e6c477!important}
+ .live-channel-section{margin:0 0 20px!important;padding:0 0 18px!important;border-bottom:1px solid rgba(230,196,119,.42)}
+ .channel-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+ .home-poster-heading{margin-top:14px!important}
+ .home-poster-card{flex-basis:calc((100% - 75px)/6)!important;max-width:190px}
+ .home-poster-frame{height:clamp(175px,18vw,245px)!important}
+}
+.channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.channel-card{min-width:0;min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px 7px;border:1px solid #354761;border-radius:13px;background:linear-gradient(145deg,rgba(22,34,56,.96),rgba(2,8,18,.98));color:#fff;box-shadow:inset 0 1px #ffffff0b;transition:.18s}
+.channel-card:hover,.channel-card:focus-visible{border-color:#18aaff;box-shadow:0 0 18px #008dff26;transform:translateY(-2px);outline:none}
+.channel-card strong{font-size:12px;text-align:center;white-space:normal}
+.channel-logo{height:48px;min-width:88%;display:flex;align-items:center;justify-content:center;gap:4px;font-weight:900;line-height:1;color:#fff;white-space:nowrap}
+.channel-logo.bein{background:linear-gradient(90deg,#f7f2ff,#e9e5ff);color:#5920a0;font-size:24px;font-weight:500;border-radius:4px;flex-direction:column;gap:0}
+.channel-logo.bein b{font-size:12px;background:#5920a0;color:#fff;padding:3px 9px}
+.channel-logo.canal{font-size:25px;background:#050505;letter-spacing:-1px}
+.channel-logo.tf1{font-size:29px;letter-spacing:5px;background:linear-gradient(90deg,#0752a7,#fff 52%,#d31737);padding:0 10px}
+.channel-logo.france{font-size:24px}.channel-logo.france span{color:#ec354b}
+.channel-logo.m6{font-size:29px;color:#fff}.channel-logo.m6 b{color:#e6e6e6}.channel-logo.m6 i{font-style:normal;color:#ee2424;font-size:34px}
+.channel-logo.arte{font-size:32px;color:#f34b21;letter-spacing:1px}
+.channel-logo.sky{font-size:24px;color:#fff;background:#124f9d;padding:0 6px}.channel-logo.sky b{background:#d91e31;padding:5px 4px}
+.channel-logo.rmc{font-size:27px;color:#e91d3a;font-style:italic;flex-direction:column;gap:0}.channel-logo.rmc i{font-size:15px;color:#2478ff}
+.channel-logo.aljazeera{font-family:Georgia,serif;font-size:23px;color:#f1c34c}
+.channel-logo.disney{font-family:Georgia,serif;font-size:27px;color:#5cc8ff;font-style:italic}
+.channel-logo.natgeo{font-size:12px;letter-spacing:.5px;border-left:5px solid #ffdf00;padding-left:8px}
+.home-poster-heading h2{color:#fff!important}
+.home-poster-frame{border-color:#30425d!important}
+.home-poster-card{color:#fff!important}
+@media(max-width:899px){.channel-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.channel-card{min-height:92px}.channel-logo{height:38px}}
+@media(max-width:420px){.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -636,17 +677,26 @@ body[data-theme="gold"]{--accent:#f6d778;--accent2:#b88724}
   <button class="category-circle" onclick="openHomeSection('kids')"><span class="category-orb kids-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 5.1L20 10l-5.8 1.9L12 17l-2.2-5.1L4 10l5.8-1.9z"/></svg></span><span>Enfants</span></button>
   <button class="category-circle" onclick="showConnect()"><span class="category-orb playlist-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Playlists</span></button>
  </div>
- <div class="platform-section">
-  <div class="home-section-head platform-head"><div><span class="home-section-kicker">VOS PLATEFORMES</span><h2>Streaming</h2></div><span class="home-section-note">Selon vos playlists</span></div>
-  <div class="platform-rail" aria-label="Plateformes de streaming">
-   <button type="button" class="platform-mark netflix" onclick="openStreamingService('netflix')" aria-label="Ouvrir Netflix"><span>NETFLIX</span></button>
-   <button type="button" class="platform-mark prime" onclick="openStreamingService('prime')" aria-label="Ouvrir Prime Video"><span>prime video</span></button>
-   <button type="button" class="platform-mark disney" onclick="openStreamingService('disney')" aria-label="Ouvrir Disney Plus"><span>Disney<sup>+</sup></span></button>
-   <button type="button" class="platform-mark paramount" onclick="openStreamingService('paramount')" aria-label="Ouvrir Paramount Plus"><span>PARAMOUNT<span class="paramount-plus">+</span></span></button>
-   <button type="button" class="platform-mark hulu" onclick="openStreamingService('hulu')" aria-label="Ouvrir Hulu"><span>hulu</span></button>
-   <button type="button" class="platform-mark peacock" onclick="openStreamingService('peacock')" aria-label="Ouvrir Peacock"><span>peacock <i>●●●</i></span></button>
+ <section class="platform-section live-channel-section">
+  <div class="home-section-head platform-head">
+   <div><span class="home-section-kicker">B-ALIN 3D · DIRECT</span><h2>Live TV - القنوات المباشرة</h2></div>
+   <button class="home-see-all" onclick="openHomeSection('live')">Voir tout <b>›</b></button>
   </div>
- </div>
+  <div class="channel-grid" aria-label="Chaînes TV">
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo bein">beIN <b>SPORTS</b></span><strong>beIN SPORTS</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo canal">CANAL+</span><strong>CANAL+</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo tf1">T F 1</span><strong>TF1</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo france">france<span>•</span>2</span><strong>France 2</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo m6"><b>M</b><i>6</i></span><strong>M6</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo arte">arte</span><strong>Arte</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo sky">sky <b>SPORTS</b></span><strong>Sky Sports</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo rmc">RMC <i>SPORT</i></span><strong>RMC Sport</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo aljazeera">الجزيرة</span><strong>Al Jazeera</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo bein">beIN <b>SPORTS HD</b></span><strong>beIN Sports HD</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo disney">Disney</span><strong>Disney Channel</strong></button>
+   <button class="channel-card" onclick="openHomeSection('live')"><span class="channel-logo natgeo">NATIONAL<br>GEOGRAPHIC</span><strong>Nat Geo</strong></button>
+  </div>
+ </section>
  <div class="home-section-head home-poster-heading"><div><span class="home-section-kicker">VOTRE BIBLIOTHÈQUE</span><h2>Films et séries</h2></div><button class="home-see-all" onclick="openHomeSection('movie')">Voir les films <b>›</b></button></div>
  <div class="home-poster-rail" id="homePosterRail"><div class="home-empty"><span>＋</span><strong>Votre sélection vous attend</strong><p>Ajoutez une playlist contenant des films ou des séries pour afficher leurs affiches ici.</p><button class="secondary" onclick="showConnect()">Add playlist</button></div></div>
 </section>
