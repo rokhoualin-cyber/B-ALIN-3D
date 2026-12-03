@@ -620,34 +620,6 @@ body{background-color:#030916;background-image:radial-gradient(ellipse at 75% 0%
 @media(max-width:420px){.channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 
-/* Nine complete visual themes: recolor the whole interface, not only the accent. */
-body[data-theme="gold"]{--accent:#f4c542;--accent2:#a96d12;--surface:#211506;--surface2:#100b06;--surface3:#38230b;--line:#b8872d;--ink:#fff4d7;--muted:#d8c49b;--page:#080603}
-body[data-theme="emerald"]{--accent:#56e0a0;--accent2:#08794d;--surface:#06271b;--surface2:#03140e;--surface3:#0b3d2a;--line:#16885b;--ink:#eafff3;--muted:#a6d8bf;--page:#020d09}
-body[data-theme="royal"]{--accent:#69a8ff;--accent2:#174fc1;--surface:#0b2450;--surface2:#06142d;--surface3:#12376f;--line:#286bd2;--ink:#eff6ff;--muted:#b6cbea;--page:#030b1c}
-body[data-theme="purple"]{--accent:#d4a0ff;--accent2:#7837bd;--surface:#2a1044;--surface2:#140820;--surface3:#43186c;--line:#8d4ac8;--ink:#fbf0ff;--muted:#d5b9e8;--page:#0b0412}
-body[data-theme="red"]{--accent:#ff7777;--accent2:#a90e28;--surface:#3b0c16;--surface2:#19060b;--surface3:#5a1421;--line:#b92a3c;--ink:#fff0f0;--muted:#e6b5b8;--page:#100307}
-body[data-theme="cyan"]{--accent:#50e6ef;--accent2:#087b91;--surface:#06313a;--surface2:#03181e;--surface3:#0a4b58;--line:#13899c;--ink:#eaffff;--muted:#a9dce2;--page:#020d11}
-body[data-theme="bronze"]{--accent:#e7a65e;--accent2:#8c4a1b;--surface:#321b0d;--surface2:#160c06;--surface3:#4c2b14;--line:#a9632b;--ink:#fff1df;--muted:#d9b99a;--page:#0c0603}
-body[data-theme="rose"]{--accent:#ff83c5;--accent2:#a72d73;--surface:#3a1030;--surface2:#190817;--surface3:#571846;--line:#ad397f;--ink:#fff0f8;--muted:#e6b7d1;--page:#10040c}
-body[data-theme="dark"]{--accent:#d9e2ef;--accent2:#66758b;--surface:#202631;--surface2:#0c1017;--surface3:#303a49;--line:#59677a;--ink:#f3f6fb;--muted:#b2bdcb;--page:#05070b}
-body[data-theme]{background-color:var(--page);color:var(--ink)}
-body[data-theme] header,body[data-theme] .bottom-nav{background:color-mix(in srgb,var(--surface2) 94%,transparent);border-color:color-mix(in srgb,var(--accent) 48%,transparent)}
-body[data-theme] .hero{background:linear-gradient(130deg,var(--surface3),var(--surface2) 72%);border-color:color-mix(in srgb,var(--accent) 48%,transparent)}
-body[data-theme] .panel,body[data-theme] .item{background:linear-gradient(145deg,var(--surface),var(--surface2));border-color:color-mix(in srgb,var(--line) 60%,transparent)}
-body[data-theme] .item-icon{background:linear-gradient(145deg,var(--surface3),var(--surface2));color:var(--accent)}
-body[data-theme] .tab{background:linear-gradient(145deg,var(--surface3),var(--surface2));border-color:color-mix(in srgb,var(--line) 55%,transparent);color:var(--ink)}
-body[data-theme] .tab.active{background:linear-gradient(125deg,var(--accent),var(--accent2));color:#fff;border-color:var(--accent)}
-body[data-theme] input,body[data-theme] select{background:var(--surface2);border-color:var(--line);color:var(--ink)}
-body[data-theme] .secondary{background:var(--surface3);border-color:var(--line);color:var(--ink)}
-body[data-theme] .stat,body[data-theme] .club-card{background:var(--surface2);border-color:var(--line);color:var(--ink)}
-body[data-theme] .small,body[data-theme] .status,body[data-theme] .hero p{color:var(--muted)}
-body[data-theme] .logo,body[data-theme] .hero h1 em,body[data-theme] .panel h2,body[data-theme] #sectionTitle,body[data-theme] .visual-gallery h2{color:var(--accent)}
-body[data-theme] .brand-mark{background:linear-gradient(145deg,var(--accent),var(--accent2));color:#fff}
-body[data-theme] .btn{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff}
-body[data-theme] .theme-choice{background:var(--surface2);border-color:var(--line);color:var(--ink)}
-body[data-theme] .theme-choice.active{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-body[data-theme] .visual-card{background:var(--surface2);border-color:var(--line)}
-
 </style>
 </head>
 <body>
@@ -784,15 +756,10 @@ body[data-theme] .visual-card{background:var(--surface2);border-color:var(--line
   <p class="small">Choisissez les couleurs et les images de fond de votre application.</p>
   <label>Couleur du thème</label>
   <div class="theme-swatches">
-   <button class="theme-choice active" data-theme-choice="gold" onclick="setTheme('gold',this)">Or prestige</button>
+   <button class="theme-choice active" data-theme-choice="gold" onclick="setTheme('gold',this)">Or</button>
    <button class="theme-choice" data-theme-choice="emerald" onclick="setTheme('emerald',this)">Vert émeraude</button>
    <button class="theme-choice" data-theme-choice="royal" onclick="setTheme('royal',this)">Bleu royal</button>
-   <button class="theme-choice" data-theme-choice="purple" onclick="setTheme('purple',this)">Violet luxe</button>
-   <button class="theme-choice" data-theme-choice="red" onclick="setTheme('red',this)">Rouge passion</button>
-   <button class="theme-choice" data-theme-choice="cyan" onclick="setTheme('cyan',this)">Cyan moderne</button>
-   <button class="theme-choice" data-theme-choice="bronze" onclick="setTheme('bronze',this)">Bronze élégant</button>
-   <button class="theme-choice" data-theme-choice="rose" onclick="setTheme('rose',this)">Rose élégance</button>
-   <button class="theme-choice" data-theme-choice="dark" onclick="setTheme('dark',this)">Noir classique</button>
+   <button class="theme-choice" data-theme-choice="purple" onclick="setTheme('purple',this)">Violet</button>
   </div>
   <label>Image d’arrière-plan</label>
   <div class="bg-previews">
