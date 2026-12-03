@@ -1005,9 +1005,11 @@ function connectProvider(){
 
   const items=JSON.parse(result||"[]");
   if(!items.length){
-   message(type==="stalker"
-    ?"Le moteur Stalker n’a pas encore renvoyé de chaînes. La prise en charge doit être complétée dans le moteur."
-    :"Aucun contenu trouvé. Vérifiez les identifiants de votre playlist.");
+   const detail=window.AndroidIPTV && typeof AndroidIPTV.getLastError==="function"
+    ? AndroidIPTV.getLastError() : "";
+   message(detail || (type==="stalker"
+    ?"Le moteur Stalker n’est pas encore disponible dans cette version."
+    :"Aucun contenu trouvé. Vérifiez les identifiants de votre playlist."));
    return;
   }
 
@@ -1020,7 +1022,9 @@ function connectProvider(){
   document.getElementById("count").textContent="Éléments chargés : "+items.length;
   hideConnect();
  }catch(e){
-  message("Connexion impossible. Vérifiez les informations et Internet.");
+  const detail=window.AndroidIPTV && typeof AndroidIPTV.getLastError==="function"
+   ? AndroidIPTV.getLastError() : "";
+  message(detail || "Connexion impossible. Vérifiez les informations et Internet.");
  }
 }
 
