@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - haydi-premium-subscription-fix
+  pull_request:
+    branches:
+      - main
 
 jobs:
   build:
