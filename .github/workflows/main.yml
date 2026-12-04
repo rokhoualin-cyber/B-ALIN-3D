@@ -1,4 +1,4 @@
-name: HAYDI IPTV PREMIUM Android Build
+name: ALIN8K IPTV PREMIUM Android Build
 
 on:
   push:
@@ -33,15 +33,15 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: HAYDI-IPTV-PREMIUM-APK
+          name: ALIN8K-4K-PREMIUM-APK
           path: app/build/outputs/apk/debug/*.apk
 
       - name: Publish public APK download
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: haydi-latest
-          name: HAYDI IPTV PREMIUM - Latest
-          body: Latest HAYDI IPTV PREMIUM Android APK build.
+          tag_name: alin8k-latest
+          name: ALIN8K IPTV PREMIUM - Latest
+          body: Latest ALIN8K IPTV PREMIUM Android APK build.
           files: app/build/outputs/apk/debug/*.apk
           overwrite_files: true
           make_latest: true
