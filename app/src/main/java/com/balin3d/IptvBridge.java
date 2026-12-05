@@ -20,6 +20,7 @@ import java.nio.charset.StandardCharsets;
 public class IptvBridge {
 
     private final Context context;
+    private volatile String lastError = "";
 
     public IptvBridge(Context context) {
         this.context = context;
@@ -102,18 +103,55 @@ public class IptvBridge {
     }
 
     @JavascriptInterface
+    public String getLastError() {
+        return lastError;
+    }
+
+    private String describeLoadError(Exception error) {
+        if (error instanceof java.net.SocketTimeoutException) {
+            return "Délai de connexion dépassé. Vérifiez le serveur et réessayez.";
+        }
+        if (error instanceof java.net.UnknownHostException) {
+            return "Serveur introuvable. Vérifiez l’adresse du fournisseur et Internet.";
+        }
+        if (error instanceof java.io.IOException) {
+            return "Le serveur a refusé la connexion ou n’a pas répondu.";
+        }
+        return "Format de playlist invalide ou réponse du serveur illisible.";
+    }
+
+    @JavascriptInterface
     public String loadPlaylist(String address) {
+        lastError = "";
         try {
-            if (address == null || address.trim().isEmpty()) return "[]";
-            return parseM3U(fetch(address.trim())).toString();
+            if (address == null || address.trim().isEmpty()) {
+                lastError = "Saisissez l’URL M3U / M3U8.";
+                return "[]";
+            }
+            String trimmed = address.trim();
+            if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {
+                lastError = "L’URL doit commencer par http:// ou https://.";
+                return "[]";
+            }
+            JSONArray items = parseM3U(fetch(trimmed));
+            if (items.length() == 0) lastError = "La playlist ne contient aucune chaîne lisible.";
+            return items.toString();
         } catch (Exception e) {
+            lastError = describeLoadError(e);
             return "[]";
         }
     }
 
     @JavascriptInterface
     public String loadXtream(String server, String username, String password) {
+        lastError = "";
         try {
+            if (server == null || server.trim().isEmpty()
+                    || username == null || username.trim().isEmpty()
+                    || password == null || password.isEmpty()) {
+                lastError = "Veuillez saisir le serveur, le nom d’utilisateur et le mot de passe.";
+                return "[]";
+            }
             String base = server.trim().replaceAll("/+$", "");
             String auth = base + "/player_api.php?username="
                     + enc(username) + "&password=" + enc(password);
@@ -122,7 +160,8 @@ public class IptvBridge {
             JSONObject info = account.optJSONObject("user_info");
 
             if (info == null ||
-                    !"Active".equalsIgnoreCase(info.optString("status"))) {
+                    !"Active".equalsIgnoreCase(info.optString("status").trim())) {
+                lastError = "Compte inactif ou identifiants Xtream incorrects.";
                 return "[]";
             }
 
@@ -138,9 +177,13 @@ public class IptvBridge {
                     "series", "get_series");
             addSeriesEpisodes(result, base, username, password);
 
+            if (result.length() == 0) {
+                lastError = "Connexion réussie, mais le fournisseur n’a renvoyé aucun contenu.";
+            }
             return result.toString();
 
         } catch (Exception e) {
+            lastError = describeLoadError(e);
             return "[]";
         }
     }
@@ -245,8 +288,7 @@ public class IptvBridge {
 
     @JavascriptInterface
     public String loadStalker(String portal, String mac) {
-        // Stalker يحتاج تنفيذ مصادقة الجلسة وجلب القوائم
-        // لا نعرض بيانات وهمية على أنها قنوات حقيقية.
+        lastError = "La connexion Stalker n’est pas encore implémentée dans cette version.";
         return "[]";
     }
 
@@ -345,7 +387,7 @@ public class IptvBridge {
 
         connection.setConnectTimeout(20000);
         connection.setReadTimeout(30000);
-        connection.setRequestProperty("User-Agent", "B-ALIN-3D");
+        connection.setRequestProperty("User-Agent", "HAYDI IPTV PREMIUM");
 
         try {
             return readResponse(connection);
