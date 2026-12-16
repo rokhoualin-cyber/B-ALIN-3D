@@ -1,4 +1,4 @@
-# B ALIN 3D Android v1.1
+# B-ALIN 3D Android v1.2.0
 
 - Android app using a WebView interface and Media3 ExoPlayer.
 - Loads M3U playlists over HTTP/HTTPS, parses channel names and group-title.
@@ -10,4 +10,4 @@ Open this folder in Android Studio, allow Gradle sync, then choose Build > Build
 
 Debug APK output: `app/build/outputs/apk/debug/app-debug.apk`
 
-Note: Build and device playback still need verification in Android Studio and on a device. Use only streams you are authorized to access. Cleartext HTTP is enabled for compatibility; HTTPS is recommended.
+The GitHub Actions Android build has completed successfully. Playback and remote-control behavior still need verification on a physical phone and Android TV device. Use only streams you are authorized to access. Cleartext HTTP is enabled for compatibility; HTTPS is recommended.
