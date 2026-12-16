@@ -105,7 +105,7 @@ public class IptvBridge {
     public String loadPlaylist(String address) {
         try {
             if (address == null || address.trim().isEmpty()) return "[]";
-            return parseM3U(fetch(address.trim())).toString();
+            return parseM3U(fetch(address.trim()), address.trim()).toString();
         } catch (Exception e) {
             return "[]";
         }
@@ -250,7 +250,7 @@ public class IptvBridge {
         return "[]";
     }
 
-    private JSONArray parseM3U(String content) throws Exception {
+    private JSONArray parseM3U(String content, String playlistAddress) throws Exception {
         JSONArray result = new JSONArray();
 
         String name = "Channel";
@@ -281,7 +281,13 @@ public class IptvBridge {
                 item.put("name", name);
                 item.put("group", group.isEmpty() ? "Live" : group);
                 item.put("logo", logo);
-                item.put("url", line);
+                String streamUrl = line;
+                try {
+                    streamUrl = new URL(new URL(playlistAddress), line).toString();
+                } catch (Exception ignored) {
+                    // Keep the provider-supplied value if it is not a resolvable relative URL.
+                }
+                item.put("url", streamUrl);
                 item.put("country", country);
                 item.put("language", language);
                 item.put("tvgId", tvgId);
