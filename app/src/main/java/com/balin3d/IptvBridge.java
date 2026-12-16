@@ -134,8 +134,8 @@ public class IptvBridge {
             addStreams(result, base, username, password,
                     "movie", "get_vod_streams");
 
-            addStreams(result, base, username, password,
-                    "series", "get_series");
+            // Series are represented by their playable episodes below.
+            // Do not add the catalogue parent as an empty-URL media item.
             addSeriesEpisodes(result, base, username, password);
 
             return result.toString();
