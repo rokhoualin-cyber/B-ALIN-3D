@@ -2,7 +2,7 @@ name: ALIN8K IPTV PREMIUM Android Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, repair/subscription-validation-2026-12-17]
   workflow_dispatch:
 
 permissions:
