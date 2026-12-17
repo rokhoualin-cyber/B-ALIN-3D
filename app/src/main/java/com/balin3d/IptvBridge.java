@@ -121,8 +121,16 @@ public class IptvBridge {
             JSONObject account = new JSONObject(fetch(auth));
             JSONObject info = account.optJSONObject("user_info");
 
-            if (info == null ||
-                    !"Active".equalsIgnoreCase(info.optString("status"))) {
+            if (info == null || info.optInt("auth", 1) == 0) {
+                return "[]";
+            }
+            // Providers may omit expiry/status metadata or use custom status labels.
+            // Unknown status is not proof of expiration; reject explicit inactive states only.
+            String accountStatus = info.optString("status", "").trim();
+            if ("Expired".equalsIgnoreCase(accountStatus) ||
+                    "Disabled".equalsIgnoreCase(accountStatus) ||
+                    "Banned".equalsIgnoreCase(accountStatus) ||
+                    "Blocked".equalsIgnoreCase(accountStatus)) {
                 return "[]";
             }
 
