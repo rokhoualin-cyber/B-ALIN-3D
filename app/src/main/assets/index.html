@@ -914,6 +914,16 @@ footer{color:#5b544c!important}
    <option value="xtream">Xtream Codes</option>
    <option value="stalker">Stalker / MAG</option>
   </select>
+  <div id="smartBox" style="margin:14px 0;padding:12px;border:1px solid rgba(245,185,20,.45);border-radius:14px">
+   <strong style="display:block;margin-bottom:4px">Lire un abonnement (détection automatique)</strong>
+   <p class="small" style="margin:0 0 8px">Collez n'importe quel lien ou message : M3U / M3U8, Xtream (get.php, player_api.php, xtream://), Stalker + adresse MAC, JSON ou QR. Les champs se remplissent automatiquement.</p>
+   <textarea id="smartInput" rows="3" style="width:100%;box-sizing:border-box" placeholder="Ex. : http://host:8080/get.php?username=...&amp;password=... ou le message complet du fournisseur"></textarea>
+   <div class="actions" style="margin-top:8px">
+    <button class="btn" type="button" onclick="applySmartSubscription(true)">Analyser et remplir</button>
+    <button class="secondary" type="button" onclick="pasteSmartSubscription()">Coller</button>
+   </div>
+   <div id="smartStatus" class="small" style="margin-top:6px;min-height:1.2em;color:#d8b56b"></div>
+  </div>
   <div id="m3uFields" style="margin-top:12px">
    <input id="m3uUrl" placeholder="URL de la playlist M3U / M3U8">
   </div>
@@ -970,6 +980,11 @@ footer{color:#5b544c!important}
 
 <footer>B-ALIN-3D · IPTV</footer>
 
+<script>
+/* universal-sub-parser */
+var SubParser=(()=>{var v=Object.defineProperty;var D=Object.getOwnPropertyDescriptor;var J=Object.getOwnPropertyNames;var Q=Object.prototype.hasOwnProperty;var Y=(e,t)=>{for(var s in t)v(e,s,{get:t[s],enumerable:!0})},G=(e,t,s,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let r of J(t))!Q.call(e,r)&&r!==s&&v(e,r,{get:()=>t[r],enumerable:!(i=D(t,r))||i.enumerable});return e};var Z=e=>G(v({},"__esModule",{value:!0}),e);var ce={};Y(ce,{cleanSubCredential:()=>h,cleanSubText:()=>H,normalizeMacAddress:()=>x,parseSubscriptionText:()=>W});var ee=new Set(["xtream","xc","xciptv","xtreamcodes","xtreamcode","xcode"]),te=new Set(["stb","stalker","mag","portal"]),se=new Set(["m3u","m3u8","playlist"]),R=new Set(["get.php","player_api.php","panel_api.php"]),j=/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00A0]/g,re=/(?:https?|xtream|xc|xciptv|xtreamcodes|xtreamcode|xcode|stb|stalker|mag|portal|m3u8|m3u|playlist):\/\/[^\s<>"'`]+/i,O=/^(?:(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}|(?:\d{1,3}\.){3}\d{1,3})(?::\d{1,5})?(?:[/?#]\S*)?$/i,ne=/(?:^|[^0-9a-f])([0-9a-f]{2})([:\-]?)([0-9a-f]{2})\2([0-9a-f]{2})\2([0-9a-f]{2})\2([0-9a-f]{2})\2([0-9a-f]{2})(?=$|[^0-9a-f])/i;function H(e){return String(e!=null?e:"").replace(j," ").replace(/\r\n?/g,`
+`).trim()}function h(e){return String(e!=null?e:"").replace(j,"").replace(/[\r\n\t]+/g," ").trim()}function U(e){let t=e.replace(/\+/g,"%2B");try{return decodeURIComponent(t)}catch{try{return decodeURIComponent(e)}catch{return e}}}function x(e){let t=h(e),s=t.replace(/[^0-9a-fA-F]/g,"").toUpperCase();return s.length===12?s.match(/.{2}/g).join(":"):t.replace(/-/g,":").toUpperCase()}function C(e){let t=h(e).replace(/&amp;/gi,"&");if(t=t.replace(/^[("'<\[]+/,"").replace(/[)"'>,.;!?]+$/,""),!t)return null;let s="",i=/^([a-z][a-z0-9+.-]*):\/\/(.*)$/i.exec(t);if(i){let k=i[1].toLowerCase(),b=i[2];if(ee.has(k))s="xtream",t="http://"+b;else if(te.has(k))s="stalker",t="http://"+b;else if(se.has(k))s=k==="m3u8"?"m3u8":"m3u",t="http://"+b;else if(k==="http"||k==="https")t=k+"://"+b;else return null}else{if(t=t.replace(/^\/\//,""),/^[a-z][a-z0-9+.-]*:\/\//i.test(t)||!O.test(t))return null;t="http://"+t}let r=/^(https?):\/\/([^/?#]*)([^?#]*)(\?[^#]*)?(#.*)?$/i.exec(t);if(!r)return null;let c=r[1].toLowerCase(),a=r[2]||"",u="",m=a.lastIndexOf("@");if(m>=0&&(u=a.slice(0,m),a=a.slice(m+1)),!a)return null;let o=a.toLowerCase(),f=r[3]||"",n=new URLSearchParams((r[4]||"").replace(/^\?/,"")),l=a.replace(/:\d+$/,"").toLowerCase(),w=`${c}://${a}${f}${r[4]||""}`;return n.__hint=s,{scheme:c,userinfo:u,host:a,path:f,query:n,full:w}}function ie(e){return(e.query.__hint||"").toLowerCase()}function z(e,t){let s=new Map;e.forEach((i,r)=>{let c=r.toLowerCase();s.has(c)||s.set(c,i)});for(let i of t){let r=s.get(i);if(r!==void 0&&r.trim()!=="")return h(r)}return""}function ae(e){return e.split("/").filter(t=>t.length>0).map(U)}function A(e,t){let s=t.length?"/"+t.map(encodeURIComponent).join("/"):"";return`${e.scheme}://${e.host}${s}`}function I(e,t){let s=ie(e),i=ae(e.path),r=e.path.split("/").filter(p=>p.length>0),c=(i[i.length-1]||"").toLowerCase(),a="/"+i.join("/"),u=e.query,m=z(u,["username","user","login"]),o=z(u,["password","pass","pwd"]),f="",n="";if(e.userinfo){let p=e.userinfo.indexOf(":");f=h(U(p>=0?e.userinfo.slice(0,p):e.userinfo)),n=p>=0?h(U(e.userinfo.slice(p+1))):""}let d=-1;for(let p=0;p<r.length;p++){let S=i[p].toLowerCase();if(S==="live"||S==="movie"||S==="series"){r.length>p+2&&i[p+1]&&i[p+2]&&(d=p);break}}let l=d>=0?h(i[d+1]):"",g=d>=0?h(i[d+2]):"",w=R.has(c),k=s==="stalker"||/\/stalker_portal(?:\/|$)/i.test(a)||/\/portal\.php$/i.test(a)||/\/server\/load\.php$/i.test(a)||/^\/c\/?$/i.test(e.path)&&!m&&!o&&!f;if(!k&&(f||m&&o||m&&c==="get.php"||o&&c==="get.php"||l)){let p,S="",P="";return f?(S=f,P=n,p=c.endsWith(".php")?r.slice(0,-1):r):m||o?(S=m,P=o,p=c.endsWith(".php")?r.slice(0,-1):r):(S=l,P=g,p=r.slice(0,d)),y("xtream",A(e,p),S,P,"","",e.host,e.full,t)}if(k){let p=e.full.split("#")[0].split("?")[0].replace(/\/+$/,"");return y("stalker",p,"","",E(t),"",e.host,e.full,t)}if(s==="xtream"||w){let p=w?r.slice(0,-1):r,S=F(t);return y("xtream",A(e,p),S.username,S.password,"","",e.host,e.full,t)}let b=s==="m3u8"||/\.m3u8$/i.test(c)?"m3u8":/\.m3u$/i.test(c)||s==="m3u"?"m3u":"";if(b)return y(b,e.full,"","","",e.full,e.host,e.full,t);let L=z(u,["type","output","format"]).toLowerCase(),K=/(^|_)(m3u8?|m3u_plus)($|_)/.test(L)||L==="m3u8"||L==="m3u",N=c.endsWith(".php")&&!R.has(c),X=/\/(?:getlist|playlist|playlists|list|lists|download|x)/i.test(a),q=new Set;u.forEach((p,S)=>q.add(S.toLowerCase()));let V=["token","api_key","apikey","key","code","hash","auth"].some(p=>q.has(p));if(K)return y("m3u",e.full,"","","",e.full,e.host,e.full,t);let _=F(t);if(_.username&&_.password){let p=c.endsWith(".php")?r.slice(0,-1):r;return y("xtream",A(e,p),_.username,_.password,"","",e.host,e.full,t)}return c==="getlist"||N||X||V&&(e.path.length>1||e.query.toString().length>0)&&!["index.php",""].includes(c)?y("m3u",e.full,"","","",e.full,e.host,e.full,t):y("unknown",e.full,"","","","",e.host,e.full,t)}function E(e){let t=/(?:mac(?:\s*address)?|mac_address|adresse\s*mac|sn)\s*[:=]\s*([0-9a-f:\- ]{12,23})/i.exec(e);if(t){let i=x(t[1]);if(/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(i))return i}let s=ne.exec(e);if(s){let i=x(s[0].replace(/^[^0-9a-f]/i,""));if(/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(i))return i}return""}function M(e){var c,a,u,m,o,f,n,d;let t=((a=(c=/(?:^|\n)\s*(?:host|hôte|server|serveur|url|link|lien|address|adresse|السيرفر|السرفر|الرابط|الخادم|العنوان)\s*[:=]\s*(\S+)/i.exec(e))==null?void 0:c[1])==null?void 0:a.trim())||"",s=((m=(u=/(?:^|\n)\s*(?:username|user\s*name|user|login|identifiant|utilisateur|المستخدم|اسم\s*المستخدم|اليوزر|اليوزرنيم|المستعمل)\s*[:=]\s*(\S+)/i.exec(e))==null?void 0:u[1])==null?void 0:m.trim())||"",i=((f=(o=/(?:^|\n)\s*(?:password|pass|pwd|mot\s*de\s*passe?|كلمة\s*(?:ال)?(?:مرور|السر|السر)|الباسورد|باسورد|كلمة\s*المرور)\s*[:=]\s*(\S+)/i.exec(e))==null?void 0:o[1])==null?void 0:f.trim())||"",r=((d=(n=/(?:^|\n)\s*(?:name|nom|label|title|titre|الاسم|اسم)\s*[:=]\s*(.+)/i.exec(e))==null?void 0:n[1])==null?void 0:d.trim())||"";return{host:t,username:h(s),password:h(i),name:r}}function F(e){let t=M(e);return{username:h(t.username),password:h(t.password)}}function y(e,t,s,i,r,c,a,u,m){let o=M(m);return{type:e,name:h(o.name),server:t,username:h(s),password:h(i),mac:r||"",playlistUrl:c,host:oe(a),rawUrl:u}}function oe(e){return e.replace(/^[^@]*@/,"").replace(/:\d+$/,"").toLowerCase()}function T(e,t=0){if(!e||typeof e!="object"||t>2)return null;let s=new Map;for(let[l,g]of Object.entries(e))s.set(l.toLowerCase().replace(/[\s_-]/g,""),g);let i=l=>{for(let g of l){let w=s.get(g.toLowerCase().replace(/[\s_-]/g,""));if(typeof w=="string"&&w.trim())return h(w);if(typeof w=="number")return String(w)}return""};for(let l of["subscription","data","payload","abonnement"]){let g=s.get(l);if(g&&typeof g=="object"&&!Array.isArray(g)){let w=T(g,t+1);if(w)return w}}let r=i(["type","protocol","kind","format","sourceType","source_type"]).toLowerCase(),c=i(["url","link","m3uUrl","m3u_url","playlistUrl","playlist_url","playlist","m3u","m3u8"]),a=i(["serverUrl","server_url","server","host","address","portal","portalUrl","portal_url","baseUrl","base_url","dns","url"]),u=i(["username","user","login","userName","user_name"]),m=i(["password","pass","pwd"]),o=i(["mac","macAddress","mac_address","macAddr","mac_addr","sn"]),f=i(["name","label","title","nom"]),n=null,d=c||a;if(r==="stalker"||r==="mag"||r==="portal"||r==="stb"||!r&&o&&!u){let l=a||c;l&&!/^[a-z][a-z0-9+.-]*:\/\//i.test(l)&&(l="http://"+l),l=l.replace(/&amp;/gi,"&").split("#")[0].split("?")[0].replace(/\/+$/,""),n=y("stalker",l,"","",o?x(o):"","","",l,"")}else if(d){let l=W(d,!1);if(l)n={...l},r==="xtream"||r==="xc"||r==="xciptv"||r==="xtreamcodes"?(n.type="xtream",a&&n.type==="xtream"&&(n.server=$(a))):r==="m3u8"?(n.type="m3u8",n.server=c||n.server,n.playlistUrl=n.server):r==="m3u"?(n.type="m3u",n.server=c||n.server,n.playlistUrl=n.server):u&&m&&n.type!=="xtream"&&n.type!=="stalker"&&(n.type="xtream",n.server=$(a||n.server),n.playlistUrl="");else if(a){let g=/^[a-z][a-z0-9+.-]*:\/\//i.test(a)?a:"http://"+a;u&&m?n=y("xtream",$(g),u,m,"","","",g,""):o&&(n=y("stalker",g.replace(/\/+$/,""),"","",x(o),"","",g,""))}}else if(a&&u&&m){let l=/^[a-z][a-z0-9+.-]*:\/\//i.test(a)?a:"http://"+a;n=y("xtream",$(l),u,m,"","","",l,"")}else if(a&&o){let l=/^[a-z][a-z0-9+.-]*:\/\//i.test(a)?a:"http://"+a;n=y("stalker",l.replace(/\/+$/,""),"","",x(o),"","",l,"")}return n?(u&&n.type==="xtream"&&(n.username=u),m&&n.type==="xtream"&&(n.password=m),o&&n.type==="stalker"&&/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(x(o))&&(n.mac=x(o)),f&&(n.name=f),n):null}function $(e){let t=h(e).replace(/&amp;/gi,"&"),s=/^[a-z][a-z0-9+.-]*:\/\//i.test(t)?t:"http://"+t,i=/^(https?):\/\/([^/?#]+)([^?#]*)/i.exec(s);if(!i)return s.replace(/\/+$/,"");let r=i[3].split("/").filter(Boolean);return r.length&&R.has(r[r.length-1].toLowerCase())&&r.pop(),`${i[1].toLowerCase()}://${i[2]}${r.length?"/"+r.join("/"):""}`}function B(e){let t=e.trim();if(!t.startsWith("{")&&!t.startsWith("["))return null;try{let s=JSON.parse(t);if(Array.isArray(s)){for(let i of s)if(i&&typeof i=="object"){let r=T(i);if(r)return r}return null}if(s&&typeof s=="object")return T(s)}catch{return null}return null}function le(e){let t=/^([a-z][a-z0-9+.-]*):\/\/[^?#]*\?([^#]+)$/i.exec(e.trim());if(!t)return null;let s=t[1].toLowerCase();if(s==="http"||s==="https")return null;let i=new URLSearchParams(t[2]);for(let r of["payload","data","subscription","sub","json"]){let c=i.get(r);if(c){let a=U(c),u=B(a);if(u)return u}}return null}function W(e,t=!0){let s=H(e);if(!s||/^#EXTM3U/i.test(s))return null;let i=B(s);if(i)return i;let r=le(s);if(r)return r;let c=re.exec(s.replace(/&amp;/gi,"&"));if(c){let o=c[0].replace(/[)"'>,.;!?]+$/,""),f=C(o);if(f){let n=I(f,s);if(n&&n.type==="unknown"){let d=E(s);if(d)return{...n,type:"stalker",mac:d,server:n.server.replace(/\/+$/,"")};let l=F(s);if(l.username&&l.password)return{...n,type:"xtream",server:$(n.server),username:l.username,password:l.password}}return n}}let a=s.replace(/&amp;/gi,"&").split(/\s+/).map(o=>o.replace(/^[("'<\[]+/,"").replace(/[)"'>,.;!?]+$/,""));for(let o of a)if(!o.includes("://")&&O.test(o)&&/[./]/.test(o)){let f=C(o);if(f)return I(f,s)}if(!t)return null;let u=M(s),m=E(s);if(u.username&&u.password){let o="",f="";if(u.host){let n=u.host.replace(/[)"'>,.;!?]+$/,""),d=/^[a-z][a-z0-9+.-]*:\/\//i.test(n)?n:"http://"+n,l=C(d);l&&(o=$(d),f=l.full)}return y("xtream",o,u.username,u.password,"","","",f,s)}if(m){let o="",f="";if(u.host){let n=u.host.replace(/[)"'>,.;!?]+$/,"");o=(/^[a-z][a-z0-9+.-]*:\/\//i.test(n)?n:"http://"+n).replace(/\/+$/,""),f=o}return y("stalker",o,"","",m,"","",f,s)}return null}return Z(ce);})();
+</script>
 <script>
 "use strict";
 
@@ -1157,6 +1172,83 @@ function loadDefaultChannels(){
  loading=false;
 }
 
+function applySmartSubscription(explicit){
+ const status=document.getElementById("smartStatus");
+ const setStatus=function(t){if(status)status.textContent=t;};
+ const input=document.getElementById("smartInput");
+ const raw=input?input.value:"";
+ if(!raw||!raw.trim()){if(explicit)setStatus("Collez d'abord un lien ou le message de votre fournisseur.");return false;}
+ let parsed=null;
+ try{
+  if(window.SubParser&&SubParser.parseSubscriptionText)parsed=SubParser.parseSubscriptionText(raw,true);
+ }catch(e){parsed=null;}
+ if(!parsed){
+  if(explicit)setStatus("Aucun abonnement reconnu dans ce texte. Vérifiez le lien ou les informations.");
+  return false;
+ }
+ const provider=document.getElementById("provider");
+ const setField=function(id,v){const el=document.getElementById(id);if(el&&v)el.value=v;};
+ if(parsed.type==="xtream"){
+  provider.value="xtream";if(window.changeProvider)changeProvider();
+  setField("server",parsed.server);setField("username",parsed.username);setField("password",parsed.password);
+  if(!parsed.server||!parsed.username||!parsed.password){
+   setStatus("Informations Xtream incomplètes : vérifiez l'adresse, le nom d'utilisateur et le mot de passe.");
+   return false;
+  }
+  setStatus("Abonnement Xtream détecté : champs remplis. Vérifiez puis appuyez sur Connecter.");
+  return true;
+ }
+ if(parsed.type==="stalker"){
+  provider.value="stalker";if(window.changeProvider)changeProvider();
+  setField("portal",parsed.server);setField("mac",parsed.mac);
+  if(!parsed.server||!parsed.mac){
+   setStatus("Portail Stalker détecté : ajoutez l'adresse MAC indiquée dans votre message d'abonnement.");
+   return false;
+  }
+  setStatus("Portail Stalker détecté : adresse et MAC remplies. Vérifiez puis appuyez sur Connecter.");
+  return true;
+ }
+ if(parsed.type==="m3u"||parsed.type==="m3u8"){
+  provider.value="m3u";if(window.changeProvider)changeProvider();
+  const url=parsed.playlistUrl||parsed.server||"";
+  setField("m3uUrl",url);
+  if(!url){setStatus("Lien de playlist invalide.");return false;}
+  setStatus((parsed.type==="m3u8"?"Playlist M3U8":"Playlist M3U")+" détectée : champ rempli. Vérifiez puis appuyez sur Connecter.");
+  return true;
+ }
+ if(explicit)setStatus("Aucun abonnement reconnu dans ce texte. Vérifiez le lien ou les informations.");
+ return false;
+}
+
+function pasteSmartSubscription(){
+ const input=document.getElementById("smartInput");
+ const status=document.getElementById("smartStatus");
+ if(!input)return;
+ if(navigator.clipboard&&navigator.clipboard.readText){
+  navigator.clipboard.readText().then(function(text){
+   if(text&&text.trim()){input.value=text;applySmartSubscription(true);}
+   else if(status)status.textContent="Le presse-papiers est vide.";
+  }).catch(function(){
+   if(status)status.textContent="Collez le texte manuellement dans la zone ci-dessus puis appuyez sur « Analyser et remplir ».";
+   input.focus();
+  });
+ }else{
+  if(status)status.textContent="Collez le texte manuellement dans la zone ci-dessus puis appuyez sur « Analyser et remplir ».";
+  input.focus();
+ }
+}
+
+(function(){
+ const input=document.getElementById("smartInput");
+ if(!input)return;
+ input.addEventListener("input",function(){
+  const value=input.value;
+  if(value.trim().length>=12&&(value.indexOf("://")>=0||value.indexOf("\n")>=0||value.split(":").length>=6)){
+   applySmartSubscription(false);
+  }
+ });
+})();
+
 function connectProvider(){
  const type=document.getElementById("provider").value;
  message("Connexion à la playlist...");
@@ -1170,6 +1262,18 @@ function connectProvider(){
 
   if(type==="m3u"){
    const url=document.getElementById("m3uUrl").value.trim();
+   // A complete provider message or non-M3U link pasted into the playlist field:
+   // try the universal parser first so Xtream / Stalker payloads still connect.
+   if(url && (url.indexOf("\n")>=0||url.length>300)){
+    try{
+     const parsed=SubParser.parseSubscriptionText(url,true);
+     if(parsed&&parsed.type==="xtream"&&parsed.server&&parsed.username&&parsed.password){
+      result=AndroidIPTV.loadXtream(parsed.server,parsed.username,parsed.password);
+      const parsedItems=JSON.parse(result||"[]");
+      if(parsedItems.length){allItems=parsedItems;renderHomeLibrary();currentSection="all";visibleLimit=180;renderItems();message("Chargement terminé : "+parsedItems.length+" élément(s) depuis votre playlist.");document.getElementById("count").textContent="Éléments chargés : "+parsedItems.length;hideConnect();return;}
+     }
+    }catch(e){}
+   }
    if(!url){message("Saisissez d’abord l’URL de la playlist.");return;}
    result=AndroidIPTV.loadPlaylist(url);
   }else if(type==="xtream"){
@@ -1188,7 +1292,7 @@ function connectProvider(){
   const items=JSON.parse(result||"[]");
   if(!items.length){
    message(type==="stalker"
-    ?"Le moteur Stalker n’a pas encore renvoyé de chaînes. La prise en charge doit être complétée dans le moteur."
+    ?"Connexion Stalker échouée ou portail vide : vérifiez le portail et l’adresse MAC."
     :"Aucun contenu trouvé. Vérifiez les identifiants de votre playlist.");
    return;
   }
@@ -1432,6 +1536,17 @@ function showMore(){
 }
 
 function playItem(item){
+ if(!item){return;}
+ if(item.stalkerCmd){
+  try{
+   const link=AndroidIPTV.resolveStalker(item.stalkerPortal||"",item.stalkerMac||"",item.stalkerCmd);
+   if(!link){message("تعذر تجهيز رابط القناة من بوابة Stalker.");return;}
+   AndroidIPTV.playChannel(link,item.name||"B-ALIN-3D");
+  }catch(e){
+   message("تعذر تشغيل القناة.");
+  }
+  return;
+ }
  if(!item.url){message("URL de lecture indisponible.");return;}
  try{
   AndroidIPTV.playChannel(item.url,item.name||"B-ALIN-3D");

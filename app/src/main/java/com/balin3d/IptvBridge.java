@@ -16,6 +16,8 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class IptvBridge {
 
@@ -244,10 +246,157 @@ public class IptvBridge {
     }
 
     @JavascriptInterface
-    public String loadStalker(String portal, String mac) {
-        // Stalker يحتاج تنفيذ مصادقة الجلسة وجلب القوائم
-        // لا نعرض بيانات وهمية على أنها قنوات حقيقية.
-        return "[]";
+    public String loadStalker(String portal, String rawMac) {
+        try {
+            String base = stalkerBase(portal);
+            String mac = normalizeMac(rawMac);
+            if (base.isEmpty() || mac.isEmpty()) return "[]";
+            Map<String, String> headers = stalkerHeaders(mac, "");
+            String handshake = fetchWithHeaders(
+                    base + "/server/load.php?type=stb&action=handshake&token=&JsHttpRequest=1-xml",
+                    headers);
+            String token = new JSONObject(cleanJson(handshake))
+                    .optJSONObject("js") == null ? "" :
+                    new JSONObject(cleanJson(handshake)).optJSONObject("js").optString("token", "");
+            if (token.isEmpty()) return "[]";
+            headers.put("Authorization", "Bearer " + token);
+            String body = fetchWithHeaders(
+                    base + "/server/load.php?type=itv&action=get_all_channels&JsHttpRequest=1-xml",
+                    headers);
+            JSONObject js = new JSONObject(cleanJson(body)).optJSONObject("js");
+            JSONArray data = js == null ? null : js.optJSONArray("data");
+            if (data == null) return "[]";
+            JSONArray result = new JSONArray();
+            int limit = Math.min(data.length(), 2500);
+            for (int i = 0; i < limit; i++) {
+                JSONObject ch = data.optJSONObject(i);
+                if (ch == null) continue;
+                String cmd = ch.optString("cmd", "").trim();
+                if (cmd.startsWith("ffmpeg ")) cmd = cmd.substring(7).trim();
+                if (cmd.startsWith("ffrt ")) cmd = cmd.substring(5).trim();
+                if (cmd.isEmpty()) {
+                    String id = ch.optString("id", "");
+                    if (id.isEmpty() || "null".equals(id)) continue;
+                    cmd = "/ch/" + id;
+                }
+                String name = ch.optString("name", "Channel " + (i + 1)).trim();
+                JSONObject item = new JSONObject();
+                item.put("name", name.isEmpty() ? "Channel " + (i + 1) : name);
+                item.put("group", ch.optString("tv_genre_name", "Stalker"));
+                item.put("logo", ch.optString("logo", ""));
+                item.put("url", "");
+                item.put("type", "live");
+                item.put("stalkerPortal", base);
+                item.put("stalkerMac", mac);
+                item.put("stalkerCmd", cmd);
+                result.put(item);
+            }
+            return result.toString();
+        } catch (Exception e) {
+            return "[]";
+        }
+    }
+
+    @JavascriptInterface
+    public String resolveStalker(String portal, String rawMac, String rawCmd) {
+        try {
+            String base = stalkerBase(portal);
+            String mac = normalizeMac(rawMac);
+            String cmd = rawCmd == null ? "" : rawCmd.trim();
+            if (cmd.startsWith("ffmpeg ")) cmd = cmd.substring(7).trim();
+            if (cmd.startsWith("ffrt ")) cmd = cmd.substring(5).trim();
+            if (base.isEmpty() || mac.isEmpty() || cmd.isEmpty()) return "";
+            if (cmd.startsWith("http://") || cmd.startsWith("https://")) return cmd;
+            Map<String, String> headers = stalkerHeaders(mac, "");
+            String handshake = fetchWithHeaders(
+                    base + "/server/load.php?type=stb&action=handshake&token=&JsHttpRequest=1-xml",
+                    headers);
+            JSONObject hs = new JSONObject(cleanJson(handshake)).optJSONObject("js");
+            String token = hs == null ? "" : hs.optString("token", "");
+            if (token.isEmpty()) return "";
+            headers.put("Authorization", "Bearer " + token);
+            String body = fetchWithHeaders(
+                    base + "/server/load.php?type=itv&action=create_link&cmd="
+                            + URLEncoder.encode(cmd, "UTF-8").replace("+", "%20")
+                            + "&JsHttpRequest=1-xml",
+                    headers);
+            JSONObject js = new JSONObject(cleanJson(body)).optJSONObject("js");
+            String link = js == null ? "" : js.optString("cmd", "").trim();
+            if (link.startsWith("ffmpeg ")) link = link.substring(7).trim();
+            if (link.startsWith("ffrt ")) link = link.substring(5).trim();
+            if (!link.startsWith("http://") && !link.startsWith("https://")) return "";
+            return link;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private Map<String, String> stalkerHeaders(String mac, String token) {
+        Map<String, String> headers = new LinkedHashMap<>();
+        headers.put("User-Agent", "Mozilla/5.0 (QtEmbedded; U; Linux; C)");
+        headers.put("Accept", "*/*");
+        headers.put("Cookie", "mac=" + mac + "; stb_lang=en; timezone=UTC");
+        if (token != null && !token.isEmpty()) headers.put("Authorization", "Bearer " + token);
+        return headers;
+    }
+
+    private String fetchWithHeaders(String address, Map<String, String> headers)
+            throws Exception {
+        HttpURLConnection connection =
+                (HttpURLConnection) new URL(address).openConnection();
+        connection.setConnectTimeout(20000);
+        connection.setReadTimeout(60000);
+        connection.setInstanceFollowRedirects(true);
+        for (Map.Entry<String, String> entry : headers.entrySet()) {
+            connection.setRequestProperty(entry.getKey(), entry.getValue());
+        }
+        try {
+            return readResponse(connection);
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private String cleanJson(String value) {
+        String clean = value == null ? "" : value.trim();
+        while (clean.startsWith("\uFEFF")) clean = clean.substring(1).trim();
+        return clean;
+    }
+
+    private String normalizeMac(String raw) {
+        String hex = raw == null ? "" : raw.toUpperCase(java.util.Locale.ROOT).replaceAll("[^0-9A-F]", "");
+        if (hex.length() != 12) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 12; i += 2) {
+            if (sb.length() > 0) sb.append(':');
+            sb.append(hex, i, i + 2);
+        }
+        return sb.toString();
+    }
+
+    private String stalkerBase(String raw) {
+        String value = raw == null ? "" : raw.trim();
+        if (value.isEmpty()) return "";
+        if (!value.startsWith("http://") && !value.startsWith("https://")) {
+            value = "http://" + value;
+        }
+        int query = value.indexOf('?');
+        if (query >= 0) value = value.substring(0, query);
+        int hash = value.indexOf('#');
+        if (hash >= 0) value = value.substring(0, hash);
+        while (value.endsWith("/")) value = value.substring(0, value.length() - 1);
+        String lower = value.toLowerCase(java.util.Locale.ROOT);
+        if (lower.endsWith("/server/load.php")) {
+            value = value.substring(0, value.length() - "/server/load.php".length());
+        } else if (lower.endsWith("/portal.php")) {
+            value = value.substring(0, value.length() - "/portal.php".length());
+        } else if (lower.endsWith("/stalker_portal/c")) {
+            value = value.substring(0, value.length() - 2);
+        } else if (lower.endsWith("/c")) {
+            value = value.substring(0, value.length() - 2);
+        }
+        while (value.endsWith("/")) value = value.substring(0, value.length() - 1);
+        return value;
     }
 
     private JSONArray parseM3U(String content) throws Exception {
